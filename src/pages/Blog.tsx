@@ -206,3 +206,124 @@ export default function Blog() {
             >
               <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold mb-2 transition-default">
                 Executive Protection
+              </h3>
+              <p className="text-sm text-gray-400">
+                Security protocols and secure transportation for high-profile
+                travel
+              </p>
+            </Link>
+
+            <Link
+              to="/fleet"
+              className="p-6 bg-darker-blue border border-brushed-gold/30 hover:border-brushed-gold rounded-lg transition-all duration-200 group"
+            >
+              <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold mb-2 transition-default">
+                Mercedes Fleet Guide
+              </h3>
+              <p className="text-sm text-gray-400">
+                Explore our S-Class, V-Class, and Sprinter VIP vehicles
+              </p>
+            </Link>
+
+            <Link
+              to="/about-us"
+              className="p-6 bg-darker-blue border border-brushed-gold/30 hover:border-brushed-gold rounded-lg transition-all duration-200 group"
+            >
+              <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold mb-2 transition-default">
+                About BYZAS
+              </h3>
+              <p className="text-sm text-gray-400">
+                50+ years automotive heritage, 20+ years luxury chauffeur
+                excellence
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-darker-blue">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {loading ? (
+            <div className="text-center py-20">
+              <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-brushed-gold border-r-transparent" />
+              <p className="mt-4 text-gray-300">Loading articles...</p>
+            </div>
+          ) : posts.length === 0 ? (
+            <div className="text-center py-32">
+              <div className="max-w-2xl mx-auto">
+                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-brushed-gold/10 flex items-center justify-center">
+                  <svg
+                    className="w-8 h-8 text-brushed-gold"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                    />
+                  </svg>
+                </div>
+                <h2 className="text-3xl font-display font-bold text-white mb-4">
+                  Content Coming Soon
+                </h2>
+                <p className="text-xl text-gray-300 leading-relaxed">
+                  We&apos;re preparing exclusive insights and expert guides on
+                  luxury travel across Turkey. Check back soon for premium
+                  content on VIP airport transfers, executive protection, and
+                  sophisticated travel experiences.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {posts.map((post) => (
+                <article
+                  key={post.id}
+                  className="bg-midnight-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default group"
+                >
+                  {post.category && (
+                    <span className="inline-block px-3 py-1 bg-brushed-gold/20 text-brushed-gold text-xs font-semibold rounded mb-4">
+                      {post.category}
+                    </span>
+                  )}
+
+                  <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-4 group-hover:text-brushed-gold transition-default">
+                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h2>
+
+                  <div className="flex items-center space-x-4 text-gray-400 text-sm mb-4">
+                    <div className="flex items-center space-x-1">
+                      <Calendar className="h-4 w-4" />
+                      <span>{formatDate(post.publisheddate)}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Clock className="h-4 w-4" />
+                      <span>{post.readtime_minutes} min read</span>
+                    </div>
+                  </div>
+
+                  {post.excerpt && (
+                    <p className="text-gray-300 leading-relaxed mb-6">
+                      {post.excerpt}
+                    </p>
+                  )}
+
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className="inline-flex items-center space-x-2 text-brushed-gold hover:text-brushed-gold/80 font-semibold transition-default"
+                  >
+                    <span>Read Full Article</span>
+                    <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
