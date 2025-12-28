@@ -1,0 +1,71 @@
+# BYZAS.CO - Premium Chauffeur Services Turkey
+# Updated: December 28, 2025
+
+# Allow all search engines
+User-agent: *
+Allow: /
+
+# Block admin and API routes
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Allow important pages
+Allow: /services
+Allow: /fleet
+Allow: /contact
+Allow: /about-us
+Allow: /blog
+Allow: /blog/*
+
+# Block duplicate content
+Disallow: /*?*
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Crawl delay (be gentle with server)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://byzas.co/sitemap.xml
+
+# Google-specific
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Bing-specific
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Allow Google Images
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow social media bots
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
