@@ -1,8 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import CookieConsent from './components/CookieConsent';
+import Header from './components/Layout/Header';
+import Footer from './components/Layout/Footer';
+import WhatsAppButton from './components/Layout/WhatsAppButton';
+import CookieConsent from './components/Shared/CookieConsent';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Fleet from './pages/Fleet';
@@ -33,6 +34,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
+          <WhatsAppButton />
           <CookieConsent />
         </div>
       </Router>
