@@ -47,16 +47,26 @@
           "name": "Antalya"
         }
       ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+90-555-555-5555",
-        "contactType": "customer service",
-        "availableLanguage": ["en", "tr"],
-        "areaServed": "TR"
-      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+90-543-480-8877",
+          "contactType": "customer service",
+          "availableLanguage": ["en", "tr"],
+          "areaServed": "TR"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+90-533-226-2326",
+          "contactType": "customer service",
+          "contactOption": "TollFree",
+          "availableLanguage": ["en", "tr"],
+          "areaServed": "TR"
+        }
+      ],
       "sameAs": [
-        "https://www.instagram.com/byzas.co",
-        "https://www.linkedin.com/company/byzas"
+        "https://www.facebook.com/byzas.chauffeur.driven",
+        "https://linkedin.com/company/byzas-chauffeur-driven"
       ]
     },
     {
@@ -134,7 +144,7 @@
       "name": "BYZAS Chauffeur Driven",
       "image": "https://byzas.co/logo.png",
       "priceRange": "$$$",
-      "telephone": "+90-555-555-5555",
+      "telephone": "+90-543-480-8877",
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "TR",
