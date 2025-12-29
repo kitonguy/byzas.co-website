@@ -1,16 +1,23 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "byzas-chauffeur-driven",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Premium VIP chauffeur services and executive protection in Turkey",
+  "author": "BYZAS Chauffeur Driven",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "optimize:images": "node scripts/optimize-images.js",
+    "analyze": "vite-bundle-visualizer",
+    "postbuild": "echo 'Build completed successfully!'"
   },
   "dependencies": {
+    "@sentry/react": "^7.119.0",
     "@supabase/supabase-js": "^2.57.4",
     "@types/leaflet": "^1.9.21",
     "framer-motion": "^12.23.26",
@@ -26,6 +33,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^6.4.17",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
@@ -36,9 +45,14 @@
     "globals": "^15.9.0",
     "postcss": "^8.4.35",
     "rollup-plugin-visualizer": "^6.0.5",
+    "sharp": "^0.33.5",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.3.0",
     "vite": "^5.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
   }
 }
