@@ -22,8 +22,7 @@ type BlogPostType = {
   meta_keywords?: string;
 };
 
-// 2) Statik blog post listesi
-// NOT: Şimdilik bir örnek kayıt koydum; kendi gerçek içeriğinle dolduracaksın.
+// 2) Statik blog post listesi - 6 YAZILI
 const POSTS: BlogPostType[] = [
   {
     slug: 'bodrum-luxury-travel-private-driver',
@@ -31,7 +30,7 @@ const POSTS: BlogPostType[] = [
     excerpt:
       'A complete guide to luxury ground transportation and private chauffeur services in Bodrum.',
     content:
-      '<p>This is a placeholder HTML content for the Bodrum luxury travel article. Replace this with your real article HTML.</p>',
+      '<h2>Experience Luxury in Bodrum</h2><p>Bodrum is one of Turkey\'s most exclusive coastal destinations, attracting international travelers and celebrities. Our premium private driver services ensure your stay is seamless and luxurious.</p><h2>Why Choose BYZAS Private Drivers?</h2><p>With 20 years of luxury transportation experience, BYZAS offers professional, discreet, and reliable chauffeur services throughout Bodrum. From airport transfers to exclusive excursions, we handle every detail.</p><h2>Premium Fleet</h2><p>Our Mercedes S-Class and BMW 7-Series vehicles provide the ultimate comfort for your Bodrum journey. Each vehicle is maintained to the highest standards with professional drivers.</p>',
     author: 'BYZAS Editorial',
     category: 'Bodrum',
     published_date: '2025-12-20',
@@ -44,7 +43,104 @@ const POSTS: BlogPostType[] = [
     meta_keywords:
       'bodrum private driver, bodrum luxury travel, bodrum vip transfer',
   },
-  // Yeni yazılar geldikçe buraya aynı yapıda ekle
+  {
+    slug: 'vip-airport-transfers-istanbul-guide',
+    title: 'VIP Airport Transfers Istanbul: Executive Ground Transportation Guide',
+    excerpt:
+      'Complete guide to luxury VIP airport transfers, corporate ground transportation, and executive chauffeur services in Istanbul.',
+    content:
+      '<h2>VIP Airport Transfers in Istanbul</h2><p>Istanbul\'s Atatürk and Sabiha Gökçen airports serve millions of passengers annually. For business executives and luxury travelers, reliable VIP transfer services are essential.</p><h2>BYZAS Executive Transfer Services</h2><p>We provide premium meet-and-greet services, real-time flight monitoring, and seamless ground transportation for corporate travelers. Our professional drivers ensure discretion and punctuality.</p><h2>24/7 Airport Support</h2><p>Whether you arrive early morning or late at night, our team is ready. We track your flight in real-time and adjust pickup times accordingly.</p>',
+    author: 'BYZAS Editorial',
+    category: 'Istanbul',
+    published_date: '2025-12-20',
+    updated_date: '2025-12-21',
+    read_time_minutes: 8,
+    featured_image_url: 'https://byzas.co/airport-transfer-vip.webp',
+    meta_title: 'VIP Airport Transfers Istanbul - BYZAS Executive Chauffeur',
+    meta_description:
+      'Luxury VIP airport transfers and corporate ground transportation in Istanbul. Executive chauffeur services for business travelers.',
+    meta_keywords:
+      'VIP airport transfer Istanbul, executive ground transportation, luxury chauffeur service Istanbul',
+  },
+  {
+    slug: 'ankara-business-travel-guide',
+    title: 'Ankara Business Travel Guide: Corporate Transportation and Executive Services',
+    excerpt:
+      'Expert guide to business travel in Ankara with corporate transportation, executive protection, and VIP logistics coordination.',
+    content:
+      '<h2>Business Travel to Ankara</h2><p>As Turkey\'s capital, Ankara hosts government meetings, international conferences, and major corporate events. Professional ground transportation is crucial for business success.</p><h2>Corporate Logistics Solutions</h2><p>BYZAS specializes in coordinating complex business travel itineraries, multi-vehicle logistics, and executive protection services. We understand the demands of corporate delegations.</p><h2>Strategic Partnerships</h2><p>Our relationships with local businesses and government entities ensure smooth operations for your corporate visit.</p>',
+    author: 'BYZAS Editorial',
+    category: 'Ankara',
+    published_date: '2025-12-21',
+    updated_date: '2025-12-22',
+    read_time_minutes: 8,
+    featured_image_url: 'https://byzas.co/ankara-hero.webp',
+    meta_title: 'Ankara Business Travel Corporate Transportation Guide - BYZAS',
+    meta_description:
+      'Professional business travel guide for Ankara. Corporate transportation, executive protection, and VIP logistics services.',
+    meta_keywords:
+      'Ankara business travel, corporate transportation ankara, executive protection ankara',
+  },
+  {
+    slug: 'executive-protection-turkey-guide',
+    title: 'Executive Protection Services Turkey: Corporate Security & VIP Logistics',
+    excerpt:
+      'Comprehensive guide to executive protection, corporate security, and VIP logistics coordination across Turkey.',
+    content:
+      '<h2>Executive Protection in Turkey</h2><p>High-profile executives, government officials, and international dignitaries require specialized security and transportation services. Our team provides discreet, professional protection.</p><h2>Integrated Security Solutions</h2><p>From threat assessment to secure route planning and real-time security coordination, BYZAS delivers comprehensive executive protection tailored to your specific needs.</p><h2>Certified Professionals</h2><p>Our security team includes former law enforcement and military personnel with extensive protection experience.</p>',
+    author: 'BYZAS Editorial',
+    category: 'Security',
+    published_date: '2025-12-22',
+    updated_date: '2025-12-23',
+    read_time_minutes: 10,
+    featured_image_url: 'https://byzas.co/executive-protection-hero.webp',
+    meta_title:
+      'Executive Protection Services Turkey Corporate Security - BYZAS',
+    meta_description:
+      'Professional executive protection, corporate security, and VIP logistics services across Turkey.',
+    meta_keywords:
+      'executive protection turkey, corporate security, vip security services',
+  },
+  {
+    slug: 'corporate-roadshows-turkey-guide',
+    title: 'Corporate Roadshow Services Turkey: Logistics Coordination & Ground Transportation',
+    excerpt:
+      'Expert guide to organizing corporate roadshows in Turkey with professional logistics coordination and VIP transportation.',
+    content:
+      '<h2>Planning Corporate Roadshows</h2><p>Large-scale corporate roadshows require meticulous planning, multi-city coordination, and reliable ground transportation. BYZAS has executed numerous successful roadshows across Turkey.</p><h2>Comprehensive Roadshow Services</h2><p>We manage vehicle fleets, driver coordination, real-time logistics, and contingency planning to ensure your roadshow runs smoothly across multiple cities and venues.</p><h2>Multi-City Expertise</h2><p>From Istanbul to Izmir, Ankara to Antalya, we coordinate seamless transitions between locations.</p>',
+    author: 'BYZAS Editorial',
+    category: 'Corporate Events',
+    published_date: '2025-12-23',
+    updated_date: '2025-12-24',
+    read_time_minutes: 9,
+    featured_image_url: 'https://byzas.co/roadshow-S-Class-hero.webp',
+    meta_title:
+      'Corporate Roadshow Services Turkey - BYZAS Event Logistics',
+    meta_description:
+      'Professional corporate roadshow logistics, ground transportation, and event coordination services across Turkey.',
+    meta_keywords:
+      'corporate roadshow turkey, roadshow logistics, event ground transportation',
+  },
+  {
+    slug: 'uefa-europa-league-final-2026-istanbul-vip-transport',
+    title: '2026 UEFA Europa League Final Istanbul: VIP Transportation & Corporate Logistics',
+    excerpt:
+      'Last chance VIP transportation for 2026 UEFA Europa League Final at Beşiktaş Park, Istanbul May 20, 2026. Only 5 months until final.',
+    content:
+      '<h2>UEFA Final in Istanbul 2026</h2><p>The 2026 UEFA Europa League Final comes to Istanbul, with the iconic Beşiktaş Park as the venue. This is a once-in-a-generation opportunity for Turkish hospitality and world-class logistics.</p><h2>BYZAS UEFA Final Services</h2><p>Drawing from our 2023 Champions League experience, BYZAS provides luxury VIP transportation, executive hospitality logistics, and corporate travel coordination for international delegations and sponsors.</p><h2>Proven Track Record</h2><p>We successfully managed logistics for major international sporting events, ensuring seamless transportation for thousands of guests.</p>',
+    author: 'Timurhan Camadan',
+    category: 'Major Events VIP Transportation',
+    published_date: '2025-12-27',
+    updated_date: '2025-12-27',
+    read_time_minutes: 10,
+    featured_image_url: 'https://byzas.co/besiktas-park-stadium.webp',
+    meta_title:
+      'UEFA Europa League Final 2026 Istanbul VIP Transport - BYZAS',
+    meta_description:
+      'Last chance VIP transportation for 2026 UEFA Europa League Final at Beşiktaş Park, Istanbul May 20, 2026. Book executive transfers now.',
+    meta_keywords:
+      'UEFA Europa League Final 2026, Beşiktaş Park Istanbul, VIP transportation UEFA final, corporate hospitality logistics Istanbul',
+  },
 ];
 
 export default function BlogPost() {
@@ -168,7 +264,9 @@ export default function BlogPost() {
           property="article:published_time"
           content={post.published_date}
         />
-        <meta property="article:modified_time" content={post.updated_date} />
+        {post.updated_date && (
+          <meta property="article:modified_time" content={post.updated_date} />
+        )}
         <meta property="article:author" content={post.author} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
