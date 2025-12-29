@@ -18,6 +18,7 @@ export default function BlogPost() {
   const [loading, setLoading] = useState(true);
   const [toc, setToc] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>('');
+  const [relatedPosts, setRelatedPosts] = useState<BlogPostType[]>([]);
 
   useEffect(() => {
     if (slug) {
@@ -42,6 +43,51 @@ export default function BlogPost() {
       setLoading(false);
     }
   };
+
+  // Fetch related posts based on category
+  useEffect(() => {
+    const fetchRelatedPosts = async () => {
+      if (!post) return;
+
+      try {
+        // First try to get posts from same category
+        let query = supabase
+          .from('blog_posts')
+          .select('*')
+          .eq('published', true)
+          .neq('slug', post.slug)
+          .order('published_date', { ascending: false })
+          .limit(3);
+
+        if (post.category) {
+          query = query.eq('category', post.category);
+        }
+
+        const { data, error } = await query;
+
+        if (error) throw error;
+
+        // If we got less than 3 posts, fetch more without category filter
+        if (data && data.length < 3) {
+          const { data: morePosts } = await supabase
+            .from('blog_posts')
+            .select('*')
+            .eq('published', true)
+            .neq('slug', post.slug)
+            .order('published_date', { ascending: false })
+            .limit(3 - data.length);
+
+          setRelatedPosts([...data, ...(morePosts || [])]);
+        } else {
+          setRelatedPosts(data || []);
+        }
+      } catch (error) {
+        console.error('Error fetching related posts:', error);
+      }
+    };
+
+    fetchRelatedPosts();
+  }, [post]);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -93,13 +139,13 @@ export default function BlogPost() {
     if (post) {
       const cleanedContent = removeDuplicateTitle(post.content, post.title);
       const { content: processedContent, toc: tocItems } = generateTableOfContents(cleanedContent);
-      
+
       // Update DOM with IDs
       const contentElement = document.querySelector('.blog-article-content');
       if (contentElement) {
         contentElement.innerHTML = processedContent;
       }
-      
+
       setToc(tocItems);
     }
   }, [post]);
@@ -254,23 +300,23 @@ export default function BlogPost() {
                 {post.title}
               </h1>
 
-              <div className="flex items-center space-x-6 text-gray-400 mb-8 pb-8 border-b border-brushed-gold/20">
+              <div className="flex flex-wrap items-center gap-4 text-gray-400 mb-8 pb-8 border-b border-brushed-gold/20">
                 <div className="flex items-center space-x-2">
                   <User className="h-5 w-5" />
-                  <span>{post.author}</span>
+                  <span className="text-sm">{post.author}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Calendar className="h-5 w-5" />
-                  <span>{formatDate(post.published_date)}</span>
+                  <span className="text-sm">{formatDate(post.published_date)}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Clock className="h-5 w-5" />
-                  <span>{post.read_time_minutes} min read</span>
+                  <span className="text-sm">{post.read_time_minutes} min read</span>
                 </div>
               </div>
 
               <div
-                className="blog-article-content prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-gray-300 prose-p:mb-6 prose-p:leading-relaxed prose-a:text-brushed-gold prose-strong:text-white prose-li:text-gray-300 prose-ul:my-6 prose-ol:my-6"
+                className="blog-article-content prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-gray-300 prose-p:mb-6 prose-p:leading-relaxed prose-a:text-brushed-gold prose-a:hover:text-brushed-gold/80 prose-strong:text-white prose-li:text-gray-300 prose-ul:my-6 prose-ol:my-6"
               />
 
               <div className="mt-12 pt-8 border-t border-brushed-gold/20">
@@ -281,6 +327,61 @@ export default function BlogPost() {
                   Request a Quote
                 </Link>
               </div>
+
+              {/* Related Articles Section */}
+              {relatedPosts.length > 0 && (
+                <div className="mt-16 pt-12 border-t border-brushed-gold/20">
+                  <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-8">
+                    Related Articles
+                  </h2>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {relatedPosts.map((relatedPost) => (
+                      <Link
+                        key={relatedPost.id}
+                        to={`/blog/${relatedPost.slug}`}
+                        className="bg-midnight-blue border border-brushed-gold/30 rounded-lg overflow-hidden hover:border-brushed-gold transition-all duration-200 group"
+                      >
+                        {relatedPost.featured_image_url && (
+                          <img
+                            src={relatedPost.featured_image_url}
+                            alt={relatedPost.title}
+                            loading="lazy"
+                            width="400"
+                            height="250"
+                            className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        )}
+                        <div className="p-6">
+                          {relatedPost.category && (
+                            <span className="inline-block px-2 py-1 bg-brushed-gold/20 text-brushed-gold text-xs font-semibold rounded mb-3">
+                              {relatedPost.category}
+                            </span>
+                          )}
+                          <h3 className="text-xl font-semibold text-white group-hover:text-brushed-gold mb-3 transition-default line-clamp-2">
+                            {relatedPost.title}
+                          </h3>
+                          {relatedPost.excerpt && (
+                            <p className="text-gray-400 text-sm line-clamp-3 leading-relaxed">
+                              {relatedPost.excerpt}
+                            </p>
+                          )}
+                          <div className="flex items-center gap-3 mt-4 text-xs text-gray-500">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-3 w-3" />
+                              {formatDate(relatedPost.published_date)}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              {relatedPost.read_time_minutes} min
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Table of Contents Sidebar */}
