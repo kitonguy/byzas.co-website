@@ -99,6 +99,7 @@ export default function Contact() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12 mb-16">
+            {/* Contact Form */}
             <div className="bg-darker-blue rounded-xl p-8 border border-brushed-gold/20">
               <h2 className="font-playfair text-2xl font-bold text-white mb-6">Send Us a Message</h2>
               
@@ -203,11 +204,14 @@ export default function Contact() {
               </form>
             </div>
 
+            {/* Map & Info */}
             <div className="space-y-8">
+              {/* Map */}
               <div className="bg-darker-blue rounded-xl overflow-hidden border border-brushed-gold/20 h-[400px]">
                 <LeafletMap />
               </div>
 
+              {/* Contact Info */}
               <div className="bg-darker-blue rounded-xl p-8 border border-brushed-gold/20 space-y-6">
                 <h3 className="font-playfair text-2xl font-bold text-white mb-6">Contact Information</h3>
                 
