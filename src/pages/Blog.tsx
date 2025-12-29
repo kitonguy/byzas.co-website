@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Clock, Calendar, ArrowRight } from 'lucide-react';
+import { Clock, Calendar, ArrowRight, User, Search } from 'lucide-react';
 import { supabase, BlogPost } from '../lib/supabase';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
@@ -9,6 +9,8 @@ import BreadcrumbSchema from '../components/BreadcrumbSchema';
 export default function Blog() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   useEffect(() => {
     fetchPosts();
@@ -39,6 +41,20 @@ export default function Blog() {
     });
   };
 
+  // Get unique categories from posts
+  const categories = ['all', ...new Set(posts.map(post => post.category).filter(Boolean))];
+
+  // Filter posts based on search and category
+  const filteredPosts = posts.filter(post => {
+    const matchesSearch = searchQuery === '' || 
+      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.excerpt?.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
+    
+    return matchesSearch && matchesCategory;
+  });
+
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -63,6 +79,7 @@ export default function Blog() {
         name: post.author,
       },
       url: `https://byzas.co/blog/${post.slug}`,
+      image: post.featured_image_url,
     })),
   };
 
@@ -79,6 +96,14 @@ export default function Blog() {
           content="luxury travel guide Turkey, VIP airport transfer Istanbul guide, executive protection Turkey, Bodrum luxury travel tips, Ankara business travel, corporate roadshow logistics Turkey"
         />
         <link rel="canonical" href="https://byzas.co/blog" />
+        
+        {/* RSS Feed */}
+        <link 
+          rel="alternate" 
+          type="application/rss+xml" 
+          title="BYZAS Blog RSS Feed" 
+          href="https://byzas.co/rss.xml" 
+        />
 
         {/* Open Graph Tags */}
         <meta property="og:title" content="BYZAS Insights | Executive Travel Guides Turkey" />
@@ -189,6 +214,44 @@ export default function Blog() {
 
       <section className="py-20 bg-darker-blue">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Search and Filter Section */}
+          {posts.length > 0 && (
+            <div className="mb-12">
+              {/* Search Bar */}
+              <div className="max-w-2xl mx-auto mb-8">
+                <div className="relative">
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <input
+                    type="search"
+                    placeholder="Search articles..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-12 pr-4 py-3 bg-midnight-blue border border-brushed-gold/30 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-brushed-gold transition-default"
+                  />
+                </div>
+              </div>
+
+              {/* Category Filter */}
+              {categories.length > 1 && (
+                <div className="flex flex-wrap justify-center gap-3">
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`px-6 py-2 rounded-lg font-semibold transition-all duration-200 ${
+                        selectedCategory === category
+                          ? 'bg-brushed-gold text-midnight-blue'
+                          : 'bg-midnight-blue border border-brushed-gold/30 text-gray-300 hover:border-brushed-gold hover:text-white'
+                      }`}
+                    >
+                      {category === 'all' ? 'All Articles' : category}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {loading ? (
             <div className="text-center py-20">
               <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-brushed-gold border-r-transparent"></div>
@@ -210,48 +273,97 @@ export default function Blog() {
                 </p>
               </div>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {posts.map((post) => (
-                <article
-                  key={post.id}
-                  className="bg-midnight-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default group"
-                >
-                  {post.category && (
-                    <span className="inline-block px-3 py-1 bg-brushed-gold/20 text-brushed-gold text-xs font-semibold rounded mb-4">
-                      {post.category}
-                    </span>
-                  )}
-
-                  <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-4 group-hover:text-brushed-gold transition-default">
-                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-                  </h2>
-
-                  <div className="flex items-center space-x-4 text-gray-400 text-sm mb-4">
-                    <div className="flex items-center space-x-1">
-                      <Calendar className="h-4 w-4" />
-                      <span>{formatDate(post.published_date)}</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <Clock className="h-4 w-4" />
-                      <span>{post.read_time_minutes} min read</span>
-                    </div>
-                  </div>
-
-                  {post.excerpt && (
-                    <p className="text-gray-300 leading-relaxed mb-6">{post.excerpt}</p>
-                  )}
-
-                  <Link
-                    to={`/blog/${post.slug}`}
-                    className="inline-flex items-center space-x-2 text-brushed-gold hover:text-brushed-gold/80 font-semibold transition-default"
-                  >
-                    <span>Read Full Article</span>
-                    <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </article>
-              ))}
+          ) : filteredPosts.length === 0 ? (
+            <div className="text-center py-20">
+              <h3 className="text-2xl font-display font-bold text-white mb-4">
+                No articles found
+              </h3>
+              <p className="text-gray-300 mb-6">
+                Try adjusting your search or filter to find what you're looking for.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('all');
+                }}
+                className="px-6 py-2 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default"
+              >
+                Clear Filters
+              </button>
             </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {filteredPosts.map((post) => (
+                  <article
+                    key={post.id}
+                    className="bg-midnight-blue border border-brushed-gold/30 rounded-lg overflow-hidden hover:border-brushed-gold/60 transition-default group"
+                  >
+                    {/* Featured Image */}
+                    {post.featured_image_url && (
+                      <Link to={`/blog/${post.slug}`} className="block overflow-hidden">
+                        <img
+                          src={post.featured_image_url}
+                          alt={post.title}
+                          loading="lazy"
+                          width="800"
+                          height="450"
+                          className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </Link>
+                    )}
+
+                    <div className="p-8">
+                      {post.category && (
+                        <span className="inline-block px-3 py-1 bg-brushed-gold/20 text-brushed-gold text-xs font-semibold rounded mb-4">
+                          {post.category}
+                        </span>
+                      )}
+
+                      <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-4 group-hover:text-brushed-gold transition-default">
+                        <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h2>
+
+                      <div className="flex flex-wrap items-center gap-4 text-gray-400 text-sm mb-4">
+                        {post.author && (
+                          <div className="flex items-center space-x-1">
+                            <User className="h-4 w-4" />
+                            <span>{post.author}</span>
+                          </div>
+                        )}
+                        <div className="flex items-center space-x-1">
+                          <Calendar className="h-4 w-4" />
+                          <span>{formatDate(post.published_date)}</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <Clock className="h-4 w-4" />
+                          <span>{post.read_time_minutes} min read</span>
+                        </div>
+                      </div>
+
+                      {post.excerpt && (
+                        <p className="text-gray-300 leading-relaxed mb-6">{post.excerpt}</p>
+                      )}
+
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="inline-flex items-center space-x-2 text-brushed-gold hover:text-brushed-gold/80 font-semibold transition-default"
+                      >
+                        <span>Read Full Article</span>
+                        <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {/* Results Count */}
+              {(searchQuery || selectedCategory !== 'all') && (
+                <div className="mt-8 text-center text-gray-400">
+                  Showing {filteredPosts.length} of {posts.length} article{posts.length !== 1 ? 's' : ''}
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>
