@@ -67,7 +67,6 @@ export default function Contact() {
         gdprConsent: false,
       });
 
-      // Auto-hide success message after 5 seconds
       setTimeout(() => setSubmitStatus('idle'), 5000);
     } catch (error) {
       console.error('Error submitting form:', error);
@@ -90,7 +89,6 @@ export default function Contact() {
 
       <div className="min-h-screen bg-midnight-blue pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
           <div className="text-center mb-16">
             <h1 className="font-playfair text-4xl md:text-5xl font-bold text-white mb-6">
               Get in Touch
@@ -101,7 +99,6 @@ export default function Contact() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12 mb-16">
-            {/* Contact Form */}
             <div className="bg-darker-blue rounded-xl p-8 border border-brushed-gold/20">
               <h2 className="font-playfair text-2xl font-bold text-white mb-6">Send Us a Message</h2>
               
@@ -161,7 +158,6 @@ export default function Contact() {
                   required
                 />
 
-                {/* GDPR Consent */}
                 <div className="flex items-start space-x-3">
                   <input
                     type="checkbox"
@@ -185,7 +181,6 @@ export default function Contact() {
                   </label>
                 </div>
 
-                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -194,7 +189,6 @@ export default function Contact() {
                   {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>
 
-                {/* Status Messages */}
                 {submitStatus === 'success' && (
                   <div className="p-4 bg-green-500/10 border border-green-500 rounded-lg text-green-400 text-center">
                     Thank you! Your message has been sent successfully. We'll get back to you soon.
@@ -209,8 +203,54 @@ export default function Contact() {
               </form>
             </div>
 
-            {/* Contact Information */}
             <div className="space-y-8">
-              {/* Map */}
               <div className="bg-darker-blue rounded-xl overflow-hidden border border-brushed-gold/20 h-[400px]">
-                <Le
+                <LeafletMap />
+              </div>
+
+              <div className="bg-darker-blue rounded-xl p-8 border border-brushed-gold/20 space-y-6">
+                <h3 className="font-playfair text-2xl font-bold text-white mb-6">Contact Information</h3>
+                
+                <div className="flex items-start space-x-4">
+                  <Phone className="h-6 w-6 text-brushed-gold flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="text-white font-semibold">Phone</p>
+                    <a href="tel:+905434808877" className="text-gray-300 hover:text-brushed-gold transition-colors">
+                      +90 543 480 8877
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <Mail className="h-6 w-6 text-brushed-gold flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="text-white font-semibold">Email</p>
+                    <a href="mailto:info@chauffeurdrive.info" className="text-gray-300 hover:text-brushed-gold transition-colors">
+                      info@chauffeurdrive.info
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <MapPin className="h-6 w-6 text-brushed-gold flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="text-white font-semibold">Location</p>
+                    <p className="text-gray-300">Istanbul, Turkey</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <Clock className="h-6 w-6 text-brushed-gold flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="text-white font-semibold">Availability</p>
+                    <p className="text-gray-300">24/7 - Available Every Day</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
