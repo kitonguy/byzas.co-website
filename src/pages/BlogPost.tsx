@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Clock, Calendar, User, ArrowLeft, List } from 'lucide-react';
 import { supabase, BlogPost as BlogPostType } from '../lib/supabase';
+import { BLOG_POSTS } from '../data/blogPosts';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
@@ -36,9 +37,18 @@ export default function BlogPost() {
         .maybeSingle();
 
       if (error) throw error;
-      setPost(data);
+
+      if (data) {
+        setPost(data);
+      } else {
+        const staticPost = BLOG_POSTS.find(p => p.slug === slug);
+        setPost(staticPost || null);
+      }
     } catch (error) {
       console.error('Error fetching post:', error);
+
+      const staticPost = BLOG_POSTS.find(p => p.slug === slug);
+      setPost(staticPost || null);
     } finally {
       setLoading(false);
     }
@@ -83,6 +93,22 @@ export default function BlogPost() {
         }
       } catch (error) {
         console.error('Error fetching related posts:', error);
+
+        const staticRelated = BLOG_POSTS
+          .filter(p => p.slug !== post.slug)
+          .filter(p => !post.category || p.category === post.category)
+          .slice(0, 3);
+
+        if (staticRelated.length < 3) {
+          const moreStatic = BLOG_POSTS
+            .filter(p => p.slug !== post.slug)
+            .filter(p => !staticRelated.find(sr => sr.slug === p.slug))
+            .slice(0, 3 - staticRelated.length);
+
+          setRelatedPosts([...staticRelated, ...moreStatic]);
+        } else {
+          setRelatedPosts(staticRelated);
+        }
       }
     };
 

@@ -3,11 +3,12 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Clock, Calendar, ArrowRight, User, Search } from 'lucide-react';
 import { supabase, BlogPost } from '../lib/supabase';
+import { BLOG_POSTS } from '../data/blogPosts';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
 export default function Blog() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -25,7 +26,10 @@ export default function Blog() {
         .order('published_date', { ascending: false });
 
       if (error) throw error;
-      setPosts(data || []);
+
+      if (data && data.length > 0) {
+        setPosts(data);
+      }
     } catch (error) {
       console.error('Error fetching posts:', error);
     } finally {

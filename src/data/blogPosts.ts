@@ -1,21 +1,8 @@
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  author: string;
-  category?: string;
-  published_date: string;
-  updated_date?: string;
-  read_time_minutes: number;
-  featured_image_url?: string;
-  meta_title?: string;
-  meta_description?: string;
-  meta_keywords?: string;
-};
+import type { BlogPost as SupabaseBlogPost } from '../lib/supabase';
 
-export const BLOG_POSTS: BlogPost[] = [
+export const BLOG_POSTS: SupabaseBlogPost[] = [
   {
+    id: 'static-1',
     slug: 'bodrum-luxury-travel-private-driver',
     title: 'Bodrum\'da Lüks Seyahat: Özel Şoför ile VIP Deneyimi',
     excerpt: 'Bodrum\'da lüks seyahat deneyimini keşfedin.',
@@ -23,10 +10,12 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'BYZAS Editorial',
     category: 'Bodrum',
     published_date: '2025-01-01',
+    updated_date: '2025-01-01',
     read_time_minutes: 8,
     featured_image_url: 'https://byzas.co/bodrum.jpg',
     meta_title: 'Bodrum Lüks Seyahat | BYZAS',
     meta_description: 'Bodrum\'da profesyonel özel şoför hizmetiyle lüks seyahat deneyimi.',
     meta_keywords: 'bodrum özel şoför',
+    published: true,
   },
 ];
