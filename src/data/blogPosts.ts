@@ -44,4 +44,87 @@ export const BLOG_POSTS: SupabaseBlogPost[] = [
     published: true,
   },
 
-  // 3) VIP Airport Transfers
+  // 3) VIP Airport Transfers in Istanbul
+  {
+    id: 'static-3',
+    slug: 'vip-airport-transfers-istanbul-guide',
+    title: 'The Ultimate Guide to VIP Airport Transfers in Istanbul: What Every Executive Should Know',
+    excerpt:
+      'Comprehensive guide to VIP airport transfers in Istanbul for executives and diplomats, covering IST & SAW, professional chauffeurs, traffic strategies, and security-focused transportation.',
+    content: `<p>Content coming soon.</p>`,
+    author: 'Timurhan Camadan',
+    category: 'Istanbul Travel Guide',
+    published_date: '2024-12-15',
+    updated_date: undefined,
+    read_time_minutes: 8,
+    featured_image_url: '/airport-transfer-vip.webp',
+    meta_title: 'VIP Airport Transfers in Istanbul | BYZAS',
+    meta_description:
+      'VIP airport transfer guide for Istanbul explaining IST/SAW options, professional chauffeur services, and security measures.',
+    meta_keywords: 'VIP airport transfer Istanbul, IST SAW chauffeur service, executive airport transfer Turkey',
+    published: true,
+  },
+
+  // 4) Corporate Roadshows in Turkey
+  {
+    id: 'static-4',
+    slug: 'corporate-roadshows-turkey-guide',
+    title: 'Corporate Roadshows in Turkey: Mastering Multi-City Business Logistics',
+    excerpt:
+      'Guide to organizing corporate roadshows across Istanbul, Ankara, Izmir, and Bursa with professional logistics, transportation strategy, and scheduling best practices.',
+    content: `<p>Content coming soon.</p>`,
+    author: 'Timurhan Camadan',
+    category: 'Corporate Travel & Business Logistics',
+    published_date: '2024-11-05',
+    updated_date: '2025-12-26',
+    read_time_minutes: 9,
+    featured_image_url: '/roadshow-s-class-hero.webp',
+    meta_title: 'Corporate Roadshows in Turkey | BYZAS',
+    meta_description:
+      'Multi-city corporate roadshow guide for Turkey covering Istanbul–Ankara–Izmir routes, transport strategy, and executive coordination.',
+    meta_keywords: 'corporate roadshow Turkey, Istanbul Ankara Izmir business logistics, executive roadshow transport',
+    published: true,
+  },
+
+  // 5) Bodrum Luxury Travel Guide
+  {
+    id: 'static-5',
+    slug: 'bodrum-luxury-travel-private-driver',
+    title: "Bodrum Luxury Travel Guide: Experiencing Turkey's Riviera with a Private Driver",
+    excerpt:
+      "Luxury travel guide to Bodrum's peninsula—Türkbükü, Yalıkavak, Gümüşlük—showing how a private chauffeur unlocks hidden beaches, top restaurants and insider-only experiences on Turkey's Riviera.",
+    content: `<p>Content coming soon.</p>`,
+    author: 'Timurhan Camadan',
+    category: 'Luxury Travel & Destinations',
+    published_date: '2024-10-10',
+    updated_date: '2025-12-26',
+    read_time_minutes: 10,
+    featured_image_url: '/bodrum-hero.webp',
+    meta_title: 'Bodrum Luxury Travel Guide with Private Driver | BYZAS',
+    meta_description:
+      'Luxury travel guide to Bodrum with a private driver, covering elite beach clubs, bohemian Gümüşlük, hidden coves, and bespoke chauffeur-driven itineraries.',
+    meta_keywords: 'Bodrum private driver, Bodrum luxury travel guide, Türkbükü Yalıkavak Gümüşlük chauffeur',
+    published: true,
+  },
+
+  // 6) Ankara Business Travel Guide
+  {
+    id: 'static-6',
+    slug: 'ankara-business-travel-guide',
+    title: "Ankara Business Travel Guide: Navigating Turkey's Capital with Executive Transportation",
+    excerpt:
+      "Executive travel guide to Ankara, Turkey's political and diplomatic capital, focusing on business districts, protocol, and why professional chauffeur services are essential for government meetings.",
+    content: `<p>Content coming soon.</p>`,
+    author: 'Timurhan Camadan',
+    category: 'Business Travel & Diplomatic Services',
+    published_date: '2024-09-18',
+    updated_date: '2025-12-26',
+    read_time_minutes: 8,
+    featured_image_url: '/ankara-hero.webp',
+    meta_title: 'Ankara Business Travel & Diplomatic Transportation Guide | BYZAS',
+    meta_description:
+      'Business travel guide to Ankara covering government districts, diplomatic protocol, executive transportation logistics, and hotel/dining recommendations for official visits.',
+    meta_keywords: 'Ankara business travel guide, Ankara executive transportation, Ankara diplomatic protocol chauffeur',
+    published: true,
+  },
+];
