@@ -2,6 +2,10 @@
 command = "npx vite build"
 publish = "dist"
 
+[build.environment]
+VITE_SUPABASE_URL = "https://oqqtmlmrsqjsyzfpukhu.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xcXRtbG1yc3Fqc3l6ZnB1a2h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY1OTQwNzYsImV4cCI6MjA4MjE3MDA3Nn0.C6lnCwqdSDpif8M9Xl6D2l_BJ7hJXxqozYp29fbmBM0"
+
 [[headers]]
 for = "/*"
 
@@ -11,7 +15,7 @@ X-Content-Type-Options = "nosniff"
 X-XSS-Protection = "1; mode=block"
 Referrer-Policy = "strict-origin-when-cross-origin"
 Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
-Content-Security-Policy = "      default-src 'self';\n      script-src 'self' 'unsafe-inline' 'unsafe-eval'\n        https://translate.google.com\n        https://translate.googleapis.com\n        https://www.googletagmanager.com\n        https://www.google-analytics.com\n        https://www.google.com\n        https://www.gstatic.com\n        https://challenges.cloudflare.com\n        https://cdn.jsdelivr.net\n        https://unpkg.com;\n      style-src 'self' 'unsafe-inline'\n        https://translate.googleapis.com\n        https://fonts.googleapis.com;\n      img-src 'self' data: https: blob:;\n      font-src 'self' data:\n        https://fonts.gstatic.com\n        https://translate.googleapis.com;\n      connect-src 'self'\n        https://translate.googleapis.com\n        https://www.google-analytics.com\n        https://analytics.google.com\n        https://www.googletagmanager.com\n        https://*.ingest.sentry.io;\n      frame-src 'self'\n        https://translate.google.com\n        https://www.youtube.com\n        https://www.google.com;\n      object-src 'none';\n      base-uri 'self';\n      form-action 'self';\n      upgrade-insecure-requests;\n    "
+Content-Security-Policy = "      default-src 'self';\n      script-src 'self' 'unsafe-inline' 'unsafe-eval'\n        https://translate.google.com\n        https://translate.googleapis.com\n        https://www.googletagmanager.com\n        https://www.google-analytics.com\n        https://www.google.com\n        https://www.gstatic.com\n        https://challenges.cloudflare.com\n        https://cdn.jsdelivr.net\n        https://unpkg.com;\n      style-src 'self' 'unsafe-inline'\n        https://translate.googleapis.com\n        https://fonts.googleapis.com;\n      img-src 'self' data: https: blob:;\n      font-src 'self' data:\n        https://fonts.gstatic.com\n        https://translate.googleapis.com;\n      connect-src 'self'\n        https://translate.googleapis.com\n        https://www.google-analytics.com\n        https://analytics.google.com\n        https://www.googletagmanager.com\n        https://*.ingest.sentry.io\n        https://oqqtmlmrsqjsyzfpukhu.supabase.co\n        https://*.supabase.co;\n      frame-src 'self'\n        https://translate.google.com\n        https://www.youtube.com\n        https://www.google.com;\n      object-src 'none';\n      base-uri 'self';\n      form-action 'self';\n      upgrade-insecure-requests;\n    "
 
 [[headers]]
 for = "/api/*"

@@ -29,6 +29,13 @@ export default function BlogPost() {
 
   const fetchPost = async (slug: string) => {
     try {
+      if (!supabase) {
+        const staticPost = BLOG_POSTS.find(p => p.slug === slug);
+        setPost(staticPost || null);
+        setLoading(false);
+        return;
+      }
+
       const { data, error } = await supabase
         .from('blog_posts')
         .select('*')
@@ -60,6 +67,25 @@ export default function BlogPost() {
       if (!post) return;
 
       try {
+        if (!supabase) {
+          const staticRelated = BLOG_POSTS
+            .filter(p => p.slug !== post.slug)
+            .filter(p => !post.category || p.category === post.category)
+            .slice(0, 3);
+
+          if (staticRelated.length < 3) {
+            const moreStatic = BLOG_POSTS
+              .filter(p => p.slug !== post.slug)
+              .filter(p => !staticRelated.find(sr => sr.slug === p.slug))
+              .slice(0, 3 - staticRelated.length);
+
+            setRelatedPosts([...staticRelated, ...moreStatic]);
+          } else {
+            setRelatedPosts(staticRelated);
+          }
+          return;
+        }
+
         // First try to get posts from same category
         let query = supabase
           .from('blog_posts')
