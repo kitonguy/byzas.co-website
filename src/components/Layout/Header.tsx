@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail, Globe } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navigation = [
@@ -12,36 +12,11 @@ const navigation = [
   { name: 'Contact', href: '/contact' },
 ];
 
-const languages = [
-  { code: 'en', name: 'English', flag: '🇬🇧' },
-  { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-  { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'ar', name: 'العربية', flag: '🇸🇦' },
-  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-  { code: 'zh-CN', name: '中文', flag: '🇨🇳' },
-];
-
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState(languages[0]);
   const location = useLocation();
 
   const isActive = (path: string) => location.pathname === path;
-
-  const changeLanguage = (lang: typeof languages[0]) => {
-    setCurrentLang(lang);
-    setLangMenuOpen(false);
-    
-    // Google Translate fonksiyonunu çağır
-    const googleTranslateCombo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
-    if (googleTranslateCombo) {
-      googleTranslateCombo.value = lang.code;
-      googleTranslateCombo.dispatchEvent(new Event('change'));
-    }
-  };
 
   return (
     <header className="fixed w-full z-50 bg-midnight-blue/95 backdrop-blur-sm border-b border-brushed-gold/20">
@@ -81,7 +56,7 @@ export default function Header() {
             ))}
           </div>
 
-          {/* Contact & Language */}
+          {/* Contact & CTA */}
           <div className="hidden lg:flex lg:items-center lg:space-x-4">
             {/* Phone */}
             <a
@@ -91,42 +66,6 @@ export default function Header() {
               <Phone className="h-4 w-4" />
               <span>+90 543 480 8877</span>
             </a>
-
-            {/* Language Selector */}
-            <div className="relative">
-              <button
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-darker-blue border border-brushed-gold/30 hover:border-brushed-gold/60 transition-all duration-200"
-              >
-                <Globe className="h-4 w-4 text-brushed-gold" />
-                <span className="text-sm text-white">{currentLang.flag}</span>
-                <span className="text-sm text-white">{currentLang.code.toUpperCase()}</span>
-              </button>
-
-              <AnimatePresence>
-                {langMenuOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute right-0 mt-2 w-48 bg-midnight-blue border border-brushed-gold/30 rounded-lg shadow-xl overflow-hidden"
-                  >
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => changeLanguage(lang)}
-                        className={`w-full flex items-center space-x-3 px-4 py-3 text-left hover:bg-darker-blue transition-colors duration-200 ${
-                          currentLang.code === lang.code ? 'bg-darker-blue' : ''
-                        }`}
-                      >
-                        <span className="text-xl">{lang.flag}</span>
-                        <span className="text-sm text-white">{lang.name}</span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
 
             {/* Get Quote Button */}
             <Link
@@ -177,27 +116,6 @@ export default function Header() {
                     {item.name}
                   </Link>
                 ))}
-                
-                {/* Mobile Language Selector */}
-                <div className="px-3 py-2">
-                  <div className="text-xs text-gray-400 mb-2">Language</div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => changeLanguage(lang)}
-                        className={`flex items-center space-x-2 px-3 py-2 rounded-lg border ${
-                          currentLang.code === lang.code
-                            ? 'border-brushed-gold bg-darker-blue'
-                            : 'border-gray-700 hover:border-brushed-gold/50'
-                        }`}
-                      >
-                        <span>{lang.flag}</span>
-                        <span className="text-sm text-white">{lang.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
 
                 <div className="px-3 pt-4 space-y-2">
                   <a
@@ -220,9 +138,6 @@ export default function Header() {
           )}
         </AnimatePresence>
       </nav>
-
-      {/* Hidden Google Translate Element */}
-      <div id="google_translate_element" style={{ display: 'none' }}></div>
     </header>
   );
 }
