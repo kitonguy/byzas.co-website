@@ -1,41 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Clock, Calendar, ArrowRight, User, Search } from 'lucide-react';
-import { supabase, BlogPost } from '../lib/supabase';
-import { BLOG_POSTS } from '../data/blogPosts';
+import { BLOG_POSTS, BlogPost } from '../data/blogPosts';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
 export default function Blog() {
-  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
-  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
-  useEffect(() => {
-    fetchPosts();
-  }, []);
-
-  const fetchPosts = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('blog_posts')
-        .select('*')
-        .eq('published', true)
-        .order('published_date', { ascending: false });
-
-      if (error) throw error;
-
-      if (data && data.length > 0) {
-        setPosts(data);
-      }
-    } catch (error) {
-      console.error('Error fetching posts:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const posts = BLOG_POSTS;
+  const loading = false;
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
