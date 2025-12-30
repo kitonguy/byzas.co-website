@@ -8,7 +8,85 @@ export const BLOG_POSTS: SupabaseBlogPost[] = [
     title: 'Executive Protection in Turkey: A Comprehensive Guide for High-Profile Travelers',
     excerpt:
       'Complete guide to executive protection services in Turkey for CEOs, diplomats, and high-profile travelers, including close protection, secure transport, and threat assessment.',
-    content: `<p>Content coming soon.</p>`,
+    content: `
+<h2 id="quick-answer">Quick Answer: Who Needs Executive Protection in Turkey?</h2>
+<p>Executive protection in Turkey is essential for high-profile travelers such as CEOs, diplomats, investors, celebrities, and ultra-high-net-worth individuals who require discreet security, advance planning, and secure transportation rather than ad-hoc bodyguards or basic drivers.</p>
+<p>Professional protection combines Turkish Special Forces–trained close protection officers, armored or high-spec vehicles, route planning, threat assessment, and coordination with hotels, venues, and local authorities to ensure safety without disrupting business or travel plans.</p>
+
+<img src="/close-protection.webp" alt="Close protection officer guarding a family in Turkey" style="margin: 2rem 0; border-radius: 12px; width: 100%; max-height: 480px; object-fit: cover;" />
+
+<h2 id="why-turkey">Why Turkey Requires Professional Protection</h2>
+<p>Turkey is a strategically important country at the crossroads of Europe, Asia, and the Middle East, hosting major diplomatic missions, multinational headquarters, energy projects, and global events.</p>
+<p>Most visits are incident-free, but high-profile travelers can face elevated risks such as targeted crime, political demonstrations, corporate espionage, or unwanted attention from media and the public—especially in Istanbul, Ankara, and major resort destinations.</p>
+
+<h2 id="who-needs-protection">Who Typically Uses Executive Protection in Turkey?</h2>
+<ul>
+  <li>CEOs and C-suite executives visiting for M&amp;A, negotiations, or high-value deals.</li>
+  <li>Diplomats, government delegations, and international organization representatives.</li>
+  <li>Ultra-high-net-worth individuals, family offices, and private investors.</li>
+  <li>Public figures and celebrities who need discretion and crowd management.</li>
+  <li>Witnesses, legal teams, or individuals involved in sensitive litigation.</li>
+</ul>
+
+<h2 id="services">Core Components of Executive Protection</h2>
+<p>True executive protection is an integrated security program, not just a bodyguard standing next to you.</p>
+<p>Key elements include advance planning, secure transportation, close protection officers, communications, and contingency plans for medical or security incidents.</p>
+
+<h3 id="advance-work">Advance Work &amp; Threat Assessment</h3>
+<ul>
+  <li>Pre-travel risk assessment covering cities, neighborhoods, and venues.</li>
+  <li>Route analysis from airports to hotels, offices, and event locations.</li>
+  <li>Identification of safe hospitals, police stations, and secure fall-back locations.</li>
+  <li>Coordination with hotel security and venue management.</li>
+</ul>
+
+<h3 id="secure-transport">Secure Transportation &amp; Armored Vehicles</h3>
+<p>Executive movements in Turkey should use vetted chauffeurs trained to work with security teams, with vehicles specified according to threat level.</p>
+<p>For most corporate travelers, late-model Mercedes S-Class or V-Class with defensive driving–trained chauffeurs is sufficient; for elevated risk profiles, armored S-Class or SUVs with ballistic protection are recommended.</p>
+
+<img src="/armored-mercedes-s-class.webp" alt="Armored Mercedes S-Class used for executive protection in Turkey" style="margin: 2rem 0; border-radius: 12px; width: 100%; max-height: 480px; object-fit: cover;" />
+
+<h3 id="close-protection-officers">Close Protection Officers (CPOs)</h3>
+<ul>
+  <li>Typically former Turkish Special Forces, police, or intelligence personnel.</li>
+  <li>Trained in protective driving, surveillance detection, and emergency response.</li>
+  <li>Operate discreetly in suits, blending with corporate environments.</li>
+  <li>Can support family members, children, and household staff where required.</li>
+</ul>
+
+<h2 id="turkey-destinations">Key Locations: Istanbul, Ankara, and Coastal Resorts</h2>
+<h3>Istanbul</h3>
+<p>Turkey’s commercial capital and main point of entry, with heavy traffic, crowded public areas, and major corporate and diplomatic activity.</p>
+<p>Protection in Istanbul focuses on secure airport transfers, hotel-to-meeting movements in districts such as Levent, Maslak, Beşiktaş, and Ataşehir, and secure access to restaurants, events, and private residences.</p>
+
+<h3>Ankara</h3>
+<p>The political and diplomatic center where ministries, embassies, and government agencies are located.</p>
+<p>Executive protection in Ankara requires strict protocol awareness, punctuality for official appointments, and familiarity with government compound access procedures.</p>
+
+<h3>Coastal Destinations</h3>
+<p>Bodrum, Antalya, and other resort areas attract high-net-worth visitors, yacht owners, and celebrities during summer.</p>
+<p>Protection assignments here often combine residential/villa security, secure marina transfers, and low-profile presence at beach clubs and restaurants.</p>
+
+<h2 id="selecting-provider">How to Choose an Executive Protection Provider in Turkey</h2>
+<ul>
+  <li>Verify background: prior military, police, or intelligence service with documented training.</li>
+  <li>Check that security and transportation are coordinated under one operations center.</li>
+  <li>Confirm licensing, insurance coverage, and ability to sign NDAs.</li>
+  <li>Ask for anonymized case studies or references for similar profiles (CEOs, diplomats, etc.).</li>
+</ul>
+
+<h2 id="working-with-team">How to Work Effectively with Your Protection Team</h2>
+<ul>
+  <li>Share your full itinerary, including unofficial or social plans.</li>
+  <li>Be transparent about concerns, sensitive meetings, or potential threats.</li>
+  <li>Respect security recommendations about routes, timing, and venues.</li>
+  <li>Establish clear communication channels (primary and backup) before arrival.</li>
+</ul>
+
+<h2 id="conclusion">Conclusion: Discreet Security, Not Visible Drama</h2>
+<p>Executive protection in Turkey should feel unobtrusive, professional, and calm—enhancing your ability to conduct business and enjoy your stay, not drawing attention or creating discomfort.</p>
+<p>With the right team, secure transportation, and proper planning, high-profile travelers can operate in Turkey with confidence, discretion, and efficiency.</p>
+    `,
     author: 'Timurhan Camadan',
     category: 'Security & Executive Protection',
     published_date: '2024-11-28',
@@ -78,7 +156,7 @@ export const BLOG_POSTS: SupabaseBlogPost[] = [
     published_date: '2024-11-05',
     updated_date: '2025-12-26',
     read_time_minutes: 9,
-    featured_image_url: '/roadshow-s_class-hero.webp',
+    featured_image_url: '/roadshow-s-class-hero.webp',
     meta_title: 'Corporate Roadshows in Turkey | BYZAS',
     meta_description:
       'Multi-city corporate roadshow guide for Turkey covering Istanbul–Ankara–Izmir routes, transport strategy, and executive coordination.',
