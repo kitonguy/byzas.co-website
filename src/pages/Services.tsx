@@ -434,7 +434,7 @@ export default function Services() {
               <div className="order-2 lg:order-1">
 
                 <img
-                  src="/corporate-roadshow.jpg"
+                  src="/corporate-roadshow.webp"
                   alt="Mercedes-Benz V-Class luxury van BYZAS corporate roadshow multi-day logistics mobile office Turkey business travel"
                   loading="lazy"
                   width="1200"
