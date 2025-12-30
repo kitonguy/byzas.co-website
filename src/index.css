@@ -45,3 +45,82 @@
   margin-bottom: 1.5rem !important;
   font-weight: 700 !important;
 }
+
+/* Google Translate Widget Custom Styling */
+#google_translate_element,
+#google_translate_element_mobile {
+  display: inline-block;
+}
+
+#google_translate_element select,
+#google_translate_element_mobile select {
+  background-color: #1a1a1a;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#google_translate_element select:hover,
+#google_translate_element_mobile select:hover {
+  background-color: #2a2a2a;
+  border-color: #e5c158;
+}
+
+#google_translate_element select:focus,
+#google_translate_element_mobile select:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+}
+
+/* Hide Google branding */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  margin: 0 !important;
+}
+
+/* Remove top banner padding */
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+.skiptranslate {
+  display: inline-block !important;
+}
+
+/* Match site design colors */
+.goog-te-combo option {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 1024px) {
+  #google_translate_element {
+    display: none;
+  }
+
+  #google_translate_element_mobile {
+    display: block;
+  }
+
+  #google_translate_element_mobile select {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+}
