@@ -67,9 +67,6 @@ export default function Header() {
               <span>+90 543 480 8877</span>
             </a>
 
-            {/* Google Translate Widget */}
-            <div id="google_translate_element" className="inline-block"></div>
-
             {/* Get Quote Button */}
             <Link
               to="/contact"
@@ -121,11 +118,6 @@ export default function Header() {
                 ))}
 
                 <div className="px-3 pt-4 space-y-3">
-                  {/* Mobile Language Selector */}
-                  <div className="lg:hidden flex justify-center py-2 border-t border-b border-brushed-gold/20">
-                    <div id="google_translate_element_mobile"></div>
-                  </div>
-
                   <a
                     href="tel:+905434808877"
                     className="flex items-center space-x-2 text-sm text-gray-300"
