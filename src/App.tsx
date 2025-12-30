@@ -4,6 +4,7 @@ import Header from './components/Layout/Header';
 import Footer from './components/Layout/Footer';
 import WhatsAppButton from './components/Layout/WhatsAppButton';
 import CookieConsent from './components/Shared/CookieConsent';
+import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Fleet from './pages/Fleet';
@@ -19,6 +20,7 @@ function App() {
   return (
     <HelmetProvider>
       <Router>
+        <ScrollToTop />
         <div className="min-h-screen bg-midnight-blue">
           <Header />
           <Routes>
