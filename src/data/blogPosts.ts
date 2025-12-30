@@ -59,7 +59,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Corporate Travel & Business Logistics',
     published_date: '2024-11-05',
     read_time_minutes: 9,
-    featured_image_url: '/roadshow-s-class-hero.webp',
+    featured_image_url: '/roadshow-s_class-hero.webp',
     meta_title: 'Corporate Roadshows in Turkey | Multi-City Logistics Guide',
     meta_description:
       'Guide to organizing corporate roadshows across Turkey. Learn how to coordinate multi-city executive travel with professional transportation, scheduling strategies, and business logistics support.',
