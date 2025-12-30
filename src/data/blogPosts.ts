@@ -78,7 +78,7 @@ export const BLOG_POSTS: SupabaseBlogPost[] = [
     published_date: '2024-11-05',
     updated_date: '2025-12-26',
     read_time_minutes: 9,
-    featured_image_url: '/roadshow-s-class-hero.webp',
+    featured_image_url: '/roadshow-s_class-hero.webp',
     meta_title: 'Corporate Roadshows in Turkey | BYZAS',
     meta_description:
       'Multi-city corporate roadshow guide for Turkey covering Istanbul–Ankara–Izmir routes, transport strategy, and executive coordination.',
