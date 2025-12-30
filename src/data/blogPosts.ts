@@ -244,7 +244,7 @@ export const BLOG_POSTS: BlogPost[] = [
   hyperbole—it's a genuine operational differentiator that places the service among the world's most capable executive protection providers.
 </p>
 
-<img src="/armored-mercedes-s-class.webp" alt="Armored Mercedes S-Class - BYZAS Executive Protection Turkey" loading="lazy" class="w-full rounded-lg my-8" />
+<img src="/armored-mercedes_s_class.webp" alt="Armored Mercedes S-Class - BYZAS Executive Protection Turkey" loading="lazy" class="w-full rounded-lg my-8" />
 
 <h2>Armored Vehicles: When and Why</h2>
 <p>
