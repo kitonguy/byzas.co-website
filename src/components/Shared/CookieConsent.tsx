@@ -47,7 +47,12 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6 gpu-accelerate"
+          className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6"
+          style={{
+            transform: 'translateZ(0)',
+            backfaceVisibility: 'hidden',
+            willChange: 'transform',
+          }}
         >
           <div className="max-w-6xl mx-auto bg-midnight-blue border-2 border-brushed-gold/40 rounded-lg shadow-2xl overflow-hidden">
             <div className="relative p-6 md:p-8">
@@ -55,6 +60,7 @@ export default function CookieConsent() {
                 onClick={handleDecline}
                 className="absolute top-4 right-4 text-gray-400 hover:text-white transition-default"
                 aria-label="Close cookie banner"
+                style={{ transform: 'translateZ(0)' }}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -98,6 +104,7 @@ export default function CookieConsent() {
                     whileTap={{ scale: 0.98 }}
                     onClick={handleAccept}
                     className="px-6 py-3 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default whitespace-nowrap"
+                    style={{ transform: 'translateZ(0)' }}
                   >
                     Kabul Et / Accept
                   </motion.button>
@@ -106,6 +113,7 @@ export default function CookieConsent() {
                     whileTap={{ scale: 0.98 }}
                     onClick={handleDecline}
                     className="px-6 py-3 bg-darker-blue text-white font-semibold rounded-lg border border-gray-700 hover:border-gray-600 transition-default whitespace-nowrap"
+                    style={{ transform: 'translateZ(0)' }}
                   >
                     Reddet / Decline
                   </motion.button>
