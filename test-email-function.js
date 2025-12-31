@@ -3,11 +3,11 @@ const supabaseUrl = "https://oqqtmlmrsqjsyzfpukhu.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xcXRtbG1yc3Fqc3l6ZnB1a2h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY1OTQwNzYsImV4cCI6MjA4MjE3MDA3Nn0.C6lnCwqdSDpif8M9Xl6D2l_BJ7hJXxqozYp29fbmBM0";
 
 const testData = {
-  name: "Test User",
+  name: "Production Test",
   email: "test@example.com",
   phone: "+90 555 123 4567",
   service: "Airport Transfer",
-  message: "This is a test message to verify the email function works correctly."
+  message: "This is a PRODUCTION test to verify emails are sent from noreply@mail.byzas.co to info@chauffeurdrive.info"
 };
 
 console.log("Testing Edge Function:");
