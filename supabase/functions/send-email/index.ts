@@ -150,11 +150,13 @@ Deno.serve(async (req: Request) => {
     `;
 
     console.log("Step 5: Preparing email payload");
+    // NOTE: Resend test mode - can only send to verified email (webcmdn@gmail.com)
+    // After domain verification, change this back to info@chauffeurdrive.info
     const emailPayload = {
       from: "BYZAS Contact Form <onboarding@resend.dev>",
-      to: ["info@chauffeurdrive.info"],
+      to: ["webcmdn@gmail.com"], // TEST MODE: Change to info@chauffeurdrive.info after domain verification
       replyTo: email,
-      subject: `New Contact Form - ${name} - ${service || 'General Inquiry'}`,
+      subject: `[TEST] New Contact Form - ${name} - ${service || 'General Inquiry'}`,
       html: emailHtml,
     };
     console.log("Email payload:", {
