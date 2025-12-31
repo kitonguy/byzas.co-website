@@ -17,17 +17,14 @@ export default defineConfig({
     minify: 'esbuild',
     cssMinify: true,
     rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'animation': ['framer-motion'],
-          'icons': ['lucide-react'],
-          'leaflet': ['leaflet', 'react-leaflet']
-        }
+      treeshake: {
+        moduleSideEffects: false,
+        propertyReadSideEffects: false
       }
     },
     chunkSizeWarningLimit: 600,
-    sourcemap: false
+    sourcemap: false,
+    reportCompressedSize: true
   },
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'leaflet', 'react-leaflet']

@@ -9,6 +9,7 @@ interface OptimizedImageProps {
   className?: string;
   objectFit?: 'cover' | 'contain' | 'fill' | 'none';
   sizes?: string;
+  srcSet?: string;
 }
 
 export default function OptimizedImage({
@@ -20,6 +21,7 @@ export default function OptimizedImage({
   className = '',
   objectFit = 'cover',
   sizes = '100vw',
+  srcSet,
 }: OptimizedImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(priority);
@@ -40,7 +42,7 @@ export default function OptimizedImage({
         });
       },
       {
-        rootMargin: '50px',
+        rootMargin: '100px',
       }
     );
 
@@ -59,6 +61,15 @@ export default function OptimizedImage({
 
   const aspectRatio = (height / width) * 100;
 
+  const generateSrcSet = () => {
+    if (srcSet) return srcSet;
+
+    const baseName = src.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+    const ext = src.match(/\.(jpg|jpeg|png|webp)$/i)?.[0] || '.webp';
+
+    return `${baseName}${ext} ${width}w`;
+  };
+
   return (
     <div
       className={`relative overflow-hidden ${className}`}
@@ -67,6 +78,7 @@ export default function OptimizedImage({
       <img
         ref={imgRef}
         src={isInView ? src : undefined}
+        srcSet={isInView ? generateSrcSet() : undefined}
         alt={alt}
         width={width}
         height={height}
@@ -79,7 +91,7 @@ export default function OptimizedImage({
         }`}
         sizes={sizes}
         style={{
-          transform: 'translateZ(0)',
+          transform: 'translate3d(0,0,0)',
           willChange: isLoaded ? 'auto' : 'opacity',
         }}
       />

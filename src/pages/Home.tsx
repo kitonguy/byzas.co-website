@@ -143,28 +143,19 @@ export default function Home() {
 
       <div className="pt-20">
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-          <picture>
-            <source
-              srcSet="/mercedes_s_class.webp"
-              type="image/webp"
-              media="(min-width: 768px)"
-            />
-            <img
-              src="/mercedes_s_class.webp"
-              alt="BYZAS Executive Chauffeur Service Istanbul - Premium Mercedes-Benz S-Class for VIP Transfers"
-              width="1920"
-              height="1080"
-              className="absolute inset-0 w-full h-full object-cover object-center"
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
-              style={{
-                transform: 'translateZ(0)',
-                backfaceVisibility: 'hidden',
-              }}
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" style={{ transform: 'translateZ(0)' }}></div>
+          <img
+            src="/mercedes_s_class.webp"
+            srcSet="/mercedes_s_class.webp 1920w"
+            sizes="100vw"
+            alt="BYZAS Executive Chauffeur Service Istanbul - Premium Mercedes-Benz S-Class for VIP Transfers"
+            width="1920"
+            height="1080"
+            className="hero-img absolute inset-0 w-full h-full object-cover object-center"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" style={{ transform: 'translate3d(0,0,0)' }}></div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight drop-shadow-lg">
@@ -177,14 +168,12 @@ export default function Home() {
               <Link
                 to="/contact"
                 className="px-8 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
-                style={{ transform: 'translateZ(0)' }}
               >
                 Get a Quote
               </Link>
               <Link
                 to="/fleet"
                 className="px-8 py-4 bg-transparent border-2 border-brushed-gold text-brushed-gold font-semibold rounded-lg hover:bg-brushed-gold/10 transition-default text-lg"
-                style={{ transform: 'translateZ(0)' }}
               >
                 View Our Fleet
               </Link>
