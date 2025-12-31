@@ -17,7 +17,12 @@ interface ContactFormData {
 }
 
 Deno.serve(async (req: Request) => {
+  console.log("=== Edge Function Invoked ===");
+  console.log("Request method:", req.method);
+  console.log("Request URL:", req.url);
+
   if (req.method === "OPTIONS") {
+    console.log("Handling OPTIONS preflight request");
     return new Response(null, {
       status: 200,
       headers: corsHeaders,
@@ -25,14 +30,15 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
+    console.log("Step 1: Checking RESEND_API_KEY environment variable");
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    
+
     if (!resendApiKey) {
-      console.error("RESEND_API_KEY environment variable is not set");
+      console.error("CRITICAL: RESEND_API_KEY environment variable is not set");
       return new Response(
-        JSON.stringify({ 
-          success: false, 
-          error: "Email service not configured. Please contact us directly at info@chauffeurdrive.info" 
+        JSON.stringify({
+          success: false,
+          error: "Email service not configured. Please contact us directly at info@chauffeurdrive.info"
         }),
         {
           status: 500,
@@ -40,11 +46,28 @@ Deno.serve(async (req: Request) => {
         }
       );
     }
+    console.log("✓ RESEND_API_KEY found, length:", resendApiKey.length);
 
+    console.log("Step 2: Parsing request body");
     const formData: ContactFormData = await req.json();
+    console.log("✓ Request body parsed successfully");
+    console.log("Form data received:", {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      service: formData.service,
+      hasMessage: !!formData.message
+    });
+
     const { name, email, phone, service, traveldate, message } = formData;
 
+    console.log("Step 3: Validating required fields");
     if (!name || !email || !message) {
+      console.error("Validation failed - missing fields:", {
+        hasName: !!name,
+        hasEmail: !!email,
+        hasMessage: !!message
+      });
       return new Response(
         JSON.stringify({ success: false, error: "Missing required fields" }),
         {
@@ -53,8 +76,11 @@ Deno.serve(async (req: Request) => {
         }
       );
     }
+    console.log("✓ All required fields present");
 
+    console.log("Step 4: Initializing Resend client");
     const resend = new Resend(resendApiKey);
+    console.log("✓ Resend client initialized");
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -123,20 +149,37 @@ Deno.serve(async (req: Request) => {
       </html>
     `;
 
-    const { data, error } = await resend.emails.send({
+    console.log("Step 5: Preparing email payload");
+    const emailPayload = {
       from: "BYZAS Contact Form <onboarding@resend.dev>",
       to: ["info@chauffeurdrive.info"],
       replyTo: email,
       subject: `New Contact Form - ${name} - ${service || 'General Inquiry'}`,
       html: emailHtml,
+    };
+    console.log("Email payload:", {
+      from: emailPayload.from,
+      to: emailPayload.to,
+      replyTo: emailPayload.replyTo,
+      subject: emailPayload.subject,
+      htmlLength: emailHtml.length
     });
 
+    console.log("Step 6: Sending email via Resend API");
+    const { data, error } = await resend.emails.send(emailPayload);
+
     if (error) {
-      console.error("Resend API error:", error);
+      console.error("RESEND API ERROR:", JSON.stringify(error, null, 2));
+      console.error("Error details:", {
+        name: error.name,
+        message: error.message,
+        statusCode: (error as any).statusCode,
+      });
       return new Response(
-        JSON.stringify({ 
-          success: false, 
-          error: "Failed to send email. Please try again or contact us directly." 
+        JSON.stringify({
+          success: false,
+          error: "Failed to send email. Please try again or contact us directly.",
+          details: error.message
         }),
         {
           status: 500,
@@ -145,7 +188,8 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    console.log("Email sent successfully:", data);
+    console.log("✓ Email sent successfully!");
+    console.log("Email data:", JSON.stringify(data, null, 2));
 
     return new Response(
       JSON.stringify({ 
@@ -159,11 +203,17 @@ Deno.serve(async (req: Request) => {
       }
     );
   } catch (error) {
-    console.error("Unexpected error:", error);
+    console.error("=== UNEXPECTED ERROR ===");
+    console.error("Error type:", error?.constructor?.name);
+    console.error("Error message:", error instanceof Error ? error.message : String(error));
+    console.error("Error stack:", error instanceof Error ? error.stack : "N/A");
+    console.error("Full error object:", JSON.stringify(error, Object.getOwnPropertyNames(error), 2));
+
     return new Response(
-      JSON.stringify({ 
-        success: false, 
-        error: error instanceof Error ? error.message : "An unexpected error occurred" 
+      JSON.stringify({
+        success: false,
+        error: error instanceof Error ? error.message : "An unexpected error occurred",
+        type: error?.constructor?.name
       }),
       {
         status: 500,
