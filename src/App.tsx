@@ -1,20 +1,32 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Layout/Header';
 import Footer from './components/Layout/Footer';
-import WhatsAppButton from './components/Layout/WhatsAppButton';
-import CookieConsent from './components/Shared/CookieConsent';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
-import Services from './pages/Services';
-import Fleet from './pages/Fleet';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import Contact from './pages/Contact';
-import AboutUs from './pages/AboutUs';
-import KVKKCompliance from './pages/KVKKCompliance';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import NotFound from './pages/NotFound';
+
+const Services = lazy(() => import('./pages/Services'));
+const Fleet = lazy(() => import('./pages/Fleet'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const Contact = lazy(() => import('./pages/Contact'));
+const AboutUs = lazy(() => import('./pages/AboutUs'));
+const KVKKCompliance = lazy(() => import('./pages/KVKKCompliance'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const WhatsAppButton = lazy(() => import('./components/Layout/WhatsAppButton'));
+const CookieConsent = lazy(() => import('./components/Shared/CookieConsent'));
+
+const LoadingFallback = () => (
+  <div className="min-h-screen flex items-center justify-center bg-midnight-blue">
+    <div className="w-16 h-16 border-4 border-brushed-gold border-t-transparent rounded-full animate-spin"></div>
+  </div>
+);
+
+const ComponentFallback = () => (
+  <div style={{ minHeight: '200px' }}></div>
+);
 
 function App() {
   return (
@@ -23,21 +35,25 @@ function App() {
         <ScrollToTop />
         <div className="min-h-screen bg-midnight-blue">
           <Header />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/fleet" element={<Fleet />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/about-us" element={<AboutUs />} />
-            <Route path="/kvkk-compliance" element={<KVKKCompliance />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<LoadingFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/fleet" element={<Fleet />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/kvkk-compliance" element={<KVKKCompliance />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
           <Footer />
-          <WhatsAppButton />
-          <CookieConsent />
+          <Suspense fallback={<ComponentFallback />}>
+            <WhatsAppButton />
+            <CookieConsent />
+          </Suspense>
         </div>
       </Router>
     </HelmetProvider>

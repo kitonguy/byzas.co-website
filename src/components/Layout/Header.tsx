@@ -18,6 +18,14 @@ export default function Header() {
 
   const isActive = (path: string) => location.pathname === path;
 
+  const handleMouseEnter = (href: string) => {
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = href;
+    link.as = 'document';
+    document.head.appendChild(link);
+  };
+
   return (
     <header className="fixed w-full z-50 bg-midnight-blue/95 backdrop-blur-sm border-b border-brushed-gold/20">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Top">
@@ -45,11 +53,13 @@ export default function Header() {
               <Link
                 key={item.name}
                 to={item.href}
+                onMouseEnter={() => handleMouseEnter(item.href)}
                 className={`text-sm font-medium transition-colors duration-200 ${
                   isActive(item.href)
                     ? 'text-brushed-gold'
                     : 'text-gray-300 hover:text-brushed-gold'
                 }`}
+                style={{ transform: 'translateZ(0)' }}
               >
                 {item.name}
               </Link>
