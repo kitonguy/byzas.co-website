@@ -59,7 +59,6 @@ export default function Header() {
                     ? 'text-brushed-gold'
                     : 'text-gray-300 hover:text-brushed-gold'
                 }`}
-                style={{ transform: 'translateZ(0)' }}
               >
                 {item.name}
               </Link>
