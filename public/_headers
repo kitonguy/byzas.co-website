@@ -6,3 +6,5 @@
   Permissions-Policy: geolocation=(self), microphone=(), camera=()
   X-Robots-Tag: all
   Cache-Control: public, max-age=0, must-revalidate
+  X-Prerender-Status-Code: 200
+  X-Prerender-Header: render-complete

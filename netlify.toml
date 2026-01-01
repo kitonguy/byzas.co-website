@@ -25,6 +25,11 @@ pretty_urls = true
 [build.processing.images]
 compress = true
 
+# Explicitly disable Netlify's automatic prerendering for bots
+# This prevents 502 errors when crawlers access the site
+[context.production.environment]
+DISABLE_PRERENDERING = "true"
+
 [[headers]]
 for = "/*"
 
