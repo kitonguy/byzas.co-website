@@ -95,45 +95,70 @@ export default function Fleet() {
   const fleetSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: vehicles.map((vehicle, index) => ({
-      '@type': 'Product',
-      position: index + 1,
-      name: vehicle.name,
-      brand: {
-        '@type': 'Brand',
-        name: 'Mercedes-Benz',
-      },
-      description: vehicle.tagline,
-      image: `https://byzas.co${vehicle.image}`,
-      category: 'Luxury Chauffeur Service',
-      offers: {
-        '@type': 'Offer',
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'EUR',
-        itemCondition: 'https://schema.org/NewCondition',
-      },
-    })),
-  };
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'BYZAS.CO',
-    url: 'https://byzas.co',
-    description: 'Premium Mercedes-Benz fleet for executive transportation in Turkey',
-    fleet: {
-      '@type': 'ItemList',
-      itemListElement: vehicles.map((vehicle, index) => ({
-        '@type': 'Product',
-        position: index + 1,
-        name: vehicle.name,
-        brand: {
-          '@type': 'Brand',
-          name: 'Mercedes-Benz',
+    name: 'BYZAS Premium Fleet',
+    description: 'Our luxury vehicle collection for professional chauffeur services in Turkey',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        item: {
+          '@type': 'Car',
+          name: 'Mercedes-Benz S-Class',
+          description: 'Luxury executive sedan with professional chauffeur for VIP transportation',
+          brand: {
+            '@type': 'Brand',
+            name: 'Mercedes-Benz',
+          },
+          model: 'S-Class',
+          vehicleModelDate: '2023',
         },
-        description: vehicle.tagline,
-      })),
-    },
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        item: {
+          '@type': 'Car',
+          name: 'Mercedes-Benz V-Class',
+          description: 'Premium van with chauffeur for group travel and airport transfers',
+          brand: {
+            '@type': 'Brand',
+            name: 'Mercedes-Benz',
+          },
+          model: 'V-Class',
+          vehicleModelDate: '2023',
+        },
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        item: {
+          '@type': 'Car',
+          name: 'Mercedes-Benz E-Class',
+          description: 'Business sedan with chauffeur for professional transportation',
+          brand: {
+            '@type': 'Brand',
+            name: 'Mercedes-Benz',
+          },
+          model: 'E-Class',
+          vehicleModelDate: '2023',
+        },
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        item: {
+          '@type': 'Car',
+          name: 'Mercedes-Benz Sprinter',
+          description: 'Spacious luxury van with chauffeur for large group transportation',
+          brand: {
+            '@type': 'Brand',
+            name: 'Mercedes-Benz',
+          },
+          model: 'Sprinter',
+          vehicleModelDate: '2023',
+        },
+      },
+    ],
   };
 
   const faqSchema = {
@@ -174,7 +199,6 @@ export default function Fleet() {
         { name: 'Home', url: 'https://byzas.co' },
         { name: 'Fleet', url: 'https://byzas.co/fleet' }
       ]} />
-      <SchemaMarkup schema={organizationSchema} />
       <SchemaMarkup schema={faqSchema} />
 
       <div className="pt-20">
