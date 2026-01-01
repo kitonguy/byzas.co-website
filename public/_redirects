@@ -1,1 +1,3 @@
+# Serve static HTML directly to all user agents, including bots
+# This prevents Netlify's automatic pre-rendering from causing 502/503 errors
 /*    /index.html   200
