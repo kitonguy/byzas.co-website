@@ -92,50 +92,29 @@ export default function Fleet() {
     },
   ];
 
+  // ✅ DÜZELTİLMİŞ FLEET SCHEMA - Product değil Car kullanıyor, Offer yok!
   const fleetSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    name: 'BYZAS Premium Fleet',
+    description: 'Our luxury Mercedes-Benz vehicle collection for professional chauffeur services in Turkey',
     itemListElement: vehicles.map((vehicle, index) => ({
-      '@type': 'Product',
+      '@type': 'ListItem',
       position: index + 1,
-      name: vehicle.name,
-      brand: {
-        '@type': 'Brand',
-        name: 'Mercedes-Benz',
-      },
-      description: vehicle.tagline,
-      image: `https://byzas.co${vehicle.image}`,
-      category: 'Luxury Chauffeur Service',
-      offers: {
-        '@type': 'Offer',
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'EUR',
-        itemCondition: 'https://schema.org/NewCondition',
-      },
-    })),
-  };
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'BYZAS.CO',
-    url: 'https://byzas.co',
-    description: 'Premium Mercedes-Benz fleet for executive transportation in Turkey',
-    fleet: {
-      '@type': 'ItemList',
-      itemListElement: vehicles.map((vehicle, index) => ({
-        '@type': 'Product',
-        position: index + 1,
+      item: {
+        '@type': 'Car',
         name: vehicle.name,
+        description: vehicle.tagline,
         brand: {
           '@type': 'Brand',
           name: 'Mercedes-Benz',
         },
-        description: vehicle.tagline,
-      })),
-    },
+        vehicleModelDate: '2023',
+      },
+    })),
   };
 
+  // ✅ FAQ SCHEMA - Doğru, değişiklik yok
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -169,12 +148,12 @@ export default function Fleet() {
         <meta name="twitter:image" content="https://byzas.co/fleet-s-class.webp" />
       </Helmet>
 
+      {/* ✅ SADECE 3 SCHEMA - organizationSchema SİLİNDİ! */}
       <SchemaMarkup schema={fleetSchema} />
       <BreadcrumbSchema items={[
         { name: 'Home', url: 'https://byzas.co' },
         { name: 'Fleet', url: 'https://byzas.co/fleet' }
       ]} />
-      <SchemaMarkup schema={organizationSchema} />
       <SchemaMarkup schema={faqSchema} />
 
       <div className="pt-20">
