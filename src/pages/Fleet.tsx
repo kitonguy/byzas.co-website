@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
-export const Fleet = () => {
+const Fleet = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
 
   return (
@@ -408,3 +408,5 @@ const VehicleCard: React.FC<VehicleCardProps> = ({
     </div>
   );
 };
+
+export default Fleet;
