@@ -5,6 +5,19 @@ interface SchemaMarkupProps {
 }
 
 export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({ schema }) => {
+  const schemaType = schema?.['@type'];
+  
+  // ❌ Product/Offer schema'larını BLOKLAYIYORUZ - index.html'de yeterli
+  if (
+    schemaType === 'Product' ||
+    schemaType === 'Offer' ||
+    schemaType === 'OfferCatalog'
+  ) {
+    console.warn(`⚠️ Product/Offer schema blocked: ${schemaType}`);
+    return null;
+  }
+
+  // ✅ Diğer tüm schema'lar güvenli - render et
   return (
     <script
       type="application/ld+json"
