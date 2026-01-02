@@ -136,52 +136,96 @@ export default function Fleet() {
           '@type': 'Offer',
           name: 'Mercedes-Benz S-Class Chauffeur Service',
           description: 'Luxury VIP sedan with professional chauffeur for executive airport transfers, diplomatic meetings, and high-profile business travel',
+          url: 'https://byzas.co/fleet#s-class',
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'EUR',
+            price: '0',
+            valueAddedTaxIncluded: true,
+          },
+          priceValidUntil: '2026-12-31',
           itemOffered: {
             '@type': 'Service',
             name: 'Mercedes-Benz S-Class Chauffeur Driven Transportation',
           },
-          provider: {
+          seller: {
             '@type': 'Organization',
             name: 'BYZAS',
+            url: 'https://byzas.co',
+            telephone: '+905434808877',
           },
         },
         {
           '@type': 'Offer',
           name: 'Mercedes-Benz V-Class Chauffeur Service',
           description: 'Premium mobile office van with chauffeur for corporate roadshows, business meetings, and team delegation transport',
+          url: 'https://byzas.co/fleet#v-class',
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'EUR',
+            price: '0',
+            valueAddedTaxIncluded: true,
+          },
+          priceValidUntil: '2026-12-31',
           itemOffered: {
             '@type': 'Service',
             name: 'Mercedes-Benz V-Class Mobile Office Transportation',
           },
-          provider: {
+          seller: {
             '@type': 'Organization',
             name: 'BYZAS',
+            url: 'https://byzas.co',
+            telephone: '+905434808877',
           },
         },
         {
           '@type': 'Offer',
           name: 'Mercedes-Benz E-Class Chauffeur Service',
           description: 'Executive sedan with professional chauffeur for business professionals, airport transfers, and daily corporate transport',
+          url: 'https://byzas.co/fleet#e-class',
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'EUR',
+            price: '0',
+            valueAddedTaxIncluded: true,
+          },
+          priceValidUntil: '2026-12-31',
           itemOffered: {
             '@type': 'Service',
             name: 'Mercedes-Benz E-Class Executive Transportation',
           },
-          provider: {
+          seller: {
             '@type': 'Organization',
             name: 'BYZAS',
+            url: 'https://byzas.co',
+            telephone: '+905434808877',
           },
         },
         {
           '@type': 'Offer',
           name: 'Mercedes-Benz Sprinter VIP Chauffeur Service',
           description: 'Luxury group transportation van accommodating 14-16 passengers for large delegations, corporate events, and conference transportation',
+          url: 'https://byzas.co/fleet#sprinter',
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'EUR',
+            price: '0',
+            valueAddedTaxIncluded: true,
+          },
+          priceValidUntil: '2026-12-31',
           itemOffered: {
             '@type': 'Service',
             name: 'Mercedes-Benz Sprinter Group VIP Transportation',
           },
-          provider: {
+          seller: {
             '@type': 'Organization',
             name: 'BYZAS',
+            url: 'https://byzas.co',
+            telephone: '+905434808877',
           },
         },
       ],
