@@ -86,6 +86,8 @@ export const BLOG_POSTS: BlogPost[] = [
   with high recognition, or individuals who've received specific threats, executive protection becomes a necessary operational component.
 </p>
 
+<img src="/close-protection.webp" alt="Close Protection Officer - BYZAS Executive Security Turkey" loading="lazy" class="w-full rounded-lg my-8" />
+
 <h2>What Executive Protection Actually Means</h2>
 <p>
   Let's dispel some Hollywood myths. Executive protection is not about large men in sunglasses standing menacingly around you 
@@ -119,7 +121,7 @@ export const BLOG_POSTS: BlogPost[] = [
 </p>
 <p>
   These aren't mall security guards with two weeks of training. Turkish Special Forces undergo some of the most rigorous military 
-  training in NATO, with expertise in counter-terrorism, hostage rescue, and high-value target protection. When they transition to private 
+  training in NATO, with expertise in counter-terrorism, hostage rescue, and high-risk operations. When they transition to private 
   executive protection, they bring that same level of discipline, situational awareness, and tactical proficiency—but applied with 
   the subtlety and discretion required for corporate and diplomatic contexts.
 </p>
@@ -183,8 +185,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Phase 2: Arrival and Initial Movement</h3>
 <p>
   The CEO lands at Istanbul Airport. Rather than navigating the public arrivals hall, the executive protection team arranges a 
-  private VIP terminal service (available at IST for certain clients). The CEO is met aircraft-side by a close protection officer 
-  and escorted to a waiting armored Mercedes S-Class.
+  private <a href="/services" class="text-brushed-gold hover:underline">VIP terminal service</a> (available at IST for certain clients). 
+  The CEO is met aircraft-side by a close protection officer and escorted to a waiting armored Mercedes S-Class.
 </p>
 <p>
   The chauffeur—a security-trained driver with defensive driving certification—has the route pre-programmed but monitors traffic 
@@ -241,6 +243,8 @@ export const BLOG_POSTS: BlogPost[] = [
   When BYZAS advertises that its executive protection services include retired Turkish Special Forces personnel, this isn't marketing 
   hyperbole—it's a genuine operational differentiator that places the service among the world's most capable executive protection providers.
 </p>
+
+<img src="/armored-mercedes_s_class.webp" alt="Armored Mercedes S-Class - BYZAS Executive Protection Turkey" loading="lazy" class="w-full rounded-lg my-8" />
 
 <h2>Armored Vehicles: When and Why</h2>
 <p>
@@ -316,8 +320,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>
   Armored vehicles are not standard for most executive protection assignments in Turkey. They're recommended for diplomats from 
   high-risk nations, executives who've received specific threats, travel in unstable border regions, or government officials. 
-  Most urban executive protection relies on defensive tactics, situational awareness, route planning, and security-trained drivers 
-  rather than armored vehicles.
+  Most urban executive protection relies on defensive tactics, situational awareness, route planning, and 
+  <a href="/services" class="text-brushed-gold hover:underline">security-trained drivers</a> rather than armored vehicles.
 </p>
 
 <h3>How much does executive protection cost in Turkey?</h3>
@@ -336,6 +340,7 @@ export const BLOG_POSTS: BlogPost[] = [
   armed confrontation.
 </p>
 `,
+
     author: 'Timurhan Camadan, BYZAS Founder & CEO',
     category: 'Security & Executive Protection',
     published_date: '2024-11-28',

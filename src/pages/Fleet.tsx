@@ -1,412 +1,453 @@
-import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Check } from 'lucide-react';
+import FAQAccordion from '../components/Shared/FAQAccordion';
+import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
+import { Helmet } from 'react-helmet-async';
 
-const Fleet = () => {
-  const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
+export default function Fleet() {
+  const vehicles = [
+    {
+      name: 'Mercedes-Benz S-Class',
+      tagline: 'Flagship VIP Sedan',
+      image: '/fleet-s-class.webp',
+      alt: 'Ultra-luxury Mercedes-Benz S-Class VIP interior with executive amenities',
+      capacity: 'Up to 3 passengers',
+      features: [
+        'Massage seats with climate control',
+        'Privacy blinds for rear passengers',
+        'Premium multimedia system',
+        'Wi-Fi connectivity and wireless charging',
+      ],
+      ideal: ['Executive airport transfers', 'Diplomatic meetings', 'VIP events', 'High-profile business travel'],
+      cta: 'Book S-Class',
+    },
+    {
+      name: 'Mercedes-Benz V-Class',
+      tagline: 'The Mobile Office',
+      image: '/fleet-v-class.webp',
+      alt: 'Bespoke Mercedes-Benz V-Class mobile office with starry ceiling and conference seating',
+      capacity: '6 passengers with working space',
+      features: [
+        'Conference-ready seating configuration',
+        'Integrated work surfaces/tables',
+        'High-speed Wi-Fi and power outlets',
+        'Climate-controlled environment',
+      ],
+      ideal: ['Corporate roadshows', 'Business meetings en route', 'Team delegation transport', 'Multi-city business trips'],
+      cta: 'Book V-Class',
+    },
+    {
+      name: 'Mercedes-Benz E-Class',
+      tagline: 'Executive Sedan',
+      image: '/fleet-e-class.webp',
+      alt: 'Elegant Mercedes-Benz E-Class interior for professional executive transfers',
+      capacity: 'Up to 3 passengers',
+      features: [
+        'Premium leather interior',
+        'Advanced climate control',
+        'Spacious trunk for luggage',
+        'Professional chauffeur service',
+      ],
+      ideal: ['Business professionals', 'Airport transfers', 'Daily executive transport'],
+      cta: 'Book E-Class',
+    },
+    {
+      name: 'Mercedes-Benz Sprinter',
+      tagline: 'VIP Group Transportation',
+      image: '/fleet-sprinter-vip.webp',
+      alt: 'VIP Mercedes-Benz Sprinter 16-seater with luxury leather seats',
+      capacity: '14-16 passengers',
+      features: [
+        'Premium VIP leather reclining seats',
+        'Individual climate controls',
+        'Ample luggage capacity',
+        'Entertainment system and Wi-Fi',
+      ],
+      ideal: ['Group delegations', 'Large corporate events', 'Conference transportation'],
+      cta: 'Book Sprinter',
+    },
+  ];
+
+  const faqs = [
+    {
+      question: 'Can I request a specific model?',
+      answer: 'Yes. You can specify your preferred Mercedes model (S-Class, V-Class, E-Class, or Sprinter) during the quote request process. We recommend booking in advance for guaranteed availability of your preferred vehicle.',
+    },
+    {
+      question: 'Are armored vehicles available?',
+      answer: 'Yes. We maintain armored Mercedes S-Class and Sprinter vehicles with B6/B7 ballistic protection levels for high-security requirements. These specialized vehicles are available upon request with advance coordination and are staffed exclusively by retired Turkish Special Forces personnel trained in executive protection, threat assessment, and defensive driving.',
+    },
+    {
+      question: 'How often are vehicles serviced and maintained?',
+      answer: 'All vehicles are serviced exclusively at authorized Mercedes-Benz service centers with genuine parts. Every vehicle undergoes daily inspections, detailing, and sanitization before every trip. Our fleet is continuously refreshed to ensure all vehicles remain less than three years old.',
+    },
+    {
+      question: 'Do you support large groups and events?',
+      answer: 'Yes. Our Mercedes Sprinter vehicles accommodate 14-16 passengers with premium VIP seating, making them ideal for group delegations, large corporate events, and conference transportation. Multiple vehicles can be coordinated for larger groups.',
+    },
+    {
+      question: 'What amenities are standard in all vehicles?',
+      answer: 'All vehicles feature premium leather interiors, advanced climate control, Wi-Fi connectivity, and professional chauffeur service. Higher-tier vehicles include additional amenities such as massage seats, privacy blinds, multimedia systems, conference seating, and wireless charging.',
+    },
+  ];
+
+  // ✅ FIXED: Service-based schema instead of ItemList + Car
+  const fleetSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Chauffeur Driven Car Rental',
+    name: 'BYZAS Premium Chauffeur Services',
+    description: 'Luxury chauffeur-driven Mercedes-Benz vehicles for executive transportation across Turkey',
+    provider: {
+      '@type': 'Organization',
+      name: 'BYZAS',
+      url: 'https://byzas.co',
+      telephone: '+905434808877',
+      email: 'info@chauffeurdrive.info',
+    },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Istanbul',
+        inCountry: 'Turkey',
+      },
+      {
+        '@type': 'City',
+        name: 'Ankara',
+        inCountry: 'Turkey',
+      },
+      {
+        '@type': 'City',
+        name: 'Izmir',
+        inCountry: 'Turkey',
+      },
+      {
+        '@type': 'City',
+        name: 'Bodrum',
+        inCountry: 'Turkey',
+      },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'BYZAS Fleet Services Catalog',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz S-Class Chauffeur Service',
+          description: 'Luxury VIP sedan with professional chauffeur for executive airport transfers, diplomatic meetings, and high-profile business travel',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz S-Class Chauffeur Driven Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz V-Class Chauffeur Service',
+          description: 'Premium mobile office van with chauffeur for corporate roadshows, business meetings, and team delegation transport',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz V-Class Mobile Office Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz E-Class Chauffeur Service',
+          description: 'Executive sedan with professional chauffeur for business professionals, airport transfers, and daily corporate transport',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz E-Class Executive Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz Sprinter VIP Chauffeur Service',
+          description: 'Luxury group transportation van accommodating 14-16 passengers for large delegations, corporate events, and conference transportation',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz Sprinter Group VIP Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+      ],
+    },
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
 
   return (
     <>
       <Helmet>
-        <title>BYZAS Fleet | Premium Mercedes-Benz Chauffeur Service Turkey</title>
-        <meta
-          name="description"
-          content="Premium Mercedes-Benz chauffeur fleet - S-Class, E-Class, V-Class, and Sprinter VIP transportation across Turkey. Professional drivers, 24/7 availability."
-        />
+        <title>Mercedes Fleet Turkey | S-Class, V-Class, E-Class & Sprinter VIP Transport | BYZAS</title>
+        <meta name="description" content="Luxury Mercedes-Benz fleet in Turkey: S-Class VIP sedans, V-Class mobile office, E-Class executive transport, Sprinter group vehicles. Armored options available. All-Mercedes commitment." />
+        <meta name="keywords" content="Mercedes chauffeur Turkey, luxury fleet Istanbul, S-Class rental driver, V-Class mobile office Turkey, executive transport fleet, armored Mercedes Turkey, VIP car service fleet" />
+        <link rel="canonical" href="https://byzas.co/fleet" />
+
+        <meta property="og:title" content="Premium Mercedes Fleet Turkey | BYZAS" />
+        <meta property="og:description" content="Exclusively Mercedes-Benz: S-Class, V-Class, E-Class, Sprinter. Latest models, armored options, 24/7 availability across Turkey." />
+        <meta property="og:image" content="https://byzas.co/fleet-s-class.webp" />
+        <meta property="og:url" content="https://byzas.co/fleet" />
+        <meta property="og:type" content="website" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Premium Mercedes Fleet Turkey | BYZAS" />
+        <meta name="twitter:description" content="S-Class, V-Class, E-Class, Sprinter - exclusively Mercedes-Benz luxury fleet" />
+        <meta name="twitter:image" content="https://byzas.co/fleet-s-class.webp" />
       </Helmet>
 
-      {/* BreadcrumbSchema - KEEP THIS (only schema markup to keep) */}
-      <BreadcrumbSchema
-        items={[
-          { name: 'Home', url: 'https://byzas.co' },
-          { name: 'Fleet', url: 'https://byzas.co/fleet' },
-        ]}
-      />
+      <SchemaMarkup schema={fleetSchema} />
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: 'https://byzas.co' },
+        { name: 'Fleet', url: 'https://byzas.co/fleet' }
+      ]} />
+      <SchemaMarkup schema={faqSchema} />
 
-      {/* Fleet Hero Section */}
-      <section className="relative min-h-screen bg-gradient-to-br from-midnight-blue via-midnight-blue to-slate-900 overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-brushed-gold opacity-10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-gradient-to-t from-brushed-gold opacity-5 blur-3xl" />
-
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <span className="inline-block px-4 py-2 bg-brushed-gold bg-opacity-10 text-brushed-gold rounded-full text-sm font-semibold">
-                  Our Fleet
-                </span>
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight">
-                  Premium Mercedes-Benz Fleet
-                </h1>
-              </div>
-
-              <p className="text-xl text-gray-300 leading-relaxed max-w-2xl">
-                Experience luxury and professionalism with BYZAS's carefully curated fleet of Mercedes-Benz vehicles. From executive sedans 
-                to spacious vans, every vehicle is maintained to the highest standards.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-8">
-                <Link
-                  to="/contact"
-                  className="px-8 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded hover:bg-opacity-90 transition-all duration-300 text-center"
-                >
-                  Request Quote
-                </Link>
-                <button
-                  onClick={() => document.getElementById('fleet-showcase')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="px-8 py-4 border-2 border-brushed-gold text-brushed-gold font-semibold rounded hover:bg-brushed-gold hover:bg-opacity-10 transition-all duration-300"
-                >
-                  View Our Vehicles
-                </button>
-              </div>
-            </div>
-
-            {/* Right Image */}
-            <div className="relative h-96 sm:h-[500px] lg:h-[600px]">
-              <img
-                src="/mercedes_s_class.webp"
-                alt="BYZAS Mercedes-Benz S-Class - Premium Executive Transportation"
-                className="w-full h-full object-cover rounded-lg shadow-2xl"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-midnight-blue via-transparent to-transparent rounded-lg" />
-            </div>
+      <div className="pt-20">
+        <section className="relative py-32 bg-gradient-to-br from-midnight-blue via-darker-blue to-midnight-blue">
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src="/fleet-hero-sprinter.webp"
+              alt="Premium Mercedes-Benz Sprinter VIP fleet for group transportation in Turkey luxury chauffeur service"
+              loading="eager"
+              fetchpriority="high"
+              width="1920"
+              height="1080"
+              decoding="async"
+              className="w-full h-full object-cover object-center opacity-50"
+            />
           </div>
-        </div>
-      </section>
 
-      {/* Fleet Showcase Section */}
-      <section id="fleet-showcase" className="py-20 sm:py-32 bg-midnight-blue border-t border-brushed-gold border-opacity-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 sm:mb-20">
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Our Vehicles</h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Each vehicle in our fleet is selected for its performance, luxury, and reliability.
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6">
+              Our Luxury Fleet
+            </h1>
+            <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
+            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Exclusively Mercedes-Benz. Meticulously maintained. Always ready.
             </p>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {/* Mercedes S-Class Card */}
-            <VehicleCard
-              name="Mercedes-Benz S-Class"
-              category="Luxury Executive Sedan"
-              description="The pinnacle of executive transportation. Our flagship S-Class offers unparalleled comfort, advanced safety features, and prestige for diplomatic meetings, executive travel, and high-profile events."
-              highlights={['4 Passengers', 'Premium Leather Interior', 'Advanced Safety Systems', 'WiFi & Charging']}
-              image="/fleet-s-class.webp"
-              isSelected={selectedVehicle === 's-class'}
-              onSelect={() => setSelectedVehicle('s-class')}
-              features={[
-                'Climate control zones',
-                'Premium sound system',
-                'Navigation systems',
-                'Panoramic sunroof',
-                'Executive seating position',
-              ]}
-            />
-
-            {/* Mercedes E-Class Card */}
-            <VehicleCard
-              name="Mercedes-Benz E-Class"
-              category="Executive Business Sedan"
-              description="A versatile choice for business professionals. The E-Class combines elegance with practicality, offering comfortable transportation for daily business needs and special occasions."
-              highlights={['4 Passengers', 'Modern Interior', 'Business-Ready Features', 'Fuel Efficient']}
-              image="/fleet-e-class.webp"
-              isSelected={selectedVehicle === 'e-class'}
-              onSelect={() => setSelectedVehicle('e-class')}
-              features={[
-                'Dual-zone climate control',
-                'Premium audio system',
-                'Advanced connectivity',
-                'Spacious trunk',
-                'Comfortable seating',
-              ]}
-            />
-
-            {/* Mercedes V-Class Card */}
-            <VehicleCard
-              name="Mercedes-Benz V-Class"
-              category="Mobile Office Van"
-              description="Transform your travel into productive work time. The V-Class serves as a mobile office with workspace, conference tables, and WiFi connectivity—perfect for corporate roadshows and executive delegations."
-              highlights={['6-8 Passengers', 'Mobile Office Setup', 'Conference Table', 'WiFi & Power']}
-              image="/fleet-v-class.webp"
-              isSelected={selectedVehicle === 'v-class'}
-              onSelect={() => setSelectedVehicle('v-class')}
-              features={[
-                'Built-in conference table',
-                'WiFi connectivity',
-                'Power outlets throughout',
-                'Working space for presentations',
-                'Premium sound system',
-              ]}
-            />
-
-            {/* Mercedes Sprinter VIP Card */}
-            <VehicleCard
-              name="Mercedes-Benz Sprinter VIP"
-              category="Group Luxury Transportation"
-              description="Transport large delegations with style. Our Sprinter VIP accommodates up to 14-16 passengers in luxury, making it ideal for corporate events, conferences, and large group travel."
-              highlights={['14-16 Passengers', 'VIP Interior', 'Individual Seats', 'Premium Sound']}
-              image="/fleet-sprinter-vip.webp"
-              isSelected={selectedVehicle === 'sprinter'}
-              onSelect={() => setSelectedVehicle('sprinter')}
-              features={[
-                'Individual climate zones',
-                'Premium sound system',
-                'Spacious interior',
-                'Large luggage capacity',
-                'Modern safety features',
-              ]}
-            />
+        <section className="py-16 bg-darker-blue">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <p className="text-gray-300 text-lg leading-relaxed">
+              At BYZAS, we operate an exclusively Mercedes-Benz fleet, featuring the latest models across multiple categories. All vehicles are equipped with premium amenities including leather interiors, climate control, Wi-Fi, and privacy features.
+            </p>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Every vehicle in our fleet is less than three years old and serviced exclusively at authorized Mercedes-Benz service centers. For clients requiring enhanced security, we provide specialized armored vehicles with B6/B7 protection levels upon request. Learn more about our <Link to="/services" style={{color: '#d4af37', textDecoration: 'underline'}}>executive protection services</Link> or explore our <Link to="/blog/vip-airport-transfers-istanbul-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>VIP airport transfer capabilities</Link>.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Why BYZAS Fleet Section */}
-      <section className="py-20 sm:py-32 bg-slate-900">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Content */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Why Choose BYZAS Fleet?</h2>
-                <p className="text-lg text-gray-300">
-                  We don't just provide vehicles—we provide confidence, comfort, and professional excellence.
+        <section className="py-20 bg-darker-blue">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {vehicles.map((vehicle, index) => (
+                <div key={index} className="bg-midnight-blue rounded-lg overflow-hidden shadow-lg">
+                  <img
+                    src={vehicle.image}
+                    alt={vehicle.alt}
+                    loading="lazy"
+                    width="800"
+                    height="533"
+                    decoding="async"
+                    className="w-full h-64 object-cover"
+                  />
+                  <div className="p-8 space-y-6">
+                    <div>
+                      <h2 className="text-3xl font-display font-bold text-white mb-2">
+                        {vehicle.name}
+                      </h2>
+                      <p className="text-lg text-brushed-gold mb-4">{vehicle.tagline}</p>
+                      <p className="text-gray-300">
+                        <span className="font-semibold">Capacity:</span> {vehicle.capacity}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h3 className="text-lg font-semibold text-white">Amenities & Features</h3>
+                      <div className="space-y-2">
+                        {vehicle.features.map((feature, fIndex) => (
+                          <div key={fIndex} className="flex items-start space-x-3">
+                            <Check className="h-5 w-5 text-brushed-gold flex-shrink-0 mt-0.5" />
+                            <p className="text-gray-300">{feature}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h3 className="text-lg font-semibold text-white">Ideal For</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {vehicle.ideal.map((use, uIndex) => (
+                          <span
+                            key={uIndex}
+                            className="px-3 py-1 bg-darker-blue border border-brushed-gold/30 text-gray-300 text-sm rounded"
+                          >
+                            {use}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {vehicle.name === 'Mercedes-Benz S-Class' && (
+                      <p className="text-gray-300 text-sm">
+                        Perfect for <Link to="/blog/vip-airport-transfers-istanbul-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>Istanbul Airport VIP transfers</Link> and diplomatic missions.
+                      </p>
+                    )}
+
+                    {vehicle.name === 'Mercedes-Benz V-Class' && (
+                      <p className="text-gray-300 text-sm">
+                        Ideal for <Link to="/blog/corporate-roadshows-turkey-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>multi-city corporate roadshows</Link> and mobile office requirements.
+                      </p>
+                    )}
+
+                    {vehicle.name === 'Mercedes-Benz Sprinter' && (
+                      <p className="text-gray-300 text-sm">
+                        Recommended for large delegations and <Link to="/blog/ankara-business-travel-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>Ankara business travel groups</Link>.
+                      </p>
+                    )}
+
+                    <Link
+                      to="/contact"
+                      className="inline-block px-8 py-3 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default"
+                    >
+                      {vehicle.cta}
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-[#2a2a2a]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+              Specialized Armored Vehicles
+            </h2>
+            <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
+            <p className="text-lg text-gray-300 mb-12 leading-relaxed max-w-3xl mx-auto">
+              For high-profile clients requiring enhanced security, we maintain armored Mercedes S-Class and Sprinter vehicles with B6/B7 ballistic protection levels. These specialized operations include retired <Link to="/blog/executive-protection-turkey-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>Turkish Special Forces personnel</Link> and comprehensive threat assessment protocols.
+            </p>
+            <div className="space-y-4 max-w-md mx-auto">
+              <Link
+                to="/contact"
+                className="block w-full px-8 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
+              >
+                Request Armored Quote
+              </Link>
+              <a
+                href="tel:+905434808877"
+                className="block w-full px-8 py-4 bg-transparent border-2 border-brushed-gold text-brushed-gold font-semibold rounded-lg hover:bg-brushed-gold/10 transition-default text-lg"
+              >
+                Call for Security Briefing
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-darker-blue">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                BYZAS Fleet Standards
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto"></div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="bg-midnight-blue p-8 rounded-lg">
+                <h3 className="text-2xl font-semibold text-brushed-gold mb-4">Authorized Mercedes Service</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  All vehicles serviced exclusively at <a href="https://www.mercedes-benz.com.tr/" target="_blank" rel="noopener" style={{color: '#d4af37', textDecoration: 'underline'}}>authorized Mercedes-Benz Türkiye</a> centers with genuine parts and manufacturer-certified technicians.
                 </p>
               </div>
 
-              <div className="space-y-6">
-                {[
-                  {
-                    title: 'Professionally Trained Drivers',
-                    desc: 'All drivers undergo extensive background checks, security training, and professional chauffeur certification.',
-                  },
-                  {
-                    title: 'Immaculate Fleet Maintenance',
-                    desc: 'Every vehicle is maintained to showroom condition with regular servicing and thorough quality checks.',
-                  },
-                  {
-                    title: '24/7 Availability',
-                    desc: 'Round-the-clock booking availability for your travel needs, whether planned or urgent.',
-                  },
-                  {
-                    title: 'Discreet & Confidential',
-                    desc: 'Professional discretion is guaranteed. Your privacy and confidentiality are our highest priorities.',
-                  },
-                  {
-                    title: 'Real-Time Communication',
-                    desc: 'Stay connected with GPS tracking, driver communication, and live updates on your transportation.',
-                  },
-                  {
-                    title: 'Flexible Packages',
-                    desc: 'From hourly rentals to multi-day corporate events, we offer packages tailored to your needs.',
-                  },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex gap-4">
-                    <div className="w-6 h-6 rounded-full bg-brushed-gold flex items-center justify-center flex-shrink-0 mt-1">
-                      <svg className="w-4 h-4 text-midnight-blue" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-white mb-1">{item.title}</h3>
-                      <p className="text-gray-400">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
+              <div className="bg-midnight-blue p-8 rounded-lg">
+                <h3 className="text-2xl font-semibold text-brushed-gold mb-4">Less Than 3 Years Old</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Our fleet is continuously refreshed to ensure the latest safety and technology.
+                </p>
+              </div>
+
+              <div className="bg-midnight-blue p-8 rounded-lg">
+                <h3 className="text-2xl font-semibold text-brushed-gold mb-4">Comprehensive Insurance</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Full commercial insurance including passenger liability.
+                </p>
+              </div>
+
+              <div className="bg-midnight-blue p-8 rounded-lg">
+                <h3 className="text-2xl font-semibold text-brushed-gold mb-4">Daily Inspections</h3>
+                <p className="text-gray-300 leading-relaxed">
+                  Every vehicle undergoes detailing and sanitization before every trip.
+                </p>
               </div>
             </div>
-
-            {/* Image */}
-            <div className="relative h-96 sm:h-[500px]">
-              <img
-                src="/chauffeur-professional.webp"
-                alt="BYZAS Professional Chauffeur - Expert Driver Training"
-                className="w-full h-full object-cover rounded-lg shadow-2xl"
-                loading="lazy"
-              />
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FAQ Section */}
-      <section className="py-20 sm:py-32 bg-midnight-blue border-t border-brushed-gold border-opacity-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-16 sm:mb-20">
-              <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Fleet FAQs</h2>
-              <p className="text-lg text-gray-300">
-                Common questions about our premium transportation services.
+        <section className="py-16 bg-darker-blue">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+                Why All-Mercedes?
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-6"></div>
+            </div>
+            <div className="space-y-4 text-gray-300 text-lg leading-relaxed">
+              <p>
+                Our commitment to an exclusively Mercedes-Benz fleet isn't about badge prestige—it's about operational consistency, safety standards, and client expectations. When you book BYZAS, you know exactly what to expect: Mercedes build quality, Mercedes safety systems, and Mercedes comfort.
+              </p>
+              <p>
+                From the flagship <strong>S-Class</strong> for VIP airport transfers to the versatile <strong>V-Class</strong> mobile office for corporate roadshows, each vehicle is selected for specific client needs. Our <strong>E-Class</strong> sedans provide executive-level comfort for daily business transportation, while our <strong>Sprinter</strong> VIP vans accommodate large delegations without compromising on luxury.
+              </p>
+              <p>
+                Explore our <Link to="/services" style={{color: '#d4af37', textDecoration: 'underline'}}>comprehensive chauffeur services</Link> or <Link to="/contact" style={{color: '#d4af37', textDecoration: 'underline'}}>request a custom quote</Link> for your specific requirements.
               </p>
             </div>
-
-            <div className="space-y-6">
-              {[
-                {
-                  q: 'What is included in chauffeur service?',
-                  a: 'Our chauffeur service includes a professionally trained driver, fuel, GPS navigation, vehicle maintenance, and 24/7 customer support. Special requests like route planning or stop coordination are handled personally.',
-                },
-                {
-                  q: 'Can I arrange multi-day rentals?',
-                  a: 'Yes, we offer flexible multi-day and multi-week packages with negotiated rates. Contact our team to discuss your specific timeline and requirements.',
-                },
-                {
-                  q: 'What is your cancellation policy?',
-                  a: 'We maintain flexible cancellation policies for bookings. Contact us for specific terms based on your booking type and timeframe.',
-                },
-                {
-                  q: 'Do you offer airport meet-and-greet services?',
-                  a: 'Yes, we offer premium meet-and-greet services at Istanbul Airport (IST) and Sabiha Gökçen Airport (SAW). Your driver will meet you with a name placard and professional attire.',
-                },
-                {
-                  q: 'What are your vehicle specifications?',
-                  a: 'All vehicles are recent-model Mercedes-Benz with premium interiors, advanced safety systems, WiFi connectivity (on S-Class and V-Class), and professional climate control.',
-                },
-                {
-                  q: 'How do I request a specific driver?',
-                  a: 'We maintain detailed driver matching. If you have a preferred driver, let us know when booking and we will do our best to accommodate your request.',
-                },
-              ].map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group border border-brushed-gold border-opacity-30 rounded-lg overflow-hidden hover:border-brushed-gold hover:border-opacity-60 transition-all duration-300"
-                >
-                  <summary className="px-6 py-4 cursor-pointer bg-slate-800 hover:bg-slate-700 transition-colors duration-300 font-semibold text-white flex items-center justify-between">
-                    {faq.q}
-                    <svg
-                      className="w-5 h-5 transform group-open:rotate-180 transition-transform duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                    </svg>
-                  </summary>
-                  <div className="px-6 py-4 bg-midnight-blue border-t border-brushed-gold border-opacity-20 text-gray-300">
-                    {faq.a}
-                  </div>
-                </details>
-              ))}
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="relative py-20 sm:py-32 bg-gradient-to-br from-brushed-gold via-brushed-gold to-orange-600 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
-        </div>
-
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold text-midnight-blue mb-6">Ready to Experience Premium Travel?</h2>
-          <p className="text-lg text-midnight-blue text-opacity-90 mb-8 max-w-2xl mx-auto">
-            Contact BYZAS today to book your professional chauffeur service across Turkey.
-          </p>
-          <Link
-            to="/contact"
-            className="inline-block px-10 py-4 bg-midnight-blue text-brushed-gold font-semibold rounded hover:shadow-lg hover:scale-105 transition-all duration-300"
-          >
-            Get Your Free Quote
-          </Link>
-        </div>
-      </section>
+        <section className="py-20 bg-midnight-blue">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                Frequently Asked Questions
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto"></div>
+            </div>
+            <FAQAccordion faqs={faqs} />
+          </div>
+        </section>
+      </div>
     </>
   );
-};
-
-// Vehicle Card Component
-interface VehicleCardProps {
-  name: string;
-  category: string;
-  description: string;
-  highlights: string[];
-  image: string;
-  isSelected: boolean;
-  onSelect: () => void;
-  features: string[];
 }
-
-const VehicleCard: React.FC<VehicleCardProps> = ({
-  name,
-  category,
-  description,
-  highlights,
-  image,
-  isSelected,
-  onSelect,
-  features,
-}) => {
-  return (
-    <div
-      onClick={onSelect}
-      className={`rounded-lg overflow-hidden cursor-pointer transition-all duration-300 ${
-        isSelected
-          ? 'ring-2 ring-brushed-gold shadow-2xl shadow-brushed-gold shadow-opacity-50'
-          : 'hover:shadow-xl'
-      }`}
-    >
-      <div className="relative h-64 sm:h-80 overflow-hidden bg-slate-800">
-        <img src={image} alt={name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-blue via-transparent to-transparent" />
-      </div>
-
-      <div className="bg-slate-800 p-6 sm:p-8">
-        <span className="inline-block text-sm text-brushed-gold font-semibold mb-2">{category}</span>
-        <h3 className="text-2xl font-bold text-white mb-3">{name}</h3>
-        <p className="text-gray-300 mb-6">{description}</p>
-
-        <div className="mb-6">
-          <h4 className="text-sm font-semibold text-brushed-gold mb-3">Key Highlights</h4>
-          <ul className="grid grid-cols-2 gap-2">
-            {highlights.map((highlight, idx) => (
-              <li key={idx} className="text-sm text-gray-400 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-brushed-gold rounded-full" />
-                {highlight}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {isSelected && (
-          <div className="space-y-4 pt-6 border-t border-brushed-gold border-opacity-30">
-            <h4 className="text-sm font-semibold text-brushed-gold">Features</h4>
-            <ul className="space-y-2">
-              {features.map((feature, idx) => (
-                <li key={idx} className="text-sm text-gray-300 flex items-center gap-2">
-                  <svg className="w-4 h-4 text-brushed-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                      fillRule="evenodd"
-                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            window.location.href = '/contact';
-          }}
-          className="w-full mt-6 px-6 py-3 bg-brushed-gold text-midnight-blue font-semibold rounded hover:bg-opacity-90 transition-all duration-300"
-        >
-          Request Quote
-        </button>
-      </div>
-    </div>
-  );
-};
-
-export default Fleet;
