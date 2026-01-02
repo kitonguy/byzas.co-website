@@ -92,73 +92,100 @@ export default function Fleet() {
     },
   ];
 
+  // ✅ FIXED: Service-based schema instead of ItemList + Car
   const fleetSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'BYZAS Premium Fleet',
-    description: 'Our luxury vehicle collection for professional chauffeur services in Turkey',
-    itemListElement: [
+    '@type': 'Service',
+    serviceType: 'Chauffeur Driven Car Rental',
+    name: 'BYZAS Premium Chauffeur Services',
+    description: 'Luxury chauffeur-driven Mercedes-Benz vehicles for executive transportation across Turkey',
+    provider: {
+      '@type': 'Organization',
+      name: 'BYZAS',
+      url: 'https://byzas.co',
+      telephone: '+905434808877',
+      email: 'info@chauffeurdrive.info',
+    },
+    areaServed: [
       {
-        '@type': 'ListItem',
-        position: 1,
-        item: {
-          '@type': 'Car',
-          name: 'Mercedes-Benz S-Class',
-          description: 'Luxury executive sedan with professional chauffeur for VIP transportation',
-          brand: {
-            '@type': 'Brand',
-            name: 'Mercedes-Benz',
-          },
-          model: 'S-Class',
-          vehicleModelDate: '2023',
-        },
+        '@type': 'City',
+        name: 'Istanbul',
+        inCountry: 'Turkey',
       },
       {
-        '@type': 'ListItem',
-        position: 2,
-        item: {
-          '@type': 'Car',
-          name: 'Mercedes-Benz V-Class',
-          description: 'Premium van with chauffeur for group travel and airport transfers',
-          brand: {
-            '@type': 'Brand',
-            name: 'Mercedes-Benz',
-          },
-          model: 'V-Class',
-          vehicleModelDate: '2023',
-        },
+        '@type': 'City',
+        name: 'Ankara',
+        inCountry: 'Turkey',
       },
       {
-        '@type': 'ListItem',
-        position: 3,
-        item: {
-          '@type': 'Car',
-          name: 'Mercedes-Benz E-Class',
-          description: 'Business sedan with chauffeur for professional transportation',
-          brand: {
-            '@type': 'Brand',
-            name: 'Mercedes-Benz',
-          },
-          model: 'E-Class',
-          vehicleModelDate: '2023',
-        },
+        '@type': 'City',
+        name: 'Izmir',
+        inCountry: 'Turkey',
       },
       {
-        '@type': 'ListItem',
-        position: 4,
-        item: {
-          '@type': 'Car',
-          name: 'Mercedes-Benz Sprinter',
-          description: 'Spacious luxury van with chauffeur for large group transportation',
-          brand: {
-            '@type': 'Brand',
-            name: 'Mercedes-Benz',
-          },
-          model: 'Sprinter',
-          vehicleModelDate: '2023',
-        },
+        '@type': 'City',
+        name: 'Bodrum',
+        inCountry: 'Turkey',
       },
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'BYZAS Fleet Services Catalog',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz S-Class Chauffeur Service',
+          description: 'Luxury VIP sedan with professional chauffeur for executive airport transfers, diplomatic meetings, and high-profile business travel',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz S-Class Chauffeur Driven Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz V-Class Chauffeur Service',
+          description: 'Premium mobile office van with chauffeur for corporate roadshows, business meetings, and team delegation transport',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz V-Class Mobile Office Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz E-Class Chauffeur Service',
+          description: 'Executive sedan with professional chauffeur for business professionals, airport transfers, and daily corporate transport',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz E-Class Executive Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'Mercedes-Benz Sprinter VIP Chauffeur Service',
+          description: 'Luxury group transportation van accommodating 14-16 passengers for large delegations, corporate events, and conference transportation',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mercedes-Benz Sprinter Group VIP Transportation',
+          },
+          provider: {
+            '@type': 'Organization',
+            name: 'BYZAS',
+          },
+        },
+      ],
+    },
   };
 
   const faqSchema = {
