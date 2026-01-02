@@ -24,9 +24,6 @@ export const Fleet = () => {
         ]}
       />
 
-      {/* COMMENT OUT - Static schema already in index.html */}
-      {/* <SchemaMarkup schema={fleetSchema} /> */}
-
       {/* Fleet Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-midnight-blue via-midnight-blue to-slate-900 overflow-hidden">
         {/* Decorative elements */}
@@ -301,9 +298,6 @@ export const Fleet = () => {
           </div>
         </div>
       </section>
-
-      {/* COMMENT OUT - Static schema already in index.html */}
-      {/* <SchemaMarkup schema={faqSchema} /> */}
 
       {/* CTA Section */}
       <section className="relative py-20 sm:py-32 bg-gradient-to-br from-brushed-gold via-brushed-gold to-orange-600 overflow-hidden">
