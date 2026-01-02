@@ -286,44 +286,6 @@ export default function Contact() {
               opens: '00:00',
               closes: '23:59',
             },
-            hasOfferCatalog: {
-              '@type': 'OfferCatalog',
-              name: 'Transportation Services',
-              itemListElement: [
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'Airport Transfer Service',
-                    description: 'VIP airport transfer services with real-time flight tracking',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'Executive Protection',
-                    description: 'Professional executive protection with retired Turkish Special Forces',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'Chauffeur Driven Service',
-                    description: 'Luxury chauffeur driven services with Mercedes-Benz fleet',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'Corporate Roadshows',
-                    description: 'Multi-city corporate logistics and transportation',
-                  },
-                },
-              ],
-            },
           })}
         </script>
 

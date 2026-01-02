@@ -52,44 +52,6 @@ export default function Services() {
       name: 'Turkey',
     },
     serviceType: 'Executive Transportation',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'BYZAS Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'VIP Airport Transfers',
-            description: 'Professional meet-and-greet and airport transfer services at all major Turkish airports',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Executive Protection',
-            description: 'Secure transportation with retired Turkish Special Forces personnel and armored vehicles',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Corporate Roadshows',
-            description: 'Multi-day corporate logistics and mobile office solutions across Turkey',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Hourly Chauffeur',
-            description: 'Flexible chauffeur-at-disposal services for meetings, events, and leisure',
-          },
-        },
-      ],
-    },
   };
 
   const faqSchema = {
