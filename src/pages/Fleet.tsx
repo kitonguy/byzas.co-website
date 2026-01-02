@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { BreadcrumbSchema } from '../components/schema/BreadcrumbSchema';
+import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
 export const Fleet = () => {
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
