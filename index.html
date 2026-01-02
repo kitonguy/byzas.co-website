@@ -70,6 +70,172 @@
     <link rel="manifest" href="/manifest.json" />
 
     <title>BYZAS - Premium VIP Transportation and Executive Protection Turkey</title>
+
+    <!-- ✅ STATIC SCHEMA MARKUP (Initial HTML - Google can read immediately) -->
+    
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "BYZAS",
+      "url": "https://byzas.co",
+      "logo": "https://byzas.co/byzas-full-logo.png",
+      "description": "Premium VIP transportation and executive protection services across Turkey",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Istanbul, Turkey",
+        "addressCountry": "TR"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Service",
+        "telephone": "+905434808877",
+        "email": "info@chauffeurdrive.info"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/byzas",
+        "https://www.instagram.com/byzas.chauffeur"
+      ]
+    }
+    </script>
+
+    <!-- Local Business Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "BYZAS Chauffeur Driven",
+      "image": "https://byzas.co/byzas-full-logo.png",
+      "description": "Luxury chauffeur-driven transportation services in Turkey",
+      "url": "https://byzas.co",
+      "telephone": "+905434808877",
+      "email": "info@chauffeurdrive.info",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Istanbul"
+        },
+        {
+          "@type": "City",
+          "name": "Ankara"
+        },
+        {
+          "@type": "City",
+          "name": "Izmir"
+        },
+        {
+          "@type": "City",
+          "name": "Bodrum"
+        }
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    }
+    </script>
+
+    <!-- Service Schema (for Fleet page and chauffeur services) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Chauffeur Driven Car Rental",
+      "name": "BYZAS Premium Chauffeur Services",
+      "description": "Luxury chauffeur-driven Mercedes-Benz vehicles for executive transportation across Turkey",
+      "provider": {
+        "@type": "Organization",
+        "name": "BYZAS",
+        "url": "https://byzas.co",
+        "telephone": "+905434808877",
+        "email": "info@chauffeurdrive.info"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Istanbul",
+          "inCountry": "Turkey"
+        },
+        {
+          "@type": "City",
+          "name": "Ankara",
+          "inCountry": "Turkey"
+        },
+        {
+          "@type": "City",
+          "name": "Izmir",
+          "inCountry": "Turkey"
+        },
+        {
+          "@type": "City",
+          "name": "Bodrum",
+          "inCountry": "Turkey"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "BYZAS Fleet Services Catalog",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Mercedes-Benz S-Class Chauffeur Service",
+            "description": "Luxury VIP sedan with professional chauffeur for executive airport transfers, diplomatic meetings, and high-profile business travel",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mercedes-Benz S-Class Chauffeur Driven Transportation"
+            },
+            "provider": {
+              "@type": "Organization",
+              "name": "BYZAS"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Mercedes-Benz V-Class Chauffeur Service",
+            "description": "Premium mobile office van with chauffeur for corporate roadshows, business meetings, and team delegation transport",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mercedes-Benz V-Class Mobile Office Transportation"
+            },
+            "provider": {
+              "@type": "Organization",
+              "name": "BYZAS"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Mercedes-Benz E-Class Chauffeur Service",
+            "description": "Executive sedan with professional chauffeur for business professionals, airport transfers, and daily corporate transport",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mercedes-Benz E-Class Executive Transportation"
+            },
+            "provider": {
+              "@type": "Organization",
+              "name": "BYZAS"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Mercedes-Benz Sprinter VIP Chauffeur Service",
+            "description": "Luxury group transportation van accommodating 14-16 passengers for large delegations, corporate events, and conference transportation",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mercedes-Benz Sprinter Group VIP Transportation"
+            },
+            "provider": {
+              "@type": "Organization",
+              "name": "BYZAS"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
