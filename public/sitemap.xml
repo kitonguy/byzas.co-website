@@ -7,7 +7,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://byzas.co/</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,7 +15,7 @@
   <!-- About Us -->
   <url>
     <loc>https://byzas.co/about-us</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -23,7 +23,7 @@
   <!-- Services -->
   <url>
     <loc>https://byzas.co/services</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -31,77 +31,89 @@
   <!-- Fleet -->
   <url>
     <loc>https://byzas.co/fleet</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
 
-  <!-- Blog -->
+  <!-- Blog Hub -->
   <url>
     <loc>https://byzas.co/blog</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
   <!-- Contact -->
   <url>
     <loc>https://byzas.co/contact</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-
-  <!-- KVKK Compliance -->
-  <url>
-    <loc>https://byzas.co/kvkk-compliance</loc>
-    <lastmod>2025-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
   </url>
 
   <!-- Privacy Policy -->
   <url>
     <loc>https://byzas.co/privacy-policy</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- Blog Posts -->
+  <!-- KVKK Compliance -->
+  <url>
+    <loc>https://byzas.co/kvkk-compliance</loc>
+    <lastmod>2026-01-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Blog Post 1: VIP Airport Transfers -->
   <url>
     <loc>https://byzas.co/blog/vip-airport-transfers-istanbul-guide</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2024-12-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
+  <!-- Blog Post 2: Ankara Business Travel -->
   <url>
     <loc>https://byzas.co/blog/ankara-business-travel-guide</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2024-09-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
+  <!-- Blog Post 3: Bodrum Luxury Travel -->
   <url>
     <loc>https://byzas.co/blog/bodrum-luxury-travel-private-driver</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2024-10-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
+  <!-- Blog Post 4: Executive Protection -->
   <url>
     <loc>https://byzas.co/blog/executive-protection-turkey-guide</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2024-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
+  <!-- Blog Post 5: Corporate Roadshows -->
   <url>
     <loc>https://byzas.co/blog/corporate-roadshows-turkey-guide</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2024-11-05</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Post 6: UEFA Europa League (NEWLY ADDED) -->
+  <url>
+    <loc>https://byzas.co/blog/uefa-europa-league-final-2026-istanbul-vip-transport</loc>
+    <lastmod>2025-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
 </urlset>
