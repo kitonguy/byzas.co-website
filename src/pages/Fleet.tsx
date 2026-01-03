@@ -94,10 +94,12 @@ export default function Fleet() {
 
   const fleetSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
+    '@type': 'AutoRental',
     serviceType: 'Chauffeur Driven Car Rental',
     name: 'BYZAS Premium Chauffeur Services',
     description: 'Luxury chauffeur-driven Mercedes-Benz vehicles for executive transportation across Turkey',
+    image: 'https://byzas.co/fleet-hero-sprinter.webp',
+    priceRange: '$$$',
     provider: {
       '@type': 'Organization',
       name: 'BYZAS',
