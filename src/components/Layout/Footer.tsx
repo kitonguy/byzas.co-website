@@ -91,6 +91,12 @@ export default function Footer() {
             </p>
             <div className="flex items-center space-x-6">
               <Link
+                to="/armored-vehicle-rental-turkey"
+                className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
+              >
+                Armored Services
+              </Link>
+              <Link
                 to="/privacy-policy"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >

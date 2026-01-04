@@ -301,7 +301,7 @@ export default function Fleet() {
             </p>
             <div className="space-y-4 max-w-md mx-auto">
               <Link
-                to="/contact"
+                to="/armored-vehicle-rental-turkey"
                 className="block w-full px-8 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
               >
                 Request Armored Quote
