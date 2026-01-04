@@ -142,7 +142,7 @@ export default function ArmoredVehicleRental() {
         <title>Armored Vehicle Rental Istanbul & Turkey | BYZAS Security</title>
         <meta
           name="description"
-          content="B6/VR7 certified armored vehicle rental with retired Special Forces security personnel in Turkey. Mercedes-Benz S-Class Guard, Toyota Land Cruiser armored fleet. US-based contracting (Delaware LLC)."
+          content="B6/VR7 certified armored vehicle rental with retired Special Forces security personnel in Turkey. Mercedes-Benz S-Class Guard armored fleet. US-based contracting (Delaware LLC)."
         />
         <meta
           name="keywords"
@@ -260,8 +260,8 @@ export default function ArmoredVehicleRental() {
               We provide exclusive access to Turkey's most reliable network of armored vehicles (CEN B6/B7 and VR7/VR9 standards).
             </p>
 
-            <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-              <div className="bg-gradient-to-br from-slate-950 to-slate-900 border-2 border-amber-500/30 rounded-lg overflow-hidden">
+            <div className="flex justify-center">
+              <div className="w-full max-w-3xl bg-gradient-to-br from-slate-950 to-slate-900 border-2 border-amber-500/30 rounded-lg overflow-hidden">
                 <div className="aspect-video bg-slate-800 relative">
                   <img
                     src="/armored-mercedes_s_class.webp"
@@ -286,36 +286,6 @@ export default function ArmoredVehicleRental() {
                     <li className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-1" />
                       <span className="text-slate-300"><strong className="text-white">Best For:</strong> C-Suite airport transfers and official government visits.</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-slate-950 to-slate-900 border-2 border-amber-500/30 rounded-lg overflow-hidden">
-                <div className="aspect-video bg-slate-800 relative">
-                  <img
-                    src="/fleet-sprinter-vip.webp"
-                    alt="Toyota Land Cruiser B6 armored vehicle"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 px-3 py-1 rounded-full text-sm font-bold">
-                    B6 Certified
-                  </div>
-                </div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold text-white mb-4">The Toyota Land Cruiser (B6 Level)</h3>
-                  <ul className="space-y-3 mb-6">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-1" />
-                      <span className="text-slate-300"><strong className="text-white">The Industry Standard:</strong> Blends into any environment, from Istanbul traffic to rugged terrain.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-1" />
-                      <span className="text-slate-300"><strong className="text-white">Protection:</strong> Withstands high-velocity rounds (7.62x51mm) and grenade detonations.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-1" />
-                      <span className="text-slate-300"><strong className="text-white">Best For:</strong> Diplomatic missions and field visits.</span>
                     </li>
                   </ul>
                 </div>
