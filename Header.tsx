@@ -26,7 +26,7 @@ export default function Header() {
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-3">
               <img
-                src="/byzas-full-logo.png"
+                src="/byzas-full-logo.webp"
                 alt="BYZAS Logo"
                 className="h-12 w-auto"
               />

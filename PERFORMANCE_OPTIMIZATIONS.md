@@ -21,7 +21,7 @@ Complete performance refactor targeting Performance 90+, LCP <2.5s, FCP <1.8s wh
 ```html
 <!-- Preload Critical Resources -->
 <link rel="preload" href="/mercedes_s_class.webp" as="image" fetchpriority="high" />
-<link rel="preload" href="/byzas-full-logo.png" as="image" />
+<link rel="preload" href="/byzas-full-logo.webp" as="image" />
 ```
 
 ### Inline Critical CSS

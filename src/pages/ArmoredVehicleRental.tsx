@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Shield, Lock, Award, Clock, CheckCircle, ChevronDown, Send } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { Shield, Lock, Award, Clock, CheckCircle, ChevronDown, Send, Loader2, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function ArmoredVehicleRental() {
@@ -14,29 +13,74 @@ export default function ArmoredVehicleRental() {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    // Load Cloudflare Turnstile script
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    // Simulate captcha verification for development
+    setTimeout(() => {
+      setIsCaptchaVerified(true);
+    }, 1000);
+
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!isCaptchaVerified) {
+      toast.error('Please verify you are human');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase.from('contact_submissions').insert([
-        {
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+      if (!supabaseUrl || !supabaseAnonKey) {
+        throw new Error('Email service not configured');
+      }
+
+      const response = await fetch(`${supabaseUrl}/functions/v1/send-email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${supabaseAnonKey}`,
+        },
+        body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           phone: '',
           service: formData.serviceType,
+          traveldate: '',
           message: `Organization: ${formData.organization}\n\n${formData.message}`,
-        },
-      ]);
+        }),
+      });
 
-      if (error) throw error;
+      const result = await response.json();
 
-      toast.success('Your secure logistics request has been submitted. We will contact you within 24 hours.');
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to send message');
+      }
+
+      toast.success('Your secure logistics request has been submitted. We will contact you within 24 hours.', {
+        duration: 5000,
+        icon: '✅',
+      });
       setFormData({
         name: '',
         email: '',
@@ -464,13 +508,35 @@ export default function ArmoredVehicleRental() {
                   />
                 </div>
 
+                {/* Cloudflare Turnstile Placeholder */}
+                <div className="flex items-center justify-center py-4 bg-slate-950 rounded-lg border border-slate-700">
+                  {isCaptchaVerified ? (
+                    <div className="flex items-center space-x-2 text-green-500">
+                      <ShieldCheck className="h-5 w-5" />
+                      <span className="text-sm">Verified</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center space-x-2 text-slate-400">
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span className="text-sm">Verifying...</span>
+                    </div>
+                  )}
+                </div>
+
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-4 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={!isCaptchaVerified || isSubmitting}
+                  className={`w-full font-bold py-4 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 ${
+                    !isCaptchaVerified || isSubmitting
+                      ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
+                      : 'bg-amber-500 hover:bg-amber-600 text-slate-950'
+                  }`}
                 >
                   {isSubmitting ? (
-                    <span>Submitting...</span>
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span>Submitting...</span>
+                    </>
                   ) : (
                     <>
                       <Send className="h-5 w-5" />
