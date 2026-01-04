@@ -312,6 +312,9 @@ export default function ArmoredVehicleRental() {
                     src="/armored-mercedes_s_class.webp"
                     alt="Mercedes-Benz S-Class Guard armored vehicle"
                     className="w-full h-full object-cover"
+                    loading="lazy"
+                    width="1200"
+                    height="675"
                   />
                   <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 px-3 py-1 rounded-full text-sm font-bold">
                     B6/B7 Certified

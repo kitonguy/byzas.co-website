@@ -29,6 +29,8 @@ export default function Header() {
                 src="/byzas-full-logo.webp"
                 alt="BYZAS Logo"
                 className="h-12 w-auto"
+                width="120"
+                height="48"
               />
               <div className="hidden sm:block">
                 <span className="text-2xl font-display font-bold text-brushed-gold">
