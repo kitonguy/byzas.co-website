@@ -65,9 +65,10 @@ export default function ArmoredVehicleRental() {
           name: formData.name,
           email: formData.email,
           phone: '',
+          organization: formData.organization,
           service: formData.serviceType,
           traveldate: '',
-          message: `Organization: ${formData.organization}\n\n${formData.message}`,
+          message: formData.message,
         }),
       });
 
