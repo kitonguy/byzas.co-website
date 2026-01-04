@@ -429,8 +429,14 @@ export const BLOG_POSTS: BlogPost[] = [
 <div class="quick-answer bg-midnight-blue border-l-4 border-brushed-gold p-6 rounded-lg mb-12">
   <h2 class="text-2xl font-display font-bold text-brushed-gold mb-4">Quick Answer</h2>
   <p class="text-gray-200 leading-relaxed">
-    Armored vehicle rental in Turkey provides B6 and B7 ballistic protection for executives, diplomats, and high-risk travelers requiring bulletproof transportation. BYZAS operates armored Mercedes-Benz Guard vehicles with security-trained chauffeurs across Istanbul, Ankara, and Bodrum. Services include threat assessment, secure route planning, advance coordination, and 24/7 operational support. Vehicles remain within Turkey—no cross-border travel. Professional coordination ensures discreet, reliable protection for sensitive missions, official visits, and high-profile travel. <a href="/armored-vehicle-rental-turkey" class="text-brushed-gold hover:underline font-semibold">Request your armored vehicle quote</a>.
+    Armored vehicle rental in Turkey provides B6 and B7 ballistic protection for executives, diplomats, and high-risk travelers requiring bulletproof transportation. BYZAS operates armored Mercedes-Benz Guard vehicles with security-trained chauffeurs across Istanbul, Ankara, and Bodrum. Services include threat assessment, secure route planning, advance coordination, and 24/7 operational support. Vehicles remain within Turkey—no cross-border travel. Professional coordination ensures discreet, reliable protection for sensitive missions, official visits, and high-profile travel. <a href="/armored-vehicle-rental-turkey" style="color: #D4AF37;">Request your armored vehicle quote</a>.
   </p>
+</div>
+
+<div style="background: linear-gradient(135deg, #D4AF37 0%, #F4E4A0 100%); padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: center;">
+  <h3 style="color: #0A1628; margin-bottom: 1rem; font-size: 1.5rem;">Secure Your Armored Vehicle in Turkey</h3>
+  <p style="color: #0A1628; margin-bottom: 1.5rem;">B6 & B7 Mercedes-Benz Guard vehicles with security-trained chauffeurs</p>
+  <a href="/armored-vehicle-rental-turkey" style="display: inline-block; background: #0A1628; color: #D4AF37; padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600;">Request Armored Vehicle Quote →</a>
 </div>
 
 <div class="table-of-contents bg-white/5 border border-brushed-gold/20 rounded-lg p-6 mb-12">
@@ -507,7 +513,7 @@ export const BLOG_POSTS: BlogPost[] = [
   <li>Forced entry attempts using hand tools</li>
 </ul>
 <p>
-  B6 represents the minimum credible protection for executive transport in elevated-risk environments. The specification balances security with livability—weight increases remain manageable (typically 400-600kg), fuel economy stays reasonable, and handling characteristics feel similar to standard vehicles. For most corporate and diplomatic travel in Turkey, B6 provides proportionate protection against opportunistic attacks, criminal threats, and low-sophistication targeting.
+  B6 represents the minimum credible protection for executive transport in elevated-risk environments. The specification balances security with livability—weight increases remain manageable (typically 400-600kg), fuel economy stays reasonable, and handling characteristics feel similar to standard vehicles. For most corporate and diplomatic travel in Turkey, B6 provides proportionate protection against opportunistic attacks, criminal threats, and low-sophistication targeting. <a href="/armored-vehicle-rental-turkey" style="color: #D4AF37;">Explore our B6 armored vehicle options</a>.
 </p>
 
 <h3>B7 (VPAM BRV 2009 / NIJ Level IV) Protection</h3>
@@ -587,7 +593,7 @@ export const BLOG_POSTS: BlogPost[] = [
   Mercedes-Benz has manufactured armored vehicles longer than any competitor—over 90 years supplying governments, royal families, and security services globally. The company maintains dedicated armoring facilities, employs ballistics engineers, and tests vehicles to standards exceeding civilian requirements. Every Guard vehicle receives individual quality control certification.
 </p>
 <p>
-  This heritage matters operationally. When maintenance is required, Mercedes-Benz technicians understand Guard-specific systems. When replacement parts are needed, authorized dealers maintain inventory. When insurance questions arise, underwriters recognize factory armoring as meeting standards aftermarket conversions cannot achieve.
+  This heritage matters operationally. When maintenance is required, Mercedes-Benz technicians understand Guard-specific systems. When replacement parts are needed, authorized dealers maintain inventory. When insurance questions arise, underwriters recognize factory armoring as meeting standards aftermarket conversions cannot achieve. <a href="/armored-vehicle-rental-turkey" style="color: #D4AF37;">View our Mercedes-Benz Guard fleet and specifications</a>.
 </p>
 
 <h2 id="turkey-security-landscape">Turkey's Security Landscape: When Armored Transport is Essential</h2>
@@ -634,7 +640,7 @@ export const BLOG_POSTS: BlogPost[] = [
   <li><strong>Communication Protocols:</strong> Emergency contacts, check-in procedures, crisis response</li>
 </ol>
 <p>
-  Last-minute requests (under 24 hours) are accommodated when vehicles and personnel are available, but advance planning allows proper preparation.
+  Last-minute requests (under 24 hours) are accommodated when vehicles and personnel are available, but advance planning allows proper preparation. <a href="/armored-vehicle-rental-turkey" style="color: #D4AF37;">Submit your armored vehicle inquiry for customized assessment</a>.
 </p>
 
 <h3>Security-Trained Chauffeurs Included</h3>
@@ -751,6 +757,12 @@ export const BLOG_POSTS: BlogPost[] = [
   <a href="/fleet" class="text-brushed-gold hover:underline">View our Mercedes-Benz Guard fleet and security specifications</a>
 </p>
 
+<div style="background: linear-gradient(135deg, #D4AF37 0%, #F4E4A0 100%); padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: center;">
+  <h3 style="color: #0A1628; margin-bottom: 1rem; font-size: 1.5rem;">Ready to Secure Your Travel in Turkey?</h3>
+  <p style="color: #0A1628; margin-bottom: 1.5rem;">Get a customized armored vehicle security assessment from our team</p>
+  <a href="/armored-vehicle-rental-turkey" style="display: inline-block; background: #0A1628; color: #D4AF37; padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600;">Request Armored Vehicle Quote →</a>
+</div>
+
 <h2 id="faq">Frequently Asked Questions</h2>
 
 <h3>What ballistic protection level do I need in Turkey?</h3>
@@ -803,10 +815,7 @@ export const BLOG_POSTS: BlogPost[] = [
   Executive protection services are available separately and integrate seamlessly with armored vehicle operations. Security teams coordinate with chauffeurs, manage threat environments around vehicles, handle advance work, and provide close protection during stops.
 </p>
 <p>
-  Most corporate clients require only armored vehicles with security-trained chauffeurs—not full protection details. High-profile principals, elevated threat environments, or specific intelligence may justify protection teams. BYZAS security consultants assess requirements and recommend proportionate security measures.
-</p>
-<p>
-  <a href="/contact" class="text-brushed-gold hover:underline">Contact us for customized security consultation and armored vehicle coordination</a>
+  Most corporate clients require only armored vehicles with security-trained chauffeurs—not full protection details. High-profile principals, elevated threat environments, or specific intelligence may justify protection teams. BYZAS security consultants assess requirements and recommend proportionate security measures. <a href="/armored-vehicle-rental-turkey" style="color: #D4AF37;">Contact us for armored vehicle coordination and security consultation</a>.
 </p>
 
 <h2>Conclusion: Security is Operations, Not Just Equipment</h2>
@@ -820,7 +829,7 @@ export const BLOG_POSTS: BlogPost[] = [
   For executives conducting due diligence, diplomats managing official visits, family offices protecting principals, or organizations operating in elevated-risk environments, professional armored transportation delivers peace of mind grounded in tangible capability. The difference between successful missions and disappointing outcomes often comes down to operational excellence—where experienced providers manage details that inexperienced travelers overlook.
 </p>
 <p>
-  BYZAS brings 50 years of automotive heritage and 20 years of luxury chauffeur expertise to armored vehicle operations in Turkey. Our Mercedes-Benz Guard fleet, security-trained chauffeurs, and nationwide coordination capability serve Fortune 500 companies, diplomatic missions, and ultra-high-net-worth individuals who understand that security begins with professional planning—not last-minute improvisation.
+  BYZAS brings 50 years of automotive heritage and 20 years of luxury chauffeur expertise to armored vehicle operations in Turkey. Our Mercedes-Benz Guard fleet, security-trained chauffeurs, and nationwide coordination capability serve Fortune 500 companies, diplomatic missions, and ultra-high-net-worth individuals who understand that security begins with professional planning—not last-minute improvisation. <a href="/armored-vehicle-rental-turkey" style="color: #D4AF37;">Request your armored vehicle quote today</a>.
 </p>
 
 <div class="mt-12 pt-8 border-t border-brushed-gold/20">
