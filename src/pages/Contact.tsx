@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Briefcase,
   ExternalLink,
+  BookOpen,
 } from 'lucide-react';
 import ContactField from '../components/Shared/ContactField';
 import LeafletMap from '../components/Shared/LeafletMap';
@@ -386,9 +387,9 @@ export default function Contact() {
             <Link to="/fleet" className="text-brushed-gold hover:underline">
               Mercedes-Benz fleet
             </Link>
-            , or read our{' '}
-            <Link to="/blog/vip-airport-transfers-istanbul-guide" className="text-brushed-gold hover:underline">
-              VIP airport transfer guide
+            , or{' '}
+            <Link to="/armored-vehicle-rental-turkey" className="text-brushed-gold hover:underline">
+              armored vehicle solutions
             </Link>
             .
           </p>
@@ -469,6 +470,134 @@ export default function Contact() {
               </Link>{' '}
               and why Fortune 500 companies trust BYZAS.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ✅ NEW SECTION: POPULAR RESOURCES & GUIDES */}
+      <section className="py-16 bg-darker-blue border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <BookOpen className="h-6 w-6 text-brushed-gold" />
+              <span className="text-brushed-gold font-semibold uppercase text-sm tracking-wider">
+                Popular Resources
+              </span>
+            </div>
+            <h2 className="text-3xl font-display font-bold text-white mb-4">
+              Expert Guides & Travel Resources
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              Comprehensive guides to help you plan your executive travel and understand our specialized services
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Guide 1: Istanbul Airport VIP Transfers */}
+            <Link
+              to="/blog/vip-airport-transfers-istanbul-guide"
+              className="group bg-midnight-blue border border-brushed-gold/30 hover:border-brushed-gold rounded-lg p-6 transition-all duration-200"
+            >
+              <div className="flex flex-col space-y-3">
+                <div className="w-10 h-10 bg-brushed-gold/10 rounded-lg flex items-center justify-center group-hover:bg-brushed-gold/20 transition-colors">
+                  <svg className="w-5 h-5 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                  Istanbul Airport VIP Transfers
+                </h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Complete guide to CIP lounges, meet-and-greet services, and executive airport transportation
+                </p>
+                <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                  Read Guide
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </Link>
+
+            {/* Guide 2: Executive Protection */}
+            <Link
+              to="/blog/executive-protection-turkey-guide"
+              className="group bg-midnight-blue border border-brushed-gold/30 hover:border-brushed-gold rounded-lg p-6 transition-all duration-200"
+            >
+              <div className="flex flex-col space-y-3">
+                <div className="w-10 h-10 bg-brushed-gold/10 rounded-lg flex items-center justify-center group-hover:bg-brushed-gold/20 transition-colors">
+                  <ShieldCheck className="w-5 h-5 text-brushed-gold" />
+                </div>
+                <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                  Executive Protection Services
+                </h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Turkish Special Forces security teams, threat assessment, and close protection protocols
+                </p>
+                <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                  Read Guide
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </Link>
+
+            {/* Guide 3: Corporate Roadshows */}
+            <Link
+              to="/blog/corporate-roadshows-turkey-guide"
+              className="group bg-midnight-blue border border-brushed-gold/30 hover:border-brushed-gold rounded-lg p-6 transition-all duration-200"
+            >
+              <div className="flex flex-col space-y-3">
+                <div className="w-10 h-10 bg-brushed-gold/10 rounded-lg flex items-center justify-center group-hover:bg-brushed-gold/20 transition-colors">
+                  <Briefcase className="w-5 h-5 text-brushed-gold" />
+                </div>
+                <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                  Corporate Roadshow Planning
+                </h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Multi-city logistics, mobile office solutions, and executive team transportation
+                </p>
+                <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                  Read Guide
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </Link>
+
+            {/* Guide 4: Armored Vehicle Security */}
+            <Link
+              to="/blog/armored-vehicle-rental-turkey-complete-security-guide"
+              className="group bg-midnight-blue border border-brushed-gold/30 hover:border-brushed-gold rounded-lg p-6 transition-all duration-200"
+            >
+              <div className="flex flex-col space-y-3">
+                <div className="w-10 h-10 bg-brushed-gold/10 rounded-lg flex items-center justify-center group-hover:bg-brushed-gold/20 transition-colors">
+                  <svg className="w-5 h-5 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                  Armored Vehicle Security Guide
+                </h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  B6/B7 protection levels, secure convoy operations, and ballistic vehicle specifications
+                </p>
+                <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                  Read Guide
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -699,10 +828,13 @@ export default function Contact() {
           >
             <h2 className="text-3xl font-display font-bold text-white mb-4">Frequently Asked Questions</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Common questions about our VIP transportation and executive services. For detailed guides, visit
-              our{' '}
-              <Link to="/blog" className="text-brushed-gold hover:underline">
-                blog
+              Common questions about our VIP transportation and executive services. For detailed city-specific guides, explore our resources on{' '}
+              <Link to="/blog/ankara-business-travel-guide" className="text-brushed-gold hover:underline">
+                Ankara business travel
+              </Link>
+              {' '}and{' '}
+              <Link to="/blog/bodrum-luxury-travel-private-driver" className="text-brushed-gold hover:underline">
+                Bodrum luxury transport
               </Link>
               .
             </p>
@@ -758,11 +890,11 @@ export default function Contact() {
             <h2 className="text-3xl font-display font-bold text-white mb-4">Official Tourism Resources</h2>
             <p className="text-gray-400 max-w-2xl mx-auto mb-8">
               Planning your trip to Turkey? These official government tourism portals provide valuable
-              information about{' '}
-              <Link to="/blog/bodrum-luxury-travel-private-driver" className="text-brushed-gold hover:underline">
-                luxury travel destinations
+              information about luxury travel destinations, visa requirements, and local attractions. For event transportation, see our{' '}
+              <Link to="/blog/uefa-europa-league-final-2026-istanbul-vip-transport" className="text-brushed-gold hover:underline">
+                UEFA Europa League 2026 guide
               </Link>
-              , visa requirements, and local attractions.
+              .
             </p>
           </motion.div>
 
