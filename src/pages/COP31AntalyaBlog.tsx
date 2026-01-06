@@ -226,7 +226,7 @@ export default function COP31AntalyaBlog() {
         }
 
         .cop31-white-box p {
-          color: #4B5563;
+          color: #1e293b;
         }
 
         .cop31-white-box strong {
