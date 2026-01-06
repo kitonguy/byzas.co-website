@@ -809,7 +809,7 @@ export default function NATOSummitBlog() {
                     </div>
                   </Link>
 
-                  <Link to="/blog/istanbul-vip-transportation" className="nato-related-card">
+                  <Link to="/blog/vip-airport-transfers-istanbul-guide" className="nato-related-card">
                     <img
                       src="/mercedes_s_class.webp"
                       alt="Istanbul VIP Transportation"
