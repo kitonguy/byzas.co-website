@@ -379,6 +379,132 @@ export default function Fleet() {
           </div>
         </section>
 
+        {/* ✅ NEW SECTION: FLEET INSIGHTS & SPECIALIZED RESOURCES */}
+        <section className="py-16 bg-[#1a1a1a] border-t border-brushed-gold/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            {/* Section Header */}
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+                Fleet Insights & Specialized Resources
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-6"></div>
+              <p className="text-gray-300 text-lg max-w-3xl mx-auto">
+                Expert guides for vehicle selection, destination transport, and secure fleet operations
+              </p>
+            </div>
+
+            {/* Resource Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              
+              {/* Card 1: Bodrum Luxury Travel */}
+              <Link 
+                to="/blog/bodrum-luxury-travel-private-driver"
+                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
+              >
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
+                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                    Bodrum Luxury Travel & Private Driver
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    S-Class and V-Class fleet deployment for Turkish Riviera, yacht club transfers, and coastal villa logistics
+                  </p>
+                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                    Read Guide
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 2: UEFA Europa League Final 2026 */}
+              <Link 
+                to="/blog/uefa-europa-league-final-2026-istanbul-vip-transport"
+                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
+              >
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
+                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                    UEFA Europa League Final 2026 Fleet Operations
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Sprinter and S-Class coordination for match-day VIP transport, stadium logistics, and event hospitality
+                  </p>
+                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                    Read Guide
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 3: Armored Vehicle Security Guide */}
+              <Link 
+                to="/blog/armored-vehicle-rental-turkey-complete-security-guide"
+                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
+              >
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
+                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                    Armored Fleet & Complete Security Guide
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    B6/B7 armored S-Class and Sprinter specifications, ballistic protection, and secure convoy protocols
+                  </p>
+                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                    Read Guide
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 4: About BYZAS Heritage */}
+              <Link 
+                to="/about-us"
+                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
+              >
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
+                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
+                    Our 50+ Years of Automotive Heritage
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Discover the legacy behind our all-Mercedes commitment and why fleet quality matters for executive transport
+                  </p>
+                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
+                    Learn More
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+            </div>
+          </div>
+        </section>
+
         <section className="py-20 bg-midnight-blue">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
