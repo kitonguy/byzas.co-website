@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Shield, Lock, Award, Clock, CheckCircle, ChevronDown, Send, Loader2, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
+import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
 export default function ArmoredVehicleRental() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -199,6 +201,11 @@ export default function ArmoredVehicleRental() {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: 'https://byzas.co' },
+        { name: 'Armored Vehicle Rental', url: 'https://byzas.co/armored-vehicle-rental-turkey' }
+      ]} />
+
       <article className="min-h-screen bg-slate-950">
         <section className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 pt-24 pb-20 overflow-hidden">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjE1LDAsMC4wNSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div>
@@ -224,7 +231,7 @@ export default function ArmoredVehicleRental() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
               <p className="text-lg text-slate-300 leading-relaxed">
-                In the complex geopolitical landscape of the region, security is not a luxury—it is a necessity for continuity. For high-profile individuals, diplomatic delegations, and C-level executives visiting Turkey, the risk profile demands more than just a luxury vehicle; it requires a fortress on wheels. At BYZAS, we do not simply "rent cars." We provide comprehensive secure transportation solutions. We bridge the gap between high-end hospitality and military-grade security logistics.
+                In the complex geopolitical landscape of the region, security is not a luxury—it is a necessity for continuity. For high-profile individuals, diplomatic delegations, and C-level executives visiting Turkey, the risk profile demands more than just a luxury vehicle; it requires a fortress on wheels. At BYZAS, we do not simply "rent cars." We provide <Link to="/services" className="text-amber-400 hover:text-amber-300 underline transition-colors">comprehensive secure transportation solutions</Link>. We bridge the gap between high-end hospitality and military-grade security logistics, backed by our <Link to="/about-us" className="text-amber-400 hover:text-amber-300 underline transition-colors">50+ years of automotive expertise</Link>.
               </p>
             </div>
           </div>
@@ -302,7 +309,7 @@ export default function ArmoredVehicleRental() {
               Our Armored Fleet Standards: Certified Protection
             </h2>
             <p className="text-center text-slate-300 text-lg mb-12 max-w-3xl mx-auto">
-              We provide exclusive access to Turkey's most reliable network of armored vehicles (CEN B6/B7 and VR7/VR9 standards).
+              We provide exclusive access to Turkey's most reliable network of <Link to="/fleet" className="text-amber-400 hover:text-amber-300 underline transition-colors">armored vehicles</Link> (CEN B6/B7 and VR7/VR9 standards).
             </p>
 
             <div className="flex justify-center">
@@ -310,7 +317,7 @@ export default function ArmoredVehicleRental() {
                 <div className="aspect-video bg-slate-800 relative">
                   <img
                     src="/armored-mercedes_s_class.webp"
-                    alt="Mercedes-Benz S-Class Guard armored vehicle"
+                    alt="Mercedes-Benz S-Class Guard armored vehicle B6 B7 certified Turkey"
                     className="w-full h-full object-cover"
                     loading="lazy"
                     width="1200"
@@ -378,6 +385,152 @@ export default function ArmoredVehicleRental() {
                   Low Profile (shadow) or High Profile (deterrent) teams available. All officers are licensed and trained.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ✅ NEW SECTION: SECURITY EXPERTISE & ESSENTIAL RESOURCES */}
+        <section className="bg-slate-900 py-16 border-t border-amber-500/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            {/* Section Header */}
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                Security Expertise & Essential Resources
+              </h2>
+              <div className="w-24 h-1 bg-amber-500 mx-auto mb-6"></div>
+              <p className="text-slate-300 text-lg max-w-3xl mx-auto">
+                Comprehensive guides and services to ensure your security operations in Turkey
+              </p>
+            </div>
+
+            {/* Resource Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+              
+              {/* Card 1: Armored Vehicle Security Guide - CRITICAL! */}
+              <Link 
+                to="/blog/armored-vehicle-rental-turkey-complete-security-guide"
+                className="group bg-slate-950 border border-amber-500/20 hover:border-amber-500/40 rounded-lg p-6 transition-all"
+              >
+                <div className="flex flex-col space-y-4">
+                  <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                    <Shield className="w-6 h-6 text-amber-500" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                    Complete Armored Vehicle Security Guide
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">
+                    In-depth guide to B6/B7 protection levels, threat assessment protocols, legal compliance, and operational planning for armored transport in Turkey
+                  </p>
+                  <span className="text-amber-500 text-sm font-medium inline-flex items-center">
+                    Read Full Guide
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 2: Executive Protection Guide */}
+              <Link 
+                to="/blog/executive-protection-turkey-guide"
+                className="group bg-slate-950 border border-amber-500/20 hover:border-amber-500/40 rounded-lg p-6 transition-all"
+              >
+                <div className="flex flex-col space-y-4">
+                  <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                    <ShieldCheck className="w-6 h-6 text-amber-500" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                    Executive Protection Services Guide
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">
+                    Turkish Special Forces personnel, close protection teams, threat analysis, and secure convoy operations for VIP travel
+                  </p>
+                  <span className="text-amber-500 text-sm font-medium inline-flex items-center">
+                    Learn More
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 3: All Services Overview */}
+              <Link 
+                to="/services"
+                className="group bg-slate-950 border border-amber-500/20 hover:border-amber-500/40 rounded-lg p-6 transition-all"
+              >
+                <div className="flex flex-col space-y-4">
+                  <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                    <Award className="w-6 h-6 text-amber-500" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                    Complete Services Portfolio
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">
+                    VIP airport transfers, corporate roadshows, hourly chauffeur services, and comprehensive transportation solutions
+                  </p>
+                  <span className="text-amber-500 text-sm font-medium inline-flex items-center">
+                    View All Services
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 4: Fleet Overview */}
+              <Link 
+                to="/fleet"
+                className="group bg-slate-950 border border-amber-500/20 hover:border-amber-500/40 rounded-lg p-6 transition-all"
+              >
+                <div className="flex flex-col space-y-4">
+                  <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                    <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                    Mercedes-Benz Armored Fleet
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">
+                    Explore our all-Mercedes lineup including S-Class Guard armored sedans and Sprinter security vehicles with B6/B7 certification
+                  </p>
+                  <span className="text-amber-500 text-sm font-medium inline-flex items-center">
+                    View Fleet
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
+              {/* Card 5: About BYZAS */}
+              <Link 
+                to="/about-us"
+                className="group bg-slate-950 border border-amber-500/20 hover:border-amber-500/40 rounded-lg p-6 transition-all"
+              >
+                <div className="flex flex-col space-y-4">
+                  <div className="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                    <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                    Our Security Heritage & Credentials
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">
+                    50+ years automotive expertise, 20 years luxury chauffeur services, trusted by Fortune 500 and diplomatic missions
+                  </p>
+                  <span className="text-amber-500 text-sm font-medium inline-flex items-center">
+                    About BYZAS
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+
             </div>
           </div>
         </section>
