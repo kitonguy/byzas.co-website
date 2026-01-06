@@ -7,7 +7,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://byzas.co/</loc>
-    <lastmod>2026-01-04</lastmod>
+    <lastmod>2026-01-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -36,7 +36,7 @@
     <priority>0.85</priority>
   </url>
 
-  <!-- Armored Vehicle Rental Service Page (NEW) -->
+  <!-- Armored Vehicle Rental Service Page -->
   <url>
     <loc>https://byzas.co/armored-vehicle-rental-turkey</loc>
     <lastmod>2026-01-04</lastmod>
@@ -47,7 +47,7 @@
   <!-- Blog Hub -->
   <url>
     <loc>https://byzas.co/blog</loc>
-    <lastmod>2026-01-04</lastmod>
+    <lastmod>2026-01-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -124,10 +124,26 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Blog Post 7: Armored Vehicle Rental Guide (NEW) -->
+  <!-- Blog Post 7: Armored Vehicle Rental Guide -->
   <url>
     <loc>https://byzas.co/blog/armored-vehicle-rental-turkey-complete-security-guide</loc>
     <lastmod>2026-01-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Post 8: NATO Summit Ankara 2026 (NEW) -->
+  <url>
+    <loc>https://byzas.co/blog/nato-summit-ankara-2026</loc>
+    <lastmod>2026-01-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Post 9: COP31 Antalya 2026 (NEW) -->
+  <url>
+    <loc>https://byzas.co/blog/cop31-antalya-2026-vip-transportation</loc>
+    <lastmod>2026-01-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
