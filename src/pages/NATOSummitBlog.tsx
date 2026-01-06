@@ -769,7 +769,7 @@ export default function NATOSummitBlog() {
                 <h2>Related Articles</h2>
                 <div className="nato-related-grid">
 
-                  <Link to="/blog/armored-vehicle-rental-turkey" className="nato-related-card">
+                  <Link to="/blog/armored-vehicle-rental-turkey-complete-security-guide" className="nato-related-card">
                     <img
                       src="/armored-mercedes_s_class.webp"
                       alt="Armored Vehicle Rental in Turkey"
