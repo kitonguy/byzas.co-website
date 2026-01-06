@@ -36,26 +36,31 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-display text-lg mb-4">Services</h3>
+            <h3 className="text-white font-display text-lg mb-4">Resources</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/services" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
-                  VIP Airport Transfers
+                <Link to="/blog/vip-airport-transfers-istanbul" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                  Istanbul VIP Transfers
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
-                  Executive Protection
+                <Link to="/blog/business-travel-ankara" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                  Ankara Business Travel
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
-                  Corporate Roadshows
+                <Link to="/blog/bodrum-luxury-travel" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                  Bodrum Luxury Travel
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
-                  Hourly Chauffeur
+                <Link to="/armored-vehicle-rental-turkey" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                  Armored Vehicles
+                </Link>
+              </li>
+              <li>
+                <Link to="/fleet" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                  Our Premium Fleet
                 </Link>
               </li>
             </ul>
