@@ -360,6 +360,11 @@ export default function NATOSummitBlog() {
           color: #4B5563;
         }
 
+        .nato-white-box strong {
+          color: #1F2937;
+          font-weight: 700;
+        }
+
         .nato-white-box a {
           color: #D4AF37;
         }
@@ -397,6 +402,121 @@ export default function NATOSummitBlog() {
         .share-email {
           border-color: #D4AF37;
           color: #D4AF37;
+        }
+
+        .nato-related-articles {
+          margin-top: 4rem;
+          padding-top: 3rem;
+          border-top: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nato-related-articles h2 {
+          color: #FFFFFF;
+          font-family: 'Playfair Display', serif;
+          font-size: 2.5rem;
+          font-weight: bold;
+          margin-bottom: 2rem;
+          margin-top: 0;
+        }
+
+        .nato-related-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+          .nato-related-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .nato-related-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .nato-related-card {
+          background: rgba(10, 22, 40, 0.8);
+          border: 1px solid rgba(212, 175, 55, 0.3);
+          border-radius: 0.5rem;
+          overflow: hidden;
+          transition: all 0.3s ease;
+          display: block;
+          text-decoration: none;
+        }
+
+        .nato-related-card:hover {
+          border-color: #D4AF37;
+          transform: translateY(-4px);
+          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .nato-related-card-image {
+          width: 100%;
+          height: 200px;
+          object-fit: cover;
+          transition: transform 0.3s ease;
+        }
+
+        .nato-related-card:hover .nato-related-card-image {
+          transform: scale(1.05);
+        }
+
+        .nato-related-card-content {
+          padding: 1.5rem;
+        }
+
+        .nato-related-category {
+          display: inline-block;
+          background: rgba(212, 175, 55, 0.2);
+          color: #D4AF37;
+          padding: 0.25rem 0.75rem;
+          border-radius: 0.25rem;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 0.75rem;
+        }
+
+        .nato-related-card-title {
+          color: #FFFFFF;
+          font-size: 1.25rem;
+          font-weight: 600;
+          margin-bottom: 0.75rem;
+          line-height: 1.4;
+          transition: color 0.2s;
+        }
+
+        .nato-related-card:hover .nato-related-card-title {
+          color: #D4AF37;
+        }
+
+        .nato-related-card-excerpt {
+          color: #9CA3AF;
+          font-size: 0.875rem;
+          line-height: 1.6;
+          margin-bottom: 1rem;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .nato-related-card-meta {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          font-size: 0.75rem;
+          color: #6B7280;
+        }
+
+        .nato-related-card-meta span {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
         }
       `}</style>
 
@@ -643,6 +763,73 @@ export default function NATOSummitBlog() {
                 <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`} className="share-linkedin" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a>
                 <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=2026 NATO Summit Ankara: Complete VIP Transportation & Security Guide`} className="share-twitter" target="_blank" rel="noopener noreferrer">🐦 Twitter</a>
                 <a href={`mailto:?subject=2026 NATO Summit Ankara Transportation Guide&body=Check out this comprehensive guide: ${window.location.href}`} className="share-email">📧 Email</a>
+              </div>
+
+              <div className="nato-related-articles">
+                <h2>Related Articles</h2>
+                <div className="nato-related-grid">
+
+                  <Link to="/blog/armored-vehicle-rental-turkey" className="nato-related-card">
+                    <img
+                      src="/armored-mercedes_s_class.webp"
+                      alt="Armored Vehicle Rental in Turkey"
+                      className="nato-related-card-image"
+                      loading="lazy"
+                    />
+                    <div className="nato-related-card-content">
+                      <span className="nato-related-category">Security & Executive Protection</span>
+                      <h3 className="nato-related-card-title">Armored Vehicle Rental in Turkey: Complete B6/B7 Guide</h3>
+                      <p className="nato-related-card-excerpt">
+                        Comprehensive guide to renting B6 and B7 armored Mercedes-Benz Guard vehicles for executive protection and diplomatic missions in Turkey.
+                      </p>
+                      <div className="nato-related-card-meta">
+                        <span>📅 January 4, 2026</span>
+                        <span>⏱️ 11 min</span>
+                      </div>
+                    </div>
+                  </Link>
+
+                  <Link to="/blog/executive-protection-turkey-guide" className="nato-related-card">
+                    <img
+                      src="/executive-protection-hero.webp"
+                      alt="Executive Protection Turkey Guide"
+                      className="nato-related-card-image"
+                      loading="lazy"
+                    />
+                    <div className="nato-related-card-content">
+                      <span className="nato-related-category">Security & Executive Protection</span>
+                      <h3 className="nato-related-card-title">Executive Protection in Turkey: Complete Security Guide</h3>
+                      <p className="nato-related-card-excerpt">
+                        Professional close protection services, threat assessment, and security planning for high-profile individuals and delegations in Turkey.
+                      </p>
+                      <div className="nato-related-card-meta">
+                        <span>📅 January 3, 2026</span>
+                        <span>⏱️ 9 min</span>
+                      </div>
+                    </div>
+                  </Link>
+
+                  <Link to="/blog/istanbul-vip-transportation" className="nato-related-card">
+                    <img
+                      src="/mercedes_s_class.webp"
+                      alt="Istanbul VIP Transportation"
+                      className="nato-related-card-image"
+                      loading="lazy"
+                    />
+                    <div className="nato-related-card-content">
+                      <span className="nato-related-category">VIP Services</span>
+                      <h3 className="nato-related-card-title">Istanbul VIP Transportation: Luxury Chauffeur Guide</h3>
+                      <p className="nato-related-card-excerpt">
+                        Premium chauffeur services, route planning, and VIP protocols for luxury ground transportation in Istanbul's complex urban environment.
+                      </p>
+                      <div className="nato-related-card-meta">
+                        <span>📅 December 28, 2025</span>
+                        <span>⏱️ 8 min</span>
+                      </div>
+                    </div>
+                  </Link>
+
+                </div>
               </div>
 
             </div>
