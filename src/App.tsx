@@ -10,6 +10,7 @@ const Services = lazy(() => import('./pages/Services'));
 const Fleet = lazy(() => import('./pages/Fleet'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const NATOSummitBlog = lazy(() => import('./pages/NATOSummitBlog'));
 const Contact = lazy(() => import('./pages/Contact'));
 const AboutUs = lazy(() => import('./pages/AboutUs'));
 const KVKKCompliance = lazy(() => import('./pages/KVKKCompliance'));
@@ -42,6 +43,7 @@ function App() {
               <Route path="/services" element={<Services />} />
               <Route path="/fleet" element={<Fleet />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/nato-summit-ankara-2026" element={<NATOSummitBlog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/about-us" element={<AboutUs />} />
