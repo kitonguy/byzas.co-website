@@ -260,8 +260,11 @@ export default function COP31AntalyaBlog() {
         }
 
         .cop31-main-content p {
-          color: #D1D5DB;
+          color: #1a1a1a;
           margin-bottom: 1.5rem;
+          background: #FFFFFF;
+          padding: 1rem;
+          border-radius: 0.25rem;
         }
 
         .cop31-main-content a {
@@ -275,9 +278,12 @@ export default function COP31AntalyaBlog() {
 
         .cop31-main-content ul,
         .cop31-main-content ol {
-          color: #D1D5DB;
+          color: #1a1a1a;
           margin-bottom: 1.5rem;
           padding-left: 1.5rem;
+          background: #FFFFFF;
+          padding: 1rem 1rem 1rem 2.5rem;
+          border-radius: 0.25rem;
         }
 
         .cop31-main-content li {
@@ -285,7 +291,7 @@ export default function COP31AntalyaBlog() {
         }
 
         .cop31-main-content strong {
-          color: #FFFFFF;
+          color: #000000;
           font-weight: 600;
         }
 
@@ -326,7 +332,7 @@ export default function COP31AntalyaBlog() {
         }
 
         .cop31-faq-item {
-          background: rgba(255, 255, 255, 0.05);
+          background: #FFFFFF;
           border: 1px solid rgba(212, 175, 55, 0.2);
           border-radius: 0.5rem;
           padding: 1.5rem;
@@ -340,8 +346,10 @@ export default function COP31AntalyaBlog() {
         }
 
         .cop31-faq-item p {
-          color: #D1D5DB;
+          color: #000000;
           margin: 0;
+          background: transparent;
+          padding: 0;
         }
 
         .cop31-share-buttons {
@@ -352,6 +360,8 @@ export default function COP31AntalyaBlog() {
         .cop31-share-buttons p {
           color: #9CA3AF;
           margin-bottom: 1rem;
+          background: transparent;
+          padding: 0;
         }
 
         .cop31-share-buttons a {
@@ -604,6 +614,8 @@ export default function COP31AntalyaBlog() {
 
                 <h3>Daily Conference Movements:</h3>
                 <p>Most delegates will require twice-daily transfers: morning hotel pickup and evening return. High-level ministers often schedule side meetings at hotels, requiring flexible hourly chauffeur availability throughout COP31's 12-day duration.</p>
+
+                <p><Link to="/blog/vip-airport-transfers-istanbul-guide">Professional airport transfer protocols →</Link></p>
 
                 <h3>Fleet Recommendations for COP31:</h3>
 
