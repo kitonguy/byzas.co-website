@@ -176,7 +176,7 @@ export default function COP31AntalyaBlog() {
         }
 
         .cop31-quick-answer p {
-          color: #1F2937;
+          color: #000000;
           margin: 0 0 1.5rem 0;
         }
 
@@ -216,7 +216,7 @@ export default function COP31AntalyaBlog() {
 
         .cop31-white-box h2,
         .cop31-white-box h3 {
-          color: #1F2937;
+          color: #000000;
           margin-top: 1.5rem;
         }
 
