@@ -421,6 +421,23 @@ export const BLOG_POSTS: BlogPost[] = [
       'UEFA Europa League Final 2026 Istanbul transport, Beşiktaş Park VIP transfer, UEFA corporate logistics Istanbul, Istanbul match-day chauffeur service',
   },
   {
+    slug: 'cop31-antalya-2026-vip-transportation',
+    title: 'COP31 Antalya 2026: Complete VIP Transportation & Delegation Logistics Guide',
+    excerpt:
+      'Professional transportation planning for COP31 Antalya 2026. Secure delegation logistics, VIP airport transfers, and multi-city roadshow support for climate summit attendees across Turkey.',
+    content: `<p>Content available at dedicated page.</p>`,
+    author: 'Timurhan Camadan, BYZAS Founder & CEO',
+    category: 'Security & Executive Protection',
+    published_date: '2026-01-06',
+    read_time_minutes: 12,
+    featured_image_url: '/cop31-hero.webp',
+    meta_title: 'COP31 Antalya 2026: Complete VIP Transportation & Delegation Logistics Guide | BYZAS',
+    meta_description:
+      'Professional transportation planning for COP31 Antalya 2026. Secure delegation logistics, VIP airport transfers, and multi-city roadshow support for climate summit attendees.',
+    meta_keywords:
+      'COP31 Antalya 2026, UN Climate Conference Turkey, COP31 transportation, Antalya delegation logistics, climate summit VIP transfer, COP31 chauffeur services',
+  },
+  {
     slug: 'armored-vehicle-rental-turkey-complete-security-guide',
     title: 'Armored Vehicle Rental in Turkey: Complete Guide to B6 & B7 Protection for High-Risk Travel',
     excerpt:
