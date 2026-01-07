@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, Phone, MessageCircle, ExternalLink, BookOpen } from 'lucide-react';
+import { Check, Phone, MessageCircle, ExternalLink, BookOpen, ArrowRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
@@ -128,12 +128,12 @@ export default function AboutUs() {
         <section className="relative py-32 bg-midnight-blue overflow-hidden">
           <picture>
             <source srcSet="/mercedes_benz_v_class_hero.webp" type="image/webp" />
-            <img 
-              src="/mercedes_benz_v_class_hero.webp" 
+            <img
+              src="/mercedes_benz_v_class_hero.webp"
               alt="BYZAS Corporate Fleet - Professional Mercedes-Benz V-Class VIP Transport in Turkey"
               className="absolute inset-0 w-full h-full object-cover opacity-50"
               loading="eager"
-              fetchpriority="high"
+              fetchPriority="high"
             />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-midnight-blue via-transparent to-midnight-blue"></div>
@@ -347,5 +347,3 @@ export default function AboutUs() {
     </>
   );
 }
-
-// ArrowRight ikonu Lucide-React'tan eklenmelidir (yukarıdaki import kısmına eklendi).
