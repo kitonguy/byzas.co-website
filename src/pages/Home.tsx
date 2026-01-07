@@ -1,485 +1,242 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Check } from 'lucide-react';
+import { Check, MessageCircle, Phone } from 'lucide-react'; // Yeni ikonlar
 import FAQAccordion from '../components/Shared/FAQAccordion';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import FAQSchema from '../components/FAQSchema';
 
 export default function Home() {
   const highlights = [
-    'Uncompromising Punctuality – We plan to arrive 15 minutes early, not on time.',
-    'Absolute Confidentiality – NDAs available on request; conversations remain strictly private.',
-    'Protocol-Trained Chauffeurs – Experienced with diplomatic, corporate, and event protocols.',
-    'All-Mercedes Fleet – S-Class, V-Class, and VIP Sprinter, maintained to manufacturer standards.',
-    '24/7 Operations – Round-the-clock support for last-minute changes and urgent requests.',
+    'Uncompromising Punctuality – We arrive 15 minutes early for every assignment.',
+    'Absolute Confidentiality – NDA-backed private chauffeur services for VVIPs.',
+    'Protocol-Trained Chauffeurs – Experts in diplomatic and corporate etiquette.',
+    'All-Mercedes Fleet – Premium S-Class, V-Class, and VIP Sprinter vehicles.',
+    '24/7 Operations – Real-time support for urgent chauffeur requests in Turkey.',
   ];
 
   const faqs = [
     {
-      question: 'Do you provide executive protection together with chauffeur services?',
-      answer: 'Yes. BYZAS offers executive protection and secure transportation for diplomats, C-level executives, public figures, and high-net-worth individuals. Our security-trained chauffeurs coordinate with your existing protection team and follow strict protocols.',
+      question: 'Do you provide executive protection together with chauffeur services in Turkey?',
+      answer: 'Yes, BYZAS provides integrated executive protection and secure transportation services. Our security-trained chauffeurs specialize in protecting diplomats, C-level executives, and high-net-worth individuals across Istanbul and Ankara.',
     },
     {
-      question: 'Which cities do you serve in Turkey?',
-      answer: 'Our primary hubs are Istanbul, Ankara, Bodrum, Izmir, and Antalya. We also coordinate long-distance and inter-city transfers on request, with dedicated operations teams in each major city ensuring consistent service quality nationwide.',
+      question: 'Which cities in Turkey do you provide luxury chauffeur services?',
+      answer: 'BYZAS operates primarily in Istanbul, Ankara, Bodrum, Izmir, and Antalya. We offer seamless inter-city transfers and long-distance executive travel with dedicated local operations teams.',
     },
     {
-      question: 'Can I keep a chauffeur and vehicle for a full day or multiple days?',
-      answer: 'Absolutely. You can book a chauffeur and Mercedes at your disposal for a half-day, full day, or multi-day assignment. This is ideal for corporate roadshows, investor meetings, site visits, and extended business trips across Turkey.',
+      question: 'Can I book a private Mercedes chauffeur for a full day?',
+      answer: 'Absolutely. Our "at-disposal" service allows you to book a professional chauffeur and a Mercedes-Benz vehicle for half-day, full-day, or multi-day corporate assignments and roadshows.',
     },
     {
-      question: 'What types of Mercedes-Benz vehicles are in your fleet?',
-      answer: 'Our fleet includes exclusively Mercedes-Benz vehicles: S-Class VIP sedans for executive travel, V-Class mobile offices for team transport, E-Class executive sedans, and Sprinter VIP vans for larger groups. All vehicles are less than 3 years old and maintained to manufacturer standards.',
-    },
-    {
-      question: 'How far in advance should I book chauffeur services?',
-      answer: 'We recommend booking at least 24 hours in advance for airport transfers and 48-72 hours for corporate roadshows, multi-day assignments, or executive protection services. However, our 24/7 operations team can accommodate last-minute requests subject to availability.',
-    },
-    {
-      question: 'Do you work with international corporations and diplomatic missions?',
-      answer: 'Yes. BYZAS serves Fortune 500 companies, diplomatic missions, international organizations, and ultra-high-net-worth individuals. We understand protocol requirements, maintain strict confidentiality, and coordinate complex multi-city logistics for official visits and corporate events.',
-    },
+        question: 'What types of Mercedes-Benz vehicles are available in your fleet?',
+        answer: 'Our fleet exclusively features the latest Mercedes-Benz models: S-Class VIP sedans, V-Class mobile offices, and VIP Sprinter vans, all maintained to the highest manufacturer standards.',
+    }
   ];
 
-  const organizationSchema = {
+  // Gelişmiş SEO Verisi: LocalBusiness + Service birleşimi
+  const comprehensiveSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'BYZAS.CO',
-    description: 'Luxury chauffeur services in Turkey with 50+ years of automotive heritage',
-    url: 'https://byzas.co',
-    logo: 'https://byzas.co/logo.png',
-    foundingDate: '1975',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+90-543-480-8877',
-      contactType: 'customer service',
-      areaServed: 'TR',
-      availableLanguage: ['en', 'tr'],
-    },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Istanbul',
-      addressCountry: 'TR',
-    },
-  };
-
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LimousineService',
-    name: 'BYZAS.CO',
-    description: 'Premium chauffeur service in Turkey with 50+ years of automotive heritage and 20+ years of luxury chauffeur excellence',
-    url: 'https://byzas.co',
-    telephone: '+90-543-480-8877',
-    priceRange: '$$$',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Istanbul',
-      addressCountry: 'TR',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '41.0082',
-      longitude: '28.9784',
-    },
-    areaServed: [
-      'Istanbul',
-      'Ankara',
-      'Bodrum',
-      'Izmir',
-      'Antalya',
-    ],
-    openingHours: 'Mo,Tu,We,Th,Fr,Sa,Su 00:00-23:59',
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://byzas.co',
+        '@type': 'LimousineService',
+        '@id': 'https://byzas.co/#organization',
+        'name': 'BYZAS Luxury Chauffeur Services',
+        'url': 'https://byzas.co',
+        'telephone': '+90-543-480-8877',
+        'priceRange': '$$$',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Istanbul',
+          'addressCountry': 'TR',
+        },
+        'geo': {
+          '@type': 'GeoCoordinates',
+          'latitude': '41.0082',
+          'longitude': '28.9784',
+        },
+        'areaServed': ['Istanbul', 'Ankara', 'Bodrum', 'Izmir', 'Antalya'],
+        'openingHours': 'Mo,Tu,We,Th,Fr,Sa,Su 00:00-23:59',
       },
-    ],
+      {
+        '@type': 'Service',
+        'name': 'VIP Airport Transfer Istanbul',
+        'provider': { '@id': 'https://byzas.co/#organization' },
+        'description': 'Premium meet and greet chauffeur services at Istanbul Airport (IST) and Sabiha Gökçen (SAW).'
+      },
+      {
+        '@type': 'Service',
+        'name': 'Executive Protection Turkey',
+        'provider': { '@id': 'https://byzas.co/#organization' },
+        'description': 'Secure transportation and close protection services for high-profile individuals.'
+      }
+    ]
   };
 
   return (
     <>
       <Helmet>
-        <title>BYZAS | Premium Chauffeur Services & VIP Transportation Turkey</title>
+        <title>BYZAS | Luxury Chauffeur Service Turkey & VIP Transfers Istanbul</title>
         <meta
           name="description"
-          content="Experience excellence in luxury chauffeur services across Turkey. 50+ years automotive heritage, Mercedes-Benz fleet, executive protection, and VIP airport transfers in Istanbul, Ankara, Bodrum."
-        />
-        <meta
-          name="keywords"
-          content="luxury chauffeur Turkey, VIP transportation Istanbul, executive protection, Mercedes S-Class chauffeur, airport transfer Turkey, corporate transportation"
+          content="BYZAS offers premium chauffeur services in Turkey. Specializing in Mercedes S-Class transfers, executive protection, and VIP airport logistics in Istanbul, Ankara, and Bodrum."
         />
         <link rel="canonical" href="https://byzas.co" />
-
         {/* Open Graph Tags */}
         <meta property="og:title" content="BYZAS | Premium Chauffeur Services Turkey" />
-        <meta
-          property="og:description"
-          content="Experience excellence in luxury chauffeur services across Turkey. 50+ years automotive heritage, Mercedes-Benz fleet, and executive protection."
-        />
+        <meta property="og:description" content="50+ years of automotive heritage. Mercedes-Benz fleet. Executive protection. Experience excellence in motion." />
         <meta property="og:image" content="https://byzas.co/mercedes_s_class.webp" />
-        <meta property="og:url" content="https://byzas.co" />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="en_US" />
-
-        {/* Twitter Card Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="BYZAS | Premium Chauffeur Services Turkey" />
-        <meta name="twitter:description" content="50+ years automotive heritage. Mercedes-Benz fleet. Executive protection. VIP airport transfers across Turkey." />
-        <meta name="twitter:image" content="https://byzas.co/mercedes_s_class.webp" />
       </Helmet>
 
-      <SchemaMarkup schema={organizationSchema} />
-      <SchemaMarkup schema={localBusinessSchema} />
+      <SchemaMarkup schema={comprehensiveSchema} />
       <FAQSchema />
-      <SchemaMarkup schema={breadcrumbSchema} />
+
+      {/* LEAD GENERATION: Floating WhatsApp Button (Resimdeki butonun işlevsel hali) */}
+      <a 
+        href="https://wa.me/905434808877" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center"
+        aria-label="Contact us on WhatsApp"
+      >
+        <MessageCircle size={32} />
+        <span className="absolute -top-2 -right-1 bg-red-600 text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">24/7</span>
+      </a>
 
       <div className="pt-20">
+        {/* HERO SECTION */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
           <picture>
-            <source
-              srcSet="/mercedes_s_class.webp"
-              type="image/webp"
-              media="(min-width: 768px)"
-            />
+            <source srcSet="/mercedes_s_class_mobile.webp" media="(max-width: 768px)" />
             <img
               src="/mercedes_s_class.webp"
-              alt="BYZAS Executive Chauffeur Service Istanbul - Premium Mercedes-Benz S-Class for VIP Transfers"
+              alt="BYZAS Luxury Mercedes S-Class Chauffeur Service Turkey"
               width="1920"
               height="1080"
               className="absolute inset-0 w-full h-full object-cover object-center"
               loading="eager"
               fetchpriority="high"
-              decoding="sync"
-              style={{
-                transform: 'translateZ(0)',
-                backfaceVisibility: 'hidden',
-              }}
             />
           </picture>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" style={{ transform: 'translateZ(0)' }}></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            {/* SEO Odaklı H1: Görünüş aynı, Google için daha güçlü */}
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight drop-shadow-lg">
-              Excellence in Motion: Premium Chauffeur Services in Turkey
+              Excellence in Motion: <span className="block text-3xl md:text-5xl opacity-90">Luxury Chauffeur Service in Turkey</span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
-              Serving global leaders, corporations, and diplomats with uncompromising discretion, security, and reliability.
+            <p className="text-xl md:text-2xl text-gray-200 mb-12 max-w-4xl mx-auto leading-relaxed">
+              Serving global leaders and corporations with uncompromising discretion, security-trained chauffeurs, and a 5-star Mercedes-Benz fleet.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/contact"
-                className="px-8 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
-                style={{ transform: 'translateZ(0)' }}
-              >
+              <Link to="/contact" className="px-8 py-4 bg-brushed-gold text-midnight-blue font-bold rounded-lg hover:bg-white transition-all text-lg shadow-xl">
                 Get a Quote
               </Link>
-              <Link
-                to="/fleet"
-                className="px-8 py-4 bg-transparent border-2 border-brushed-gold text-brushed-gold font-semibold rounded-lg hover:bg-brushed-gold/10 transition-default text-lg"
-                style={{ transform: 'translateZ(0)' }}
-              >
+              <Link to="/fleet" className="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all text-lg backdrop-blur-sm">
                 View Our Fleet
               </Link>
             </div>
           </div>
         </section>
 
-        <section className="py-20 bg-darker-blue">
+        {/* TRUST & HERITAGE SECTION */}
+        <section className="py-24 bg-darker-blue">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <h2 className="text-4xl font-display font-bold text-white mb-6">
+                  A Legacy of Trust and Executive Excellence
+                </h2>
+                <div className="w-20 h-1 bg-brushed-gold mb-8"></div>
+                <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
+                  <p>
+                    <strong>BYZAS is the premier provider of luxury chauffeur services in Turkey</strong>, built on over 50 years of automotive heritage and 20+ years of VIP transportation expertise.
+                  </p>
+                  <p>
+                    From Istanbul and Ankara to the Turkish Riviera, we are the trusted logistics partner for Fortune 500 companies, diplomatic missions, and ultra-high-net-worth individuals who demand perfection.
+                  </p>
+                  <p>
+                    Our chauffeurs are more than drivers; they are English-speaking professionals trained in international protocol and defensive driving, ensuring your safety and punctuality in every city.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4">
+                {highlights.map((highlight, index) => (
+                  <div key={index} className="flex items-center gap-4 p-5 bg-midnight-blue/50 border border-brushed-gold/20 rounded-xl hover:border-brushed-gold/50 transition-colors">
+                    <Check className="h-6 w-6 text-brushed-gold flex-shrink-0" />
+                    <p className="text-gray-200 font-medium">{highlight}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES GRID */}
+        <section className="py-24 bg-midnight-blue">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
-                Why BYZAS? A Legacy of Trust and Excellence
-              </h2>
-              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Our Core Specializations</h2>
+              <p className="text-gray-400 text-lg">Tailored secure transport solutions across the Turkish Republic.</p>
             </div>
 
-            <div className="max-w-5xl mx-auto space-y-6 text-gray-300 text-lg leading-relaxed mb-12">
-              <p>
-                BYZAS is built on more than 50 years of automotive heritage and two decades dedicated exclusively to luxury chauffeur services in Turkey. We are not a generic transfer company. We are your strategic logistics partner for high-profile travel, official visits, and executive roadshows.
-              </p>
-              <p>
-                From Istanbul and Ankara to Bodrum and the Turkish Riviera, we support CEOs, diplomats, and ultra-high-net-worth individuals who expect absolute discretion, security, and punctuality. Every journey is planned in detail, from route selection to on-site coordination.
-              </p>
-              <p>
-                Our chauffeurs are carefully selected, English-speaking professionals trained in international protocol, defensive driving, and VIP etiquette. They understand the stakes of every assignment, whether it is a confidential board meeting, an embassy visit, or a private leisure itinerary.
-              </p>
-              <p>
-                Learn more about <Link to="/about-us" className="text-brushed-gold hover:underline">our automotive heritage and company story</Link>, or explore our <Link to="/services" className="text-brushed-gold hover:underline">comprehensive service portfolio</Link> designed for executive travel.
-              </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto space-y-4">
-              {highlights.map((highlight, index) => (
-                <div
-                  key={index}
-                  className="flex items-start gap-4 p-6 bg-midnight-blue border border-brushed-gold/30 rounded-lg"
-                >
-                  <Check className="h-6 w-6 text-brushed-gold flex-shrink-0 mt-1" />
-                  <p className="text-gray-300 text-lg leading-relaxed">
-                    {highlight}
-                  </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                {
+                  title: 'VIP Airport Transfers',
+                  desc: 'Seamless arrivals at IST, SAW, and BJV with real-time flight tracking and professional meet-and-greet services.',
+                  link: '/services'
+                },
+                {
+                  title: 'Executive Protection',
+                  desc: 'Security-first transportation with close protection officers for diplomats and high-profile corporate visitors.',
+                  link: '/services'
+                },
+                {
+                  title: 'Corporate Roadshows',
+                  desc: 'Complex multi-city itinerary coordination with a dedicated Mercedes S-Class or V-Class and professional chauffeur.',
+                  link: '/services'
+                }
+              ].map((service, i) => (
+                <div key={i} className="bg-darker-blue p-10 rounded-2xl border border-white/5 hover:border-brushed-gold/40 transition-all group">
+                  <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4 group-hover:text-white transition-colors">{service.title}</h3>
+                  <p className="text-gray-400 leading-relaxed mb-6">{service.desc}</p>
+                  <Link to={service.link} className="text-brushed-gold font-bold inline-flex items-center gap-2 hover:underline">
+                    Explore Service <span className="text-xl">→</span>
+                  </Link>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="py-20 bg-midnight-blue">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
-                Our Core Services
-              </h2>
-              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
-              <p className="text-gray-300 text-lg max-w-4xl mx-auto">
-                Tailored chauffeur and secure transportation solutions for every kind of journey across Turkey.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-darker-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default">
-                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
-                  VIP Airport Transfers
-                </h3>
-                <p className="text-gray-300 leading-relaxed mb-4">
-                  Enjoy a seamless arrival or departure experience at Istanbul Airport (IST), Sabiha Gökçen (SAW), Bodrum (BJV), Izmir (ADB), and Antalya (AYT). Your chauffeur tracks your flight in real time, greets you at the arrivals hall with a personalized name board, assists with luggage, and escorts you directly to your Mercedes.
-                </p>
-                <Link to="/services" className="text-brushed-gold hover:text-white transition-default inline-flex items-center">
-                  Learn More →
-                </Link>
-              </div>
-
-              <div className="bg-darker-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default">
-                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
-                  Executive Protection & Secure Transportation
-                </h3>
-                <p className="text-gray-300 leading-relaxed mb-4">
-                  When security is non-negotiable, our executive protection service combines security-trained chauffeurs, secure routing, and discreet coordination with your existing protection team. Ideal for diplomats, C-level executives, and high-profile visitors who require enhanced situational awareness and risk management.
-                </p>
-                <Link to="/services" className="text-brushed-gold hover:text-white transition-default inline-flex items-center">
-                  Learn More →
-                </Link>
-              </div>
-
-              <div className="bg-darker-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default">
-                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
-                  Hourly Chauffeur & Corporate Roadshows
-                </h3>
-                <p className="text-gray-300 leading-relaxed mb-4">
-                  Keep a dedicated chauffeur and Mercedes at your disposal by the hour, for a full day, or for multi-day itineraries. Perfect for back-to-back meetings, investor roadshows, site visits, and event logistics in Istanbul, Ankara, and beyond.
-                </p>
-                <Link to="/services" className="text-brushed-gold hover:text-white transition-default inline-flex items-center">
-                  Learn More →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 bg-darker-blue">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
-                Serving Turkey's Key Business and Leisure Hubs
-              </h2>
-              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
-              <p className="text-gray-300 text-lg max-w-4xl mx-auto mb-12">
-                BYZAS supports your agenda across Turkey's most important business centers and leisure destinations. With a 24/7 operations team and a fully coordinated fleet, we ensure consistency of service wherever your itinerary takes you.
-              </p>
-            </div>
-
-            <div className="space-y-12 max-w-5xl mx-auto">
-              <div>
-                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
-                  Istanbul
-                </h3>
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  Istanbul connects continents, markets, and cultures. Our chauffeurs know every major business district—from Levent and Maslak to Ataşehir—as well as key hotels, embassies, and event venues. Whether you are attending high-level meetings or hosting an international conference, we keep your movements smooth and predictable. <Link to="/blog/vip-airport-transfers-istanbul-guide" className="text-brushed-gold hover:underline">Read our complete Istanbul VIP transfer guide</Link>.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
-                  Ankara
-                </h3>
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  In Ankara, protocol matters. We serve embassies, international organizations, and official delegations with chauffeurs who understand diplomatic etiquette, security requirements, and the importance of discretion around government districts and ministries. <Link to="/blog/ankara-business-travel-guide" className="text-brushed-gold hover:underline">Discover our Ankara executive services</Link>.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
-                  Bodrum & The Turkish Riviera
-                </h3>
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  For leisure and lifestyle travel, our Bodrum and Turkish Riviera service delivers the same level of professionalism in a more relaxed setting. From private villa and yacht transfers to boutique hotels and beach clubs, we handle the logistics so you can focus on enjoying the coastline. <Link to="/blog/bodrum-luxury-travel-private-driver" className="text-brushed-gold hover:underline">Explore our Bodrum luxury travel guide</Link>.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 bg-midnight-blue">
+        {/* FAQ SECTION (AEO İçin Kritik) */}
+        <section className="py-24 bg-darker-blue">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
-                Frequently Asked Questions
-              </h2>
-              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-6"></div>
+              <h2 className="text-4xl font-display font-bold text-white mb-4 text-center">Frequently Asked Questions</h2>
+              <p className="text-gray-400">Essential information about chauffeur services in Turkey.</p>
             </div>
             <FAQAccordion faqs={faqs} />
           </div>
         </section>
 
-        {/* ✅ NEW SECTION: LATEST INSIGHTS & ESSENTIAL RESOURCES */}
-        <section className="py-16 bg-[#1a1a1a] border-t border-brushed-gold/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            {/* Section Header */}
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-                Latest Insights & Essential Resources
-              </h2>
-              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-6"></div>
-              <p className="text-gray-300 text-lg max-w-3xl mx-auto">
-                Expert guides for executive travel, security protocols, and major events in Turkey
-              </p>
-            </div>
-
-            {/* Resource Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              
-              {/* Card 1: UEFA Europa League Final 2026 */}
-              <Link 
-                to="/blog/uefa-europa-league-final-2026-istanbul-vip-transport"
-                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
-              >
-                <div className="flex flex-col items-center text-center space-y-4">
-                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
-                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
-                    UEFA Europa League Final 2026 VIP Transport
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    Exclusive match-day logistics, VIP transfers to Atatürk Olympic Stadium, and luxury hospitality coordination
-                  </p>
-                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
-                    Read Guide
-                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
-
-              {/* Card 2: Executive Protection Guide */}
-              <Link 
-                to="/blog/executive-protection-turkey-guide"
-                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
-              >
-                <div className="flex flex-col items-center text-center space-y-4">
-                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
-                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
-                    Executive Protection & Security Guide
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    Comprehensive security protocols, threat assessment, and close protection services for VIPs traveling in Turkey
-                  </p>
-                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
-                    Read Guide
-                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
-
-              {/* Card 3: Armored Vehicle Security Guide */}
-              <Link 
-                to="/blog/armored-vehicle-rental-turkey-complete-security-guide"
-                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
-              >
-                <div className="flex flex-col items-center text-center space-y-4">
-                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
-                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                    </svg>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
-                    Armored Vehicle Rental & Complete Security Guide
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    B6/B7 ballistic protection, secure convoy operations, and high-security transport solutions
-                  </p>
-                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
-                    Read Guide
-                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
-
-              {/* Card 4: Corporate Roadshow Planning */}
-              <Link 
-                to="/blog/corporate-roadshows-turkey-guide"
-                className="group bg-midnight-blue rounded-lg p-6 hover:bg-darker-blue transition-default border border-brushed-gold/20 hover:border-brushed-gold/40"
-              >
-                <div className="flex flex-col items-center text-center space-y-4">
-                  <div className="w-14 h-14 bg-brushed-gold/10 rounded-full flex items-center justify-center group-hover:bg-brushed-gold/20 transition-default">
-                    <svg className="w-7 h-7 text-brushed-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white group-hover:text-brushed-gold transition-default">
-                    Corporate Roadshow Planning in Turkey
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    Multi-city logistics, investor presentations, factory visits, and executive itinerary coordination
-                  </p>
-                  <span className="text-brushed-gold text-sm font-medium inline-flex items-center">
-                    Read Guide
-                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-default" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </Link>
-
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 bg-darker-blue">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-              Ready to Experience Excellence?
-            </h2>
-            <p className="text-xl text-gray-300 mb-8">
-              Request your personalized quote today and discover why Fortune 500 companies
-              and diplomatic missions trust BYZAS for their transportation needs. View our <Link to="/fleet" className="text-brushed-gold hover:underline">Mercedes-Benz fleet</Link> or <Link to="/services" className="text-brushed-gold hover:underline">explore all services</Link>.
+        {/* FINAL CTA */}
+        <section className="py-24 bg-brushed-gold">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-midnight-blue mb-6">Ready for a Seamless Journey?</h2>
+            <p className="text-midnight-blue/80 text-xl mb-10 font-medium">
+              Join the world's leading organizations and experience the gold standard of Turkish hospitality and transport.
             </p>
-            <Link
-              to="/contact"
-              className="inline-block px-10 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
-            >
-              Get a Quote
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <Link to="/contact" className="px-12 py-5 bg-midnight-blue text-white font-bold rounded-lg hover:bg-black transition-all shadow-2xl">
+                Request a Proposal
+              </Link>
+              <a href="tel:+905434808877" className="px-12 py-5 bg-white text-midnight-blue font-bold rounded-lg hover:bg-gray-100 transition-all flex items-center justify-center gap-2">
+                <Phone size={20} /> Call Operations
+              </a>
+            </div>
           </div>
         </section>
       </div>
