@@ -317,7 +317,7 @@ export default function Fleet() {
             <h2 className="text-4xl font-display font-bold text-white mb-12 text-center">Frequently Asked Questions</h2>
             <FAQAccordion faqs={faqs} />
           </div>
-        </div>
+        </section>
       </div>
     </>
   );
