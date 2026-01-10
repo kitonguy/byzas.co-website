@@ -102,6 +102,12 @@ export default function Footer() {
                 Armored Services
               </Link>
               <Link
+                to="/uefa-europa-league-final-2026-istanbul-vip-transfer"
+                className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
+              >
+                UEFA 2026 Istanbul
+              </Link>
+              <Link
                 to="/privacy-policy"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
