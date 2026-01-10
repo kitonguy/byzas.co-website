@@ -27,7 +27,8 @@ export default function UEFAFinalTransfer() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
+    organization: '',
+    serviceType: 'UEFA Final VIP Transfer',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,7 +61,8 @@ export default function UEFAFinalTransfer() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          phone: formData.phone,
+          organization: formData.organization,
+          serviceType: formData.serviceType,
           message: formData.message,
           source: window.location.pathname,
         }),
@@ -70,8 +72,14 @@ export default function UEFAFinalTransfer() {
         throw new Error('Failed to send');
       }
 
-      toast.success('Your VIP request has been sent successfully.');
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      toast.success('UEFA Final transfer request submitted successfully.');
+      setFormData({ 
+        name: '', 
+        email: '', 
+        organization: '', 
+        serviceType: 'UEFA Final VIP Transfer',
+        message: '' 
+      });
     } catch (error) {
       toast.error('Submission failed. Please contact our 24/7 hotline.');
     } finally {
@@ -109,7 +117,7 @@ export default function UEFAFinalTransfer() {
         '@type': 'LimousineService',
         '@id': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer/#service',
         'name': 'BYZAS UEFA Europa League Final 2026 VIP Transfer',
-        'description': 'Premium chauffeur-driven VIP transfer service specifically for attendees of the UEFA Europa League Final 2026. This is a transportation service only, match tickets are not included.',
+        'description': 'Premium chauffeur-driven VIP transfer service specifically for attendees of the UEFA Europa League Final 2026 at Beşiktaş Stadium. Mercedes V-Class luxury transport with UEFA-accredited drivers.',
         'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
         'telephone': mainHotline,
         'contactPoint': [
@@ -135,16 +143,43 @@ export default function UEFAFinalTransfer() {
       },
       {
         '@type': 'SportsEvent',
+        '@id': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer/#event',
         'name': 'UEFA Europa League Final 2026',
-        'startDate': '2026-05-20',
+        'description': 'The 2026 UEFA Europa League Final at Beşiktaş Stadium, Istanbul. Europe\'s premier club football tournament final bringing 42,590 fans to Turkey for the championship match on 20 May 2026.',
+        'startDate': '2026-05-20T21:00:00+03:00',
+        'endDate': '2026-05-20T23:30:00+03:00',
+        'eventStatus': 'https://schema.org/EventScheduled',
+        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'location': {
           '@type': 'Place',
           'name': 'Beşiktaş Stadium',
           'address': {
             '@type': 'PostalAddress',
+            'streetAddress': 'Visnezade Mahallesi',
             'addressLocality': 'Istanbul',
-            'addressCountry': 'Turkey'
+            'addressRegion': 'Beşiktaş',
+            'postalCode': '34357',
+            'addressCountry': 'TR'
           }
+        },
+        'image': [
+          'https://byzas.co/besiktas-park-stadium.webp',
+          'https://byzas.co/uefa-transportation-logistics.webp'
+        ],
+        'organizer': {
+          '@type': 'Organization',
+          'name': 'UEFA',
+          'url': 'https://www.uefa.com'
+        },
+        'offers': {
+          '@type': 'Offer',
+          'name': 'VIP Transportation to UEFA Final',
+          'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
+          'price': '0',
+          'priceCurrency': 'USD',
+          'availability': 'https://schema.org/InStock',
+          'validFrom': '2026-01-10',
+          'description': 'Premium transfer service only - match tickets not included'
         }
       }
     ]
@@ -159,6 +194,19 @@ export default function UEFAFinalTransfer() {
           content="Official luxury Mercedes V-Class transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium, Istanbul (20 May). Pre-booked VIP transport with UEFA-accredited chauffeurs since 2006."
         />
         <link rel="canonical" href="https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="UEFA Europa League Final 2026 VIP Transfer Istanbul | BYZAS" />
+        <meta property="og:description" content="Premium Mercedes V-Class VIP transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium. Book your luxury matchday transport." />
+        <meta property="og:url" content="https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://byzas.co/besiktas-park-stadium.webp" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="UEFA Europa League Final 2026 VIP Transfer Istanbul" />
+        <meta name="twitter:description" content="Premium VIP transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium." />
+        <meta name="twitter:image" content="https://byzas.co/besiktas-park-stadium.webp" />
       </Helmet>
 
       <SchemaMarkup schema={combinedSchema} />
@@ -362,7 +410,7 @@ export default function UEFAFinalTransfer() {
                 Request Your Transfer Quote
               </h2>
               <p className="text-slate-400 mt-4">
-                Direct access to our VIP Operations Center. Transportation service only - match tickets not included. 2-hour response time guaranteed.
+                Direct access to our VIP Operations Center. Transportation service only - match tickets not included.
               </p>
             </div>
 
@@ -387,13 +435,23 @@ export default function UEFAFinalTransfer() {
               </div>
 
               <input
-                type="tel"
-                placeholder="Phone Number"
-                required
+                type="text"
+                placeholder="Company / Organization (Optional)"
                 className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                value={formData.phone}
-                onChange={e => setFormData({...formData, phone: e.target.value})}
+                value={formData.organization}
+                onChange={e => setFormData({...formData, organization: e.target.value})}
               />
+
+              <select 
+                className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
+                value={formData.serviceType}
+                onChange={e => setFormData({...formData, serviceType: e.target.value})}
+              >
+                <option>UEFA Final VIP Transfer</option>
+                <option>Airport to Stadium Transfer</option>
+                <option>Round-Trip Package (Airport + Stadium)</option>
+                <option>Multi-Day UEFA Final Package</option>
+              </select>
 
               <textarea
                 placeholder="UEFA Final Transfer Details (Example: Arriving IST 19 May, 4 passengers, need round-trip to Beşiktaş Stadium on 20 May, departing 21 May)"
@@ -407,7 +465,7 @@ export default function UEFAFinalTransfer() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3"
+                className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? <><Loader2 className="animate-spin" /> Sending...</> : <><Send size={20}/> Request Transfer Quote</>}
               </button>
@@ -421,7 +479,7 @@ export default function UEFAFinalTransfer() {
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-slate-500 uppercase mb-2">WhatsApp Reservations</p>
-                  <a href={`https://wa.me/${whatsappLink}`} className="text-green-500 font-bold flex items-center gap-2 text-xl hover:text-white transition-colors">
+                  <a href={`https://wa.me/${whatsappLink}`} target="_blank" rel="noopener noreferrer" className="text-green-500 font-bold flex items-center gap-2 text-xl hover:text-white transition-colors">
                     <MessageCircle size={20} /> {whatsappNum}
                   </a>
                 </div>
