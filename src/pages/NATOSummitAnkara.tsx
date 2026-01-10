@@ -27,6 +27,7 @@ export default function NATOSummitAnkara() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,11 +52,28 @@ export default function NATOSummitAnkara() {
     setIsSubmitting(true);
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      toast.success('NATO Summit delegation request submitted successfully.');
-      setFormData({ name: '', email: '', message: '' });
+      const response = await fetch('https://mail.byzas.co/api/send-mail', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          source: window.location.pathname,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send');
+      }
+
+      toast.success('Your VIP request has been sent successfully.');
+      setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (error) {
-      toast.error('Failed to submit request. Please try again.');
+      toast.error('Submission failed. Please contact our 24/7 hotline.');
     } finally {
       setIsSubmitting(false);
     }
@@ -360,6 +378,15 @@ export default function NATOSummitAnkara() {
                 />
               </div>
 
+              <input
+                type="tel"
+                placeholder="Phone Number"
+                required
+                className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
+                value={formData.phone}
+                onChange={e => setFormData({...formData, phone: e.target.value})}
+              />
+
               <textarea
                 placeholder="NATO Summit Transport Requirements (Example: US Delegation, 6-9 July, 12 passengers, armored convoy from Esenboğa Airport to Presidential Complex, executive protection required)"
                 required
@@ -374,7 +401,7 @@ export default function NATOSummitAnkara() {
                 disabled={isSubmitting}
                 className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3"
               >
-                {isSubmitting ? <Loader2 className="animate-spin" /> : <><Send size={20}/> Submit Confidential Request</>}
+                {isSubmitting ? <><Loader2 className="animate-spin" /> Sending...</> : <><Send size={20}/> Submit Confidential Request</>}
               </button>
 
               <div className="flex flex-col sm:flex-row gap-8 pt-8 border-t border-white/5 items-center justify-center">
