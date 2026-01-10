@@ -18,6 +18,7 @@ const KVKKCompliance = lazy(() => import('./pages/KVKKCompliance'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const ArmoredVehicleRental = lazy(() => import('./pages/ArmoredVehicleRental'));
 const UEFAFinalTransfer = lazy(() => import('./pages/UEFAFinalTransfer'));
+const NATOSummitAnkara = lazy(() => import('./pages/NATOSummitAnkara'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const WhatsAppButton = lazy(() => import('./components/Layout/WhatsAppButton'));
 const CookieConsent = lazy(() => import('./components/Shared/CookieConsent'));
@@ -54,6 +55,7 @@ function App() {
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/armored-vehicle-rental-turkey" element={<ArmoredVehicleRental />} />
               <Route path="/uefa-europa-league-final-2026-istanbul-vip-transfer" element={<UEFAFinalTransfer />} />
+              <Route path="/nato-summit-ankara-2026-vip-transportation" element={<NATOSummitAnkara />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

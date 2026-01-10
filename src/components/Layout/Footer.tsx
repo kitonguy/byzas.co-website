@@ -108,6 +108,12 @@ export default function Footer() {
                 UEFA 2026 Istanbul
               </Link>
               <Link
+                to="/nato-summit-ankara-2026-vip-transportation"
+                className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
+              >
+                NATO Summit Ankara 2026
+              </Link>
+              <Link
                 to="/privacy-policy"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
