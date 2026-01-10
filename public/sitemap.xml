@@ -3,10 +3,9 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- 1. ANA SAYFA (Homepage) -->
   <url>
     <loc>https://byzas.co/</loc>
-    <lastmod>2026-01-07</lastmod>
+    <lastmod>2026-01-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -15,23 +14,45 @@
     </image:image>
   </url>
 
-  <!-- 2. HAKKIMIZDA (About Us) -->
+  <url>
+    <loc>https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer</loc>
+    <lastmod>2026-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://byzas.co/besiktas-park-stadium.jpg</image:loc>
+      <image:title>UEFA Europa League Final 2026 Istanbul VIP Transfer Beşiktaş Stadium</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://byzas.co/nato-summit-ankara-2026-vip-transportation</loc>
+    <lastmod>2026-01-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://byzas.co/armored-vehicle-rental-turkey</loc>
+    <lastmod>2026-01-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
   <url>
     <loc>https://byzas.co/about-us</loc>
     <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
 
-  <!-- 3. HİZMETLER (Services) -->
   <url>
     <loc>https://byzas.co/services</loc>
     <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
 
-  <!-- 4. ARAÇ FİLOSU (Fleet) -->
   <url>
     <loc>https://byzas.co/fleet</loc>
     <lastmod>2026-01-02</lastmod>
@@ -43,108 +64,95 @@
     </image:image>
   </url>
 
-  <!-- 5. ZIRHLI ARAÇ KİRALAMA (Landing Page) -->
-  <url>
-    <loc>https://byzas.co/armored-vehicle-rental-turkey</loc>
-    <lastmod>2026-01-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <!-- 6. BLOG ANA SAYFASI -->
   <url>
     <loc>https://byzas.co/blog</loc>
-    <lastmod>2026-01-07</lastmod>
+    <lastmod>2026-01-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- 7. İLETİŞİM (Contact) -->
   <url>
     <loc>https://byzas.co/contact</loc>
     <lastmod>2026-01-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- BLOG YAZILARI (Makaleler) -->
-  
   <url>
     <loc>https://byzas.co/blog/vip-airport-transfers-istanbul-guide</loc>
     <lastmod>2025-12-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://byzas.co/blog/ankara-business-travel-guide</loc>
-    <lastmod>2025-09-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://byzas.co/blog/bodrum-luxury-travel-private-driver</loc>
-    <lastmod>2025-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
   </url>
 
   <url>
     <loc>https://byzas.co/blog/executive-protection-turkey-guide</loc>
     <lastmod>2025-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://byzas.co/blog/corporate-roadshows-turkey-guide</loc>
-    <lastmod>2025-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
   </url>
 
   <url>
     <loc>https://byzas.co/blog/uefa-europa-league-final-2026-istanbul-vip-transport</loc>
-    <lastmod>2026-01-07</lastmod>
+    <lastmod>2026-01-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://byzas.co/blog/nato-summit-ankara-2026</loc>
+    <lastmod>2026-01-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
 
   <url>
     <loc>https://byzas.co/blog/armored-vehicle-rental-turkey-complete-security-guide</loc>
     <lastmod>2026-01-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
   </url>
 
   <url>
-    <loc>https://byzas.co/blog/nato-summit-ankara-2026</loc>
-    <lastmod>2026-01-06</lastmod>
+    <loc>https://byzas.co/blog/ankara-business-travel-guide</loc>
+    <lastmod>2025-09-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://byzas.co/blog/bodrum-luxury-travel-private-driver</loc>
+    <lastmod>2025-10-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://byzas.co/blog/corporate-roadshows-turkey-guide</loc>
+    <lastmod>2025-11-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
 
   <url>
     <loc>https://byzas.co/blog/cop31-antalya-2026-vip-transportation</loc>
     <lastmod>2026-01-06</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.70</priority>
   </url>
 
-  <!-- YASAL SAYFALAR -->
   <url>
     <loc>https://byzas.co/privacy-policy</loc>
     <lastmod>2026-01-02</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.50</priority>
   </url>
 
   <url>
     <loc>https://byzas.co/kvkk-compliance</loc>
     <lastmod>2026-01-02</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.50</priority>
   </url>
 
 </urlset>
