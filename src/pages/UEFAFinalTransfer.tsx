@@ -91,7 +91,7 @@ export default function UEFAFinalTransfer() {
         '@type': 'LimousineService',
         '@id': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer/#service',
         'name': 'BYZAS UEFA Europa League Final 2026 VIP Transfer',
-        'description': 'Luxury Mercedes V-Class transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium, Istanbul. Pre-booked VIP transport with UEFA-accredited chauffeurs.',
+        'description': 'Premium chauffeur-driven VIP transfer service specifically for attendees of the UEFA Europa League Final 2026. This is a transportation service only, match tickets are not included.',
         'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
         'telephone': mainHotline,
         'contactPoint': [
@@ -99,7 +99,21 @@ export default function UEFAFinalTransfer() {
           { '@type': 'ContactPoint', 'telephone': whatsappNum, 'contactType': 'customer service' }
         ],
         'areaServed': ['Istanbul', 'Beşiktaş'],
-        'priceRange': '$$$'
+        'priceRange': '$$$',
+        'offers': {
+          '@type': 'Offer',
+          'name': 'VIP Transfer Service to UEFA Europa League Final 2026',
+          'description': 'Luxury Mercedes V-Class transfer service to Beşiktaş Stadium for UEFA Europa League Final. Transportation only - match tickets not included.',
+          'price': '0',
+          'priceCurrency': 'USD',
+          'priceSpecification': {
+            '@type': 'PriceSpecification',
+            'description': 'Custom Quote Based on Requirements'
+          },
+          'availability': 'https://schema.org/PreOrder',
+          'validFrom': '2025-01-01',
+          'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer'
+        }
       },
       {
         '@type': 'SportsEvent',
@@ -169,7 +183,7 @@ export default function UEFAFinalTransfer() {
 
               <div className="flex flex-wrap justify-center gap-6">
                 <a href="#quote-form" className="px-10 py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-2xl">
-                  Request UEFA Final Transfer
+                  Request Transfer Quote
                 </a>
               </div>
             </header>
@@ -327,10 +341,10 @@ export default function UEFAFinalTransfer() {
             <div className="mb-16">
               <Clock className="text-amber-500 mx-auto mb-4" size={48} />
               <h2 className="text-4xl font-display font-bold text-white">
-                Confidential UEFA Final Transfer Inquiry
+                Request Your Transfer Quote
               </h2>
               <p className="text-slate-400 mt-4">
-                Direct access to our VIP Operations Center. 2-hour response time guaranteed.
+                Direct access to our VIP Operations Center. Transportation service only - match tickets not included. 2-hour response time guaranteed.
               </p>
             </div>
 
@@ -368,7 +382,7 @@ export default function UEFAFinalTransfer() {
                 disabled={isSubmitting}
                 className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3"
               >
-                {isSubmitting ? <Loader2 className="animate-spin" /> : <><Send size={20}/> Submit Confidential Request</>}
+                {isSubmitting ? <Loader2 className="animate-spin" /> : <><Send size={20}/> Request Transfer Quote</>}
               </button>
 
               <div className="flex flex-col sm:flex-row gap-8 pt-8 border-t border-white/5 items-center justify-center">
