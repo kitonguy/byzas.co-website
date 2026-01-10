@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   Phone,
   MessageCircle,
-  UserCheck
+  UserCheck,
+  Clock
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
@@ -27,7 +28,8 @@ export default function NATOSummitAnkara() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
+    organization: '',
+    serviceType: 'NATO Summit Delegation Transport',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,7 +62,8 @@ export default function NATOSummitAnkara() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          phone: formData.phone,
+          organization: formData.organization,
+          serviceType: formData.serviceType,
           message: formData.message,
           source: window.location.pathname,
         }),
@@ -70,10 +73,16 @@ export default function NATOSummitAnkara() {
         throw new Error('Failed to send');
       }
 
-      toast.success('Your VIP request has been sent successfully.');
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      toast.success('NATO Summit delegation request submitted successfully.');
+      setFormData({ 
+        name: '', 
+        email: '', 
+        organization: '', 
+        serviceType: 'NATO Summit Delegation Transport',
+        message: '' 
+      });
     } catch (error) {
-      toast.error('Submission failed. Please contact our 24/7 hotline.');
+      toast.error('Submission failed. Please contact our 24/7 diplomatic hotline.');
     } finally {
       setIsSubmitting(false);
     }
@@ -121,21 +130,69 @@ export default function NATOSummitAnkara() {
       },
       {
         '@type': 'Event',
+        '@id': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation/#event',
         'name': '2026 Ankara NATO Summit',
+        'description': '36th NATO Summit hosted by Turkey at the Presidential Complex in Beştepe, Ankara. Gathering 32 NATO member heads of state including US President Donald Trump, French President Emmanuel Macron, German Chancellor Friedrich Merz, and NATO Secretary General Mark Rutte for critical alliance discussions.',
         'startDate': '2026-07-07',
         'endDate': '2026-07-08',
+        'eventStatus': 'https://schema.org/EventScheduled',
+        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'location': {
           '@type': 'Place',
           'name': 'Presidential Complex Beştepe',
           'address': {
             '@type': 'PostalAddress',
+            'streetAddress': 'Beştepe Mahallesi',
             'addressLocality': 'Ankara',
-            'addressCountry': 'Turkey'
+            'addressRegion': 'Ankara',
+            'postalCode': '06560',
+            'addressCountry': 'TR'
           }
         },
+        'image': [
+          'https://byzas.co/nato-hero.webp',
+          'https://byzas.co/nato-bestepe.webp'
+        ],
         'organizer': {
           '@type': 'Organization',
-          'name': 'NATO'
+          'name': 'NATO',
+          'url': 'https://www.nato.int'
+        },
+        'performer': [
+          {
+            '@type': 'Person',
+            'name': 'Donald Trump',
+            'jobTitle': 'President of the United States'
+          },
+          {
+            '@type': 'Person',
+            'name': 'Emmanuel Macron',
+            'jobTitle': 'President of France'
+          },
+          {
+            '@type': 'Person',
+            'name': 'Friedrich Merz',
+            'jobTitle': 'Chancellor of Germany'
+          },
+          {
+            '@type': 'Person',
+            'name': 'Mark Rutte',
+            'jobTitle': 'NATO Secretary General'
+          }
+        ],
+        'offers': {
+          '@type': 'Offer',
+          'name': 'VIP Diplomatic Transportation Services',
+          'url': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation',
+          'price': '0',
+          'priceCurrency': 'USD',
+          'availability': 'https://schema.org/InStock',
+          'validFrom': '2026-01-10',
+          'priceSpecification': {
+            '@type': 'PriceSpecification',
+            'priceCurrency': 'USD',
+            'price': '0'
+          }
         }
       }
     ]
@@ -150,6 +207,19 @@ export default function NATOSummitAnkara() {
           content="Official secure transportation for NATO Summit Ankara 2026 (7-8 July). Armored Mercedes fleet, diplomatic protocol specialists, executive protection for heads of state delegations."
         />
         <link rel="canonical" href="https://byzas.co/nato-summit-ankara-2026-vip-transportation" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="NATO Summit Ankara 2026 VIP Transportation | BYZAS" />
+        <meta property="og:description" content="Secure diplomatic transportation for NATO Summit 2026 in Ankara. Armored fleet and executive protection for heads of state." />
+        <meta property="og:url" content="https://byzas.co/nato-summit-ankara-2026-vip-transportation" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://byzas.co/nato-hero.webp" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="NATO Summit Ankara 2026 VIP Transportation" />
+        <meta name="twitter:description" content="Secure diplomatic transportation for NATO Summit 2026 in Ankara." />
+        <meta name="twitter:image" content="https://byzas.co/nato-hero.webp" />
       </Helmet>
 
       <SchemaMarkup schema={combinedSchema} />
@@ -349,7 +419,7 @@ export default function NATOSummitAnkara() {
         <section id="quote-form" className="py-24 bg-gradient-to-t from-black to-slate-900">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <div className="mb-16">
-              <Lock className="text-amber-500 mx-auto mb-4" size={48} />
+              <Clock className="text-amber-500 mx-auto mb-4" size={48} />
               <h2 className="text-4xl font-display font-bold text-white">
                 Confidential Diplomatic Transport Inquiry
               </h2>
@@ -379,13 +449,24 @@ export default function NATOSummitAnkara() {
               </div>
 
               <input
-                type="tel"
-                placeholder="Phone Number"
+                type="text"
+                placeholder="Organization / Embassy / Delegation"
                 required
                 className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                value={formData.phone}
-                onChange={e => setFormData({...formData, phone: e.target.value})}
+                value={formData.organization}
+                onChange={e => setFormData({...formData, organization: e.target.value})}
               />
+
+              <select 
+                className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
+                value={formData.serviceType}
+                onChange={e => setFormData({...formData, serviceType: e.target.value})}
+              >
+                <option>NATO Summit Delegation Transport</option>
+                <option>Armored Convoy + Executive Protection</option>
+                <option>Airport Transfer to Presidential Complex</option>
+                <option>Multi-Day Secure Logistics</option>
+              </select>
 
               <textarea
                 placeholder="NATO Summit Transport Requirements (Example: US Delegation, 6-9 July, 12 passengers, armored convoy from Esenboğa Airport to Presidential Complex, executive protection required)"
@@ -399,7 +480,7 @@ export default function NATOSummitAnkara() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3"
+                className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? <><Loader2 className="animate-spin" /> Sending...</> : <><Send size={20}/> Submit Confidential Request</>}
               </button>
@@ -413,7 +494,7 @@ export default function NATOSummitAnkara() {
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-slate-500 uppercase mb-2">WhatsApp Secure Line</p>
-                  <a href={`https://wa.me/${whatsappLink}`} className="text-green-500 font-bold flex items-center gap-2 text-xl hover:text-white transition-colors">
+                  <a href={`https://wa.me/${whatsappLink}`} target="_blank" rel="noopener noreferrer" className="text-green-500 font-bold flex items-center gap-2 text-xl hover:text-white transition-colors">
                     <MessageCircle size={20} /> {whatsappNum}
                   </a>
                 </div>
