@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   Shield,
-  Lock,
   Award,
   CheckCircle,
   ChevronDown,
@@ -132,9 +131,9 @@ export default function NATOSummitAnkara() {
         '@type': 'Event',
         '@id': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation/#event',
         'name': '2026 Ankara NATO Summit',
-        'description': '36th NATO Summit hosted by Turkey at the Presidential Complex in Beştepe, Ankara. Gathering 32 NATO member heads of state including US President Donald Trump, French President Emmanuel Macron, German Chancellor Friedrich Merz, and NATO Secretary General Mark Rutte for critical alliance discussions.',
-        'startDate': '2026-07-07',
-        'endDate': '2026-07-08',
+        'description': '36th NATO Summit hosted by Turkey at the Presidential Complex in Beştepe, Ankara. Gathering 32 NATO member heads of state including US President Donald Trump, French President Emmanuel Macron, German Chancellor Friedrich Merz, and NATO Secretary General Mark Rutte for critical alliance discussions on security, defense, and transatlantic cooperation.',
+        'startDate': '2026-07-07T09:00:00+03:00',
+        'endDate': '2026-07-08T18:00:00+03:00',
         'eventStatus': 'https://schema.org/EventScheduled',
         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'location': {
@@ -183,16 +182,12 @@ export default function NATOSummitAnkara() {
         'offers': {
           '@type': 'Offer',
           'name': 'VIP Diplomatic Transportation Services',
+          'description': 'Secure transportation and executive protection for NATO Summit 2026 delegations. Armored vehicles and protocol-trained chauffeurs available.',
           'url': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation',
           'price': '0',
           'priceCurrency': 'USD',
           'availability': 'https://schema.org/InStock',
-          'validFrom': '2026-01-10',
-          'priceSpecification': {
-            '@type': 'PriceSpecification',
-            'priceCurrency': 'USD',
-            'price': '0'
-          }
+          'validFrom': '2026-01-10'
         }
       }
     ]
