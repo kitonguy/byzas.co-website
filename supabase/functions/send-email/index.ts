@@ -8,10 +8,10 @@ const corsHeaders = {
 };
 
 interface ContactFormData {
-  name: string;
+  fullName: string;
   email: string;
   phone: string;
-  service: string;
+  service?: string;
   traveldate?: string;
   message: string;
 }
@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
       return new Response(
         JSON.stringify({
           success: false,
-          error: "Email service not configured. Please contact us directly at info@chauffeurdrive.info"
+          error: "Email service not configured. Please add RESEND_API_KEY."
         }),
         {
           status: 500,
@@ -52,19 +52,19 @@ Deno.serve(async (req: Request) => {
     const formData: ContactFormData = await req.json();
     console.log("✓ Request body parsed successfully");
     console.log("Form data received:", {
-      name: formData.name,
+      fullName: formData.fullName,
       email: formData.email,
       phone: formData.phone,
       service: formData.service,
       hasMessage: !!formData.message
     });
 
-    const { name, email, phone, service, traveldate, message } = formData;
+    const { fullName, email, phone, service, traveldate, message } = formData;
 
     console.log("Step 3: Validating required fields");
-    if (!name || !email || !message) {
+    if (!fullName || !email || !message) {
       console.error("Validation failed - missing fields:", {
-        hasName: !!name,
+        hasFullName: !!fullName,
         hasEmail: !!email,
         hasMessage: !!message
       });
@@ -110,7 +110,7 @@ Deno.serve(async (req: Request) => {
             
             <div class="field">
               <span class="label">Full Name:</span>
-              <span class="value">${name}</span>
+              <span class="value">${fullName}</span>
             </div>
             
             <div class="field">
@@ -154,7 +154,7 @@ Deno.serve(async (req: Request) => {
       from: "BYZAS Contact Form <noreply@mail.byzas.co>",
       to: ["info@chauffeurdrive.info"],
       replyTo: email,
-      subject: `New Contact Form - ${name} - ${service || 'General Inquiry'}`,
+      subject: `New Contact Form - ${fullName} - ${service || 'General Inquiry'}`,
       html: emailHtml,
     };
     console.log("Email payload:", {

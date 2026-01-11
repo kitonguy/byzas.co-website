@@ -37,10 +37,18 @@ export default function Contact() {
     console.log('Form data:', formData);
 
     try {
-      console.log('Sending request to: /.netlify/functions/send-email');
-      const response = await fetch('/.netlify/functions/send-email', {
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      const functionUrl = `${supabaseUrl}/functions/v1/send-email`;
+
+      console.log('Sending request to:', functionUrl);
+      const response = await fetch(functionUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${supabaseAnonKey}`,
+          'apikey': supabaseAnonKey
+        },
         body: JSON.stringify(formData),
       });
 
