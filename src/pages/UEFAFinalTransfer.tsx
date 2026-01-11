@@ -117,7 +117,7 @@ export default function UEFAFinalTransfer() {
         '@type': 'LimousineService',
         '@id': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer/#service',
         'name': 'BYZAS UEFA Europa League Final 2026 VIP Transfer',
-        'description': 'Premium chauffeur-driven VIP transfer service specifically for attendees of the UEFA Europa League Final 2026 at Beşiktaş Stadium. Mercedes V-Class luxury transport with UEFA-accredited drivers.',
+        'description': 'Premium chauffeur-driven VIP transfer service specifically for attendees of the UEFA Europa League Final 2026 at Beşiktaş Stadium, Istanbul. Mercedes V-Class luxury transport with UEFA-accredited drivers.',
         'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
         'telephone': mainHotline,
         'contactPoint': [
@@ -125,21 +125,7 @@ export default function UEFAFinalTransfer() {
           { '@type': 'ContactPoint', 'telephone': whatsappNum, 'contactType': 'customer service' }
         ],
         'areaServed': ['Istanbul', 'Beşiktaş'],
-        'priceRange': '$$$',
-        'offers': {
-          '@type': 'Offer',
-          'name': 'VIP Transfer Service to UEFA Europa League Final 2026',
-          'description': 'Luxury Mercedes V-Class transfer service to Beşiktaş Stadium for UEFA Europa League Final. Transportation only - match tickets not included.',
-          'price': '0',
-          'priceCurrency': 'USD',
-          'priceSpecification': {
-            '@type': 'PriceSpecification',
-            'description': 'Custom Quote Based on Requirements'
-          },
-          'availability': 'https://schema.org/PreOrder',
-          'validFrom': '2025-01-01',
-          'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer'
-        }
+        'priceRange': '$$$'
       },
       {
         '@type': 'SportsEvent',
@@ -171,15 +157,25 @@ export default function UEFAFinalTransfer() {
           'name': 'UEFA',
           'url': 'https://www.uefa.com'
         },
+        'performer': [
+          {
+            '@type': 'SportsTeam',
+            'name': 'UEFA Europa League Finalist 1'
+          },
+          {
+            '@type': 'SportsTeam',
+            'name': 'UEFA Europa League Finalist 2'
+          }
+        ],
         'offers': {
           '@type': 'Offer',
           'name': 'VIP Transportation to UEFA Final',
+          'description': 'Luxury Mercedes V-Class transfer service to Beşiktaş Stadium for UEFA Europa League Final 2026. Transportation only - match tickets not included.',
           'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
           'price': '0',
           'priceCurrency': 'USD',
           'availability': 'https://schema.org/InStock',
-          'validFrom': '2026-01-10',
-          'description': 'Premium transfer service only - match tickets not included'
+          'validFrom': '2026-01-10'
         }
       }
     ]
@@ -436,7 +432,8 @@ export default function UEFAFinalTransfer() {
 
               <input
                 type="text"
-                placeholder="Company / Organization (Optional)"
+                placeholder="Company / Organization"
+                required
                 className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
                 value={formData.organization}
                 onChange={e => setFormData({...formData, organization: e.target.value})}
