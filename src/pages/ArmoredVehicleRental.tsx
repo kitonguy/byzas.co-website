@@ -14,11 +14,29 @@ import {
   Phone, 
   MessageCircle, 
   ArrowRight,
-  UserCheck // Yeni ikon: Koruma vurgusu için
+  UserCheck,
+  User,
+  Mail,
+  MessageSquare
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
+import ContactField from '../components/Shared/ContactField';
+
+interface FormData {
+  fullName: string;
+  email: string;
+  phone: string;
+  message: string;
+}
+
+interface FormErrors {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  message?: string;
+}
 
 export default function ArmoredVehicleRental() {
   const mainHotline = "+90 543 480 8877";
@@ -26,12 +44,13 @@ export default function ArmoredVehicleRental() {
   const whatsappLink = "905332262326";
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [formData, setFormData] = useState({
-    name: '',
+  const [formData, setFormData] = useState<FormData>({
+    fullName: '',
     email: '',
     phone: '',
     message: '',
   });
+  const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
 
@@ -41,44 +60,111 @@ export default function ArmoredVehicleRental() {
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     script.async = true;
     document.body.appendChild(script);
-    setTimeout(() => setIsCaptchaVerified(true), 1500);
+    setTimeout(() => setIsCaptchaVerified(true), 1000);
     return () => { if (document.body.contains(script)) document.body.removeChild(script); };
   }, []);
 
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validatePhone = (phone: string): boolean => {
+    const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/;
+    return phoneRegex.test(phone.replace(/\s/g, ''));
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = 'Full name is required';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!validateEmail(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Phone number is required';
+    } else if (!validatePhone(formData.phone)) {
+      newErrors.phone = 'Please enter a valid phone number';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required';
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = 'Message must be at least 10 characters';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isCaptchaVerified) {
-      toast.error('Verification pending');
+
+    if (!validateForm()) {
+      toast.error('Please fix the errors in the form');
       return;
     }
+
+    if (!isCaptchaVerified) {
+      toast.error('Please verify you are human');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const formDataToSend = new FormData();
-      formDataToSend.append('name', formData.name);
-      formDataToSend.append('email', formData.email);
-      formDataToSend.append('phone', formData.phone);
-      formDataToSend.append('message', formData.message);
-      formDataToSend.append('source', `Armored Vehicle Rental - ${window.location.pathname}`);
-
-      const response = await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
+      const response = await fetch('/.netlify/functions/send-email', {
         method: 'POST',
-        body: formDataToSend,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          service: 'Armored Vehicle Rental',
+          traveldate: '',
+          message: formData.message,
+        }),
       });
 
-      console.log('Response status:', response.status);
-      console.log('Response ok:', response.ok);
+      const result = await response.json();
 
-      toast.success('Secure inquiry submitted successfully.');
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to send message');
+      }
+
+      toast.success('Thank you! Your secure inquiry has been received.', {
+        duration: 5000,
+        icon: '✅',
+      });
+
       setFormData({
-        name: '',
+        fullName: '',
         email: '',
         phone: '',
-        message: ''
+        message: '',
       });
     } catch (error) {
-      console.error('Form submission error:', error);
-      toast.error('Submission failed. Please contact our 24/7 secure hotline.');
+      console.error('Error:', error);
+      toast.error('Something went wrong. Please contact our 24/7 secure hotline.');
     } finally {
       setIsSubmitting(false);
     }
@@ -129,7 +215,14 @@ export default function ArmoredVehicleRental() {
 
       <SchemaMarkup schema={combinedSchema} />
       <BreadcrumbSchema items={[{ name: 'Home', url: 'https://byzas.co' }, { name: 'Armored Rental & Security', url: 'https://byzas.co/armored-vehicle-rental-turkey' }]} />
-      <Toaster position="top-right" />
+      
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          className: 'bg-midnight-blue text-white border border-brushed-gold/30',
+          duration: 4000,
+        }}
+      />
 
       <article className="min-h-screen bg-slate-950 text-slate-200">
         {/* HERO SECTION */}
@@ -258,32 +351,112 @@ export default function ArmoredVehicleRental() {
 
         {/* LEAD FORM SECTION */}
         <section id="quote-form" className="py-24 bg-gradient-to-t from-black to-slate-900">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <div className="mb-16">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="mb-16 text-center">
               <Clock className="text-amber-500 mx-auto mb-4" />
               <h2 className="text-4xl font-display font-bold text-white">Confidential Security Inquiry</h2>
               <p className="text-slate-400 mt-4">Direct access to our Secure Operations Center. 24-hour response time.</p>
             </div>
-            <form onSubmit={handleSubmit} className="bg-slate-900 border border-amber-500/20 p-10 rounded-3xl space-y-6 shadow-2xl text-left">
-              <div className="grid sm:grid-cols-2 gap-6">
-                <input type="text" placeholder="Full Name / Company" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
-                <input type="email" placeholder="Email Address" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+            
+            <form onSubmit={handleSubmit} className="bg-slate-900 border border-amber-500/20 p-10 rounded-3xl shadow-2xl space-y-6">
+              <ContactField
+                label="Full Name / Company"
+                name="fullName"
+                type="text"
+                icon={User}
+                value={formData.fullName}
+                onChange={handleChange}
+                placeholder="John Smith / Acme Corp"
+                required
+                error={errors.fullName}
+              />
+
+              <ContactField
+                label="Email Address"
+                name="email"
+                type="email"
+                icon={Mail}
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="john.smith@company.com"
+                required
+                error={errors.email}
+              />
+
+              <ContactField
+                label="Phone Number"
+                name="phone"
+                type="tel"
+                icon={Phone}
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="+1 (555) 123-4567"
+                required
+                error={errors.phone}
+              />
+
+              <ContactField
+                label="Your Message"
+                name="message"
+                type="textarea"
+                icon={MessageSquare}
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Please describe travel dates, threat profile, and passenger details..."
+                required
+                error={errors.message}
+              />
+
+              {/* Cloudflare Turnstile Placeholder */}
+              <div className="flex items-center justify-center py-4 bg-slate-950 rounded-lg border border-white/10">
+                {isCaptchaVerified ? (
+                  <div className="flex items-center space-x-2 text-green-500">
+                    <ShieldCheck className="h-5 w-5" />
+                    <span className="text-sm">Verified</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center space-x-2 text-gray-400">
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span className="text-sm">Verifying...</span>
+                  </div>
+                )}
               </div>
-              <input type="tel" placeholder="Phone Number" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
-              <textarea placeholder="Please describe travel dates, threat profile, and passenger details..." required rows={5} className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none resize-none" value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})}></textarea>
-              
-              <button type="submit" disabled={isSubmitting} className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3">
-                {isSubmitting ? <Loader2 className="animate-spin" /> : <><Send size={20}/> Submit Secure Request</>}
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={!isCaptchaVerified || isSubmitting}
+                className={`w-full py-5 rounded-xl font-black text-lg flex items-center justify-center gap-3 transition-all shadow-xl ${
+                  !isCaptchaVerified || isSubmitting
+                    ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
+                    : 'bg-amber-500 text-slate-950 hover:bg-white'
+                }`}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send size={20} />
+                    <span>Submit Secure Request</span>
+                  </>
+                )}
               </button>
               
               <div className="flex flex-col sm:flex-row gap-8 pt-8 border-t border-white/5 items-center justify-center">
                 <div className="text-center">
                   <p className="text-xs text-slate-500 uppercase mb-2">24/7 Secure Hotline</p>
-                  <a href={`tel:${mainHotline.replace(/\s/g, '')}`} className="text-white font-bold flex items-center gap-2 text-xl hover:text-amber-500 transition-colors"><Phone size={20} className="text-amber-500" /> {mainHotline}</a>
+                  <a href={`tel:${mainHotline.replace(/\s/g, '')}`} className="text-white font-bold flex items-center gap-2 text-xl hover:text-amber-500 transition-colors">
+                    <Phone size={20} className="text-amber-500" /> {mainHotline}
+                  </a>
                 </div>
                 <div className="text-center">
                   <p className="text-xs text-slate-500 uppercase mb-2">WhatsApp Reservation Desk</p>
-                  <a href={`https://wa.me/${whatsappLink}`} className="text-green-500 font-bold flex items-center gap-2 text-xl hover:text-white transition-colors"><MessageCircle size={20} /> {whatsappNum}</a>
+                  <a href={`https://wa.me/${whatsappLink}`} className="text-green-500 font-bold flex items-center gap-2 text-xl hover:text-white transition-colors">
+                    <MessageCircle size={20} /> {whatsappNum}
+                  </a>
                 </div>
               </div>
             </form>
