@@ -1,14 +1,12 @@
 const nodemailer = require('nodemailer');
 
 exports.handler = async (event) => {
-  // CORS headers
   const headers = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS'
   };
 
-  // Handle preflight
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers, body: '' };
   }
@@ -19,36 +17,39 @@ exports.handler = async (event) => {
 
   try {
     const data = JSON.parse(event.body);
-    const { name, email, phone, service, travel_date, message } = data;
+    // Frontend'den gelen 'traveldate' ismini buraya tam eşitledim kanka
+    const { name, email, phone, service, traveldate, message } = data;
 
-    // SMTP transporter
+    // Resend SMTP Yapılandırması
     const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false,
+      host: 'smtp.resend.com',
+      port: 465,
+      secure: true, 
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: 'resend',
+        pass: process.env.SMTP_PASS, // Netlify'daki API Key (re_...)
       },
     });
 
-    // Email içeriği
     const mailOptions = {
-      from: process.env.SMTP_USER,
-      to: process.env.SMTP_TO,
+      from: 'BYZAS Inquiry <noreply@byzas.co>', // Resend'de doğrulanmış domainin
+      to: process.env.SMTP_TO, // Maillerin geleceği kutu (info@chauffeurdrive.info gibi)
       replyTo: email,
-      subject: `Yeni İletişim Formu - ${name}`,
+      subject: `New VIP Inquiry - ${name} (${service})`,
       html: `
-        <h2>Yeni İletişim Formu Mesajı</h2>
-        <p><strong>İsim:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Telefon:</strong> ${phone || 'Belirtilmedi'}</p>
-        <p><strong>Servis:</strong> ${service || 'Belirtilmedi'}</p>
-        <p><strong>Seyahat Tarihi:</strong> ${travel_date || 'Belirtilmedi'}</p>
-        <p><strong>Mesaj:</strong></p>
-        <p>${message}</p>
-        <hr>
-        <p><small>Bu mesaj byzas.co iletişim formundan gönderilmiştir.</small></p>
+        <div style="font-family: sans-serif; color: #333; max-width: 600px; border: 1px solid #eee; padding: 20px;">
+          <h2 style="color: #1a237e; border-bottom: 2px solid #d4af37; padding-bottom: 10px;">New Website Inquiry</h2>
+          <p><strong>Customer Name:</strong> ${name}</p>
+          <p><strong>Email Address:</strong> ${email}</p>
+          <p><strong>Phone Number:</strong> ${phone || 'Not provided'}</p>
+          <p><strong>Requested Service:</strong> ${service || 'Not specified'}</p>
+          <p><strong>Travel Date:</strong> ${traveldate || 'Not specified'}</p>
+          <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-left: 4px solid #d4af37;">
+            <strong>Customer Message:</strong><br>
+            ${message}
+          </div>
+          <p style="font-size: 12px; color: #999; margin-top: 30px;">This message was sent securely from byzas.co via Resend SMTP.</p>
+        </div>
       `,
     };
 
@@ -60,7 +61,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({ success: true, message: 'Email sent successfully' }),
     };
   } catch (error) {
-    console.error('Error:', error);
+    console.error('SMTP Error:', error);
     return {
       statusCode: 500,
       headers,
