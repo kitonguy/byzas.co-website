@@ -53,24 +53,24 @@ export default function UEFAFinalTransfer() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://byzas.co/api/send-mail', {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.organization,
+        message: `Service Type: ${formData.serviceType}\n\n${formData.message}`,
+        source: `BYZAS UEFA Final Transfer - ${window.location.pathname}`,
+      };
+
+      await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
         method: 'POST',
+        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.organization,
-          message: formData.message,
-          source: window.location.pathname,
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send');
-      }
-
+      // no-cors mode doesn't allow reading response, so we assume success
       toast.success('UEFA Final transfer request submitted successfully.');
       setFormData({ 
         name: '', 
