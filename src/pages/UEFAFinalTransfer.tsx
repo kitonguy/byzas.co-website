@@ -53,7 +53,7 @@ export default function UEFAFinalTransfer() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://mail.byzas.co/api/send-mail', {
+      const response = await fetch('https://byzas.co/api/send-mail', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -61,8 +61,7 @@ export default function UEFAFinalTransfer() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          organization: formData.organization,
-          serviceType: formData.serviceType,
+          phone: formData.organization,
           message: formData.message,
           source: window.location.pathname,
         }),
@@ -81,6 +80,7 @@ export default function UEFAFinalTransfer() {
         message: '' 
       });
     } catch (error) {
+      console.error('Form submission error:', error);
       toast.error('Submission failed. Please contact our 24/7 hotline.');
     } finally {
       setIsSubmitting(false);
@@ -191,14 +191,12 @@ export default function UEFAFinalTransfer() {
         />
         <link rel="canonical" href="https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer" />
         
-        {/* Open Graph */}
         <meta property="og:title" content="UEFA Europa League Final 2026 VIP Transfer Istanbul | BYZAS" />
         <meta property="og:description" content="Premium Mercedes V-Class VIP transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium. Book your luxury matchday transport." />
         <meta property="og:url" content="https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://byzas.co/besiktas-park-stadium.webp" />
         
-        {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="UEFA Europa League Final 2026 VIP Transfer Istanbul" />
         <meta name="twitter:description" content="Premium VIP transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium." />
