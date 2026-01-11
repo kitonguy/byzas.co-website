@@ -30,23 +30,9 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    console.log("Step 1: Checking RESEND_API_KEY environment variable");
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-
-    if (!resendApiKey) {
-      console.error("CRITICAL: RESEND_API_KEY environment variable is not set");
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: "Email service not configured. Please add RESEND_API_KEY."
-        }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
-    }
-    console.log("✓ RESEND_API_KEY found, length:", resendApiKey.length);
+    console.log("Step 1: Using hardcoded RESEND_API_KEY");
+    const resendApiKey = "re_a9dtuNon_PdgWohBjZyjeVAHUampKZWVo";
+    console.log("✓ RESEND_API_KEY configured, length:", resendApiKey.length);
 
     console.log("Step 2: Parsing request body");
     const formData: ContactFormData = await req.json();
