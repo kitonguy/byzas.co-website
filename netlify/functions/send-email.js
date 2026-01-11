@@ -11,61 +11,50 @@ exports.handler = async (event) => {
     return { statusCode: 200, headers, body: '' };
   }
 
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: 'Method Not Allowed' };
-  }
-
   try {
     const data = JSON.parse(event.body);
-    // Frontend'den gelen 'traveldate' ismini buraya tam eşitledim kanka
-    const { name, email, phone, service, traveldate, message } = data;
+    const { fullName, email, phone, message } = data;
 
-    // Resend SMTP Yapılandırması
     const transporter = nodemailer.createTransport({
       host: 'smtp.resend.com',
       port: 465,
-      secure: true, 
+      secure: true,
       auth: {
         user: 'resend',
-        pass: process.env.SMTP_PASS, // Netlify'daki API Key (re_...)
+        pass: process.env.RESEND_API_KEY, // Bolt Secrets panelindeki anahtarın
       },
     });
 
-    const mailOptions = {
-      from: 'BYZAS Inquiry <noreply@byzas.co>', // Resend'de doğrulanmış domainin
-      to: process.env.SMTP_TO, // Maillerin geleceği kutu (info@chauffeurdrive.info gibi)
+    await transporter.sendMail({
+      from: 'BYZAS Inquiry <noreply@mail.byzas.co>', // Doğrulanmış domainin
+      to: process.env.CONTACT_RECEIVER_EMAIL || 'info@chauffeurdrive.info', // Yeni eklediğimiz alıcı
       replyTo: email,
-      subject: `New VIP Inquiry - ${name} (${service})`,
+      subject: `New VIP Inquiry: ${fullName}`,
       html: `
-        <div style="font-family: sans-serif; color: #333; max-width: 600px; border: 1px solid #eee; padding: 20px;">
-          <h2 style="color: #1a237e; border-bottom: 2px solid #d4af37; padding-bottom: 10px;">New Website Inquiry</h2>
-          <p><strong>Customer Name:</strong> ${name}</p>
-          <p><strong>Email Address:</strong> ${email}</p>
-          <p><strong>Phone Number:</strong> ${phone || 'Not provided'}</p>
-          <p><strong>Requested Service:</strong> ${service || 'Not specified'}</p>
-          <p><strong>Travel Date:</strong> ${traveldate || 'Not specified'}</p>
-          <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-left: 4px solid #d4af37;">
-            <strong>Customer Message:</strong><br>
+        <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee;">
+          <h2 style="color: #1a237e;">New Website Message</h2>
+          <p><strong>Full Name:</strong> ${fullName}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Message:</strong></p>
+          <div style="background: #f9f9f9; padding: 15px; border-left: 4px solid #d4af37;">
             ${message}
           </div>
-          <p style="font-size: 12px; color: #999; margin-top: 30px;">This message was sent securely from byzas.co via Resend SMTP.</p>
         </div>
-      `,
-    };
-
-    await transporter.sendMail(mailOptions);
+      `
+    });
 
     return {
       statusCode: 200,
       headers,
-      body: JSON.stringify({ success: true, message: 'Email sent successfully' }),
+      body: JSON.stringify({ success: true }),
     };
   } catch (error) {
     console.error('SMTP Error:', error);
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ success: false, error: error.message }),
+      body: JSON.stringify({ error: error.message }),
     };
   }
 };
