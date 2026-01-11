@@ -1,50 +1,45 @@
-const nodemailer = require('nodemailer');
+import { useState } from 'react';
+import toast, { Toaster } from 'react-hot-toast';
+import { Send, Loader2 } from 'lucide-react';
 
-exports.handler = async (event) => {
-  const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS'
+export default function Contact() {
+  const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/.netlify/functions/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) throw new Error('Failed');
+
+      toast.success('Thank you! Your inquiry has been sent.');
+      setFormData({ fullName: '', email: '', phone: '', message: '' });
+    } catch (error) {
+      toast.error('Submission failed. Please contact our 24/7 hotline.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
-  if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: 'Method Not Allowed' };
-
-  try {
-    const data = JSON.parse(event.body);
-    const { fullName, email, phone, message } = data;
-
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.resend.com',
-      port: 465,
-      secure: true,
-      auth: {
-        user: 'resend',
-        pass: process.env.RESEND_API_KEY, // Bolt Secrets panelindeki anahtarın
-      },
-    });
-
-    await transporter.sendMail({
-      from: 'BYZAS Inquiry <noreply@mail.byzas.co>', // Resend'de doğrulanan subdomain
-      to: process.env.CONTACT_RECEIVER_EMAIL || 'info@chauffeurdrive.info',
-      replyTo: email,
-      subject: `New Inquiry: ${fullName}`,
-      html: `
-        <div style="font-family: sans-serif; padding: 20px; border: 1px solid #ddd;">
-          <h2 style="color: #1a237e;">New Message from byzas.co</h2>
-          <p><strong>Name:</strong> ${fullName}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <hr>
-          <p><strong>Message:</strong></p>
-          <div style="background: #f9f9f9; padding: 15px;">${message}</div>
-        </div>
-      `
-    });
-
-    return { statusCode: 200, headers, body: JSON.stringify({ success: true }) };
-  } catch (error) {
-    console.error('SMTP Error:', error);
-    return { statusCode: 500, headers, body: JSON.stringify({ error: error.message }) };
-  }
-};
+  return (
+    <div className="bg-midnight-blue p-10 rounded-2xl border border-brushed-gold/20 shadow-2xl">
+      <Toaster position="top-right" />
+      <h2 className="text-3xl font-display font-bold text-white mb-8">Request a Proposal</h2>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <input type="text" placeholder="Full Name" required className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl text-white outline-none focus:border-brushed-gold" value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} />
+        <input type="email" placeholder="Email Address" required className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl text-white outline-none focus:border-brushed-gold" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+        <input type="tel" placeholder="Phone / WhatsApp" required className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl text-white outline-none focus:border-brushed-gold" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
+        <textarea placeholder="Message" rows={5} required className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl text-white outline-none focus:border-brushed-gold resize-none" value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} />
+        <button type="submit" disabled={isSubmitting} className="w-full py-5 bg-brushed-gold text-midnight-blue font-bold rounded-xl text-lg hover:bg-white transition-all flex items-center justify-center gap-3">
+          {isSubmitting ? <Loader2 className="animate-spin" /> : <Send size={20} />} Send Inquiry
+        </button>
+      </form>
+    </div>
+  );
+}
