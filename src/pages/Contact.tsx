@@ -14,7 +14,7 @@ export default function Contact() {
   const whatsappNum = "+90 533 226 2326";
   const whatsappLink = "905332262326";
 
-  const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', serviceType: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
 
@@ -28,10 +28,35 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isCaptchaVerified) {
+      toast.error('Verification pending');
+      return;
+    }
     setIsSubmitting(true);
-    // ... Supabase mail gönderim mantığı ...
-    toast.success('Thank you! Your inquiry has been sent to our concierge team.');
-    setIsSubmitting(false);
+
+    try {
+      await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          source: `Contact Page - ${window.location.pathname}`,
+        }),
+      });
+
+      toast.success('Thank you! Your inquiry has been sent to our concierge team.');
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch (error) {
+      toast.error('Submission failed. Please contact our 24/7 hotline.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const officialResources = [
@@ -96,13 +121,48 @@ export default function Contact() {
           <div className="bg-midnight-blue border border-brushed-gold/20 rounded-2xl p-10 shadow-2xl">
             <h2 className="text-3xl font-display font-bold text-white mb-8">Request a Proposal</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
-              <ContactField label="Full Name" name="fullName" type="text" icon={User} required />
-              <ContactField label="Email" name="email" type="email" icon={Mail} required />
-              <ContactField label="Phone / WhatsApp" name="phone" type="tel" icon={Phone} required />
-              <ContactField label="Service Type" name="serviceType" type="select" icon={Briefcase} options={[{value:'transfer', label:'VIP Transfer'}, {value:'protection', label:'Executive Protection'}]} />
-              <ContactField label="Message" name="message" type="textarea" icon={MessageSquare} required />
-              <button type="submit" disabled={isSubmitting} className="w-full py-5 bg-brushed-gold text-midnight-blue font-bold rounded-xl text-lg hover:bg-white transition-all">
-                {isSubmitting ? <Loader2 className="animate-spin mx-auto" /> : "Send Inquiry"}
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-2">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl focus:border-brushed-gold outline-none text-white"
+                  value={formData.name}
+                  onChange={e => setFormData({...formData, name: e.target.value})}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                <input
+                  type="email"
+                  required
+                  className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl focus:border-brushed-gold outline-none text-white"
+                  value={formData.email}
+                  onChange={e => setFormData({...formData, email: e.target.value})}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-2">Phone / WhatsApp</label>
+                <input
+                  type="tel"
+                  required
+                  className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl focus:border-brushed-gold outline-none text-white"
+                  value={formData.phone}
+                  onChange={e => setFormData({...formData, phone: e.target.value})}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                <textarea
+                  required
+                  rows={5}
+                  className="w-full p-4 bg-darker-blue border border-brushed-gold/20 rounded-xl focus:border-brushed-gold outline-none text-white resize-none"
+                  value={formData.message}
+                  onChange={e => setFormData({...formData, message: e.target.value})}
+                ></textarea>
+              </div>
+              <button type="submit" disabled={isSubmitting} className="w-full py-5 bg-brushed-gold text-midnight-blue font-bold rounded-xl text-lg hover:bg-white transition-all flex items-center justify-center gap-3">
+                {isSubmitting ? <><Loader2 className="animate-spin" /> Sending...</> : <><Send size={20} /> Send Inquiry</>}
               </button>
             </form>
           </div>

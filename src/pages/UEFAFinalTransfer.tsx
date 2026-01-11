@@ -27,8 +27,7 @@ export default function UEFAFinalTransfer() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    organization: '',
-    serviceType: 'UEFA Final VIP Transfer',
+    phone: '',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,34 +52,29 @@ export default function UEFAFinalTransfer() {
     setIsSubmitting(true);
 
     try {
-      const payload = {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.organization,
-        message: `Service Type: ${formData.serviceType}\n\n${formData.message}`,
-        source: `BYZAS UEFA Final Transfer - ${window.location.pathname}`,
-      };
-
       await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
         method: 'POST',
         mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          source: `UEFA Final Istanbul - ${window.location.pathname}`,
+        }),
       });
 
-      // no-cors mode doesn't allow reading response, so we assume success
       toast.success('UEFA Final transfer request submitted successfully.');
-      setFormData({ 
-        name: '', 
-        email: '', 
-        organization: '', 
-        serviceType: 'UEFA Final VIP Transfer',
-        message: '' 
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        message: ''
       });
     } catch (error) {
-      console.error('Form submission error:', error);
       toast.error('Submission failed. Please contact our 24/7 hotline.');
     } finally {
       setIsSubmitting(false);
@@ -429,24 +423,13 @@ export default function UEFAFinalTransfer() {
               </div>
 
               <input
-                type="text"
-                placeholder="Company / Organization"
+                type="tel"
+                placeholder="Phone Number"
                 required
                 className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                value={formData.organization}
-                onChange={e => setFormData({...formData, organization: e.target.value})}
+                value={formData.phone}
+                onChange={e => setFormData({...formData, phone: e.target.value})}
               />
-
-              <select 
-                className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                value={formData.serviceType}
-                onChange={e => setFormData({...formData, serviceType: e.target.value})}
-              >
-                <option>UEFA Final VIP Transfer</option>
-                <option>Airport to Stadium Transfer</option>
-                <option>Round-Trip Package (Airport + Stadium)</option>
-                <option>Multi-Day UEFA Final Package</option>
-              </select>
 
               <textarea
                 placeholder="UEFA Final Transfer Details (Example: Arriving IST 19 May, 4 passengers, need round-trip to Beşiktaş Stadium on 20 May, departing 21 May)"

@@ -27,8 +27,7 @@ export default function NATOSummitAnkara() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    organization: '',
-    serviceType: 'NATO Summit Delegation Transport',
+    phone: '',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,32 +52,27 @@ export default function NATOSummitAnkara() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://mail.byzas.co/api/send-mail', {
+      await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
         method: 'POST',
+        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          organization: formData.organization,
-          serviceType: formData.serviceType,
+          phone: formData.phone,
           message: formData.message,
-          source: window.location.pathname,
+          source: `NATO Summit Ankara - ${window.location.pathname}`,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send');
-      }
-
       toast.success('NATO Summit delegation request submitted successfully.');
-      setFormData({ 
-        name: '', 
-        email: '', 
-        organization: '', 
-        serviceType: 'NATO Summit Delegation Transport',
-        message: '' 
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        message: ''
       });
     } catch (error) {
       toast.error('Submission failed. Please contact our 24/7 diplomatic hotline.');
@@ -444,24 +438,13 @@ export default function NATOSummitAnkara() {
               </div>
 
               <input
-                type="text"
-                placeholder="Organization / Embassy / Delegation"
+                type="tel"
+                placeholder="Phone Number"
                 required
                 className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                value={formData.organization}
-                onChange={e => setFormData({...formData, organization: e.target.value})}
+                value={formData.phone}
+                onChange={e => setFormData({...formData, phone: e.target.value})}
               />
-
-              <select 
-                className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                value={formData.serviceType}
-                onChange={e => setFormData({...formData, serviceType: e.target.value})}
-              >
-                <option>NATO Summit Delegation Transport</option>
-                <option>Armored Convoy + Executive Protection</option>
-                <option>Airport Transfer to Presidential Complex</option>
-                <option>Multi-Day Secure Logistics</option>
-              </select>
 
               <textarea
                 placeholder="NATO Summit Transport Requirements (Example: US Delegation, 6-9 July, 12 passengers, armored convoy from Esenboğa Airport to Presidential Complex, executive protection required)"

@@ -29,8 +29,7 @@ export default function ArmoredVehicleRental() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    organization: '',
-    serviceType: 'Executive Protection + Armored Vehicle', // Varsayılanı paket yaptık
+    phone: '',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,11 +47,40 @@ export default function ArmoredVehicleRental() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isCaptchaVerified) { toast.error('Verification pending'); return; }
+    if (!isCaptchaVerified) {
+      toast.error('Verification pending');
+      return;
+    }
     setIsSubmitting(true);
-    // Form logic...
-    toast.success('Secure inquiry submitted successfully.');
-    setIsSubmitting(false);
+
+    try {
+      await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          source: `Armored Vehicle Rental - ${window.location.pathname}`,
+        }),
+      });
+
+      toast.success('Secure inquiry submitted successfully.');
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        message: ''
+      });
+    } catch (error) {
+      toast.error('Submission failed. Please contact our 24/7 secure hotline.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const faqs = [
@@ -240,12 +268,7 @@ export default function ArmoredVehicleRental() {
                 <input type="text" placeholder="Full Name / Company" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                 <input type="email" placeholder="Email Address" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
               </div>
-              <input type="text" placeholder="Organization (Embassy, Fortune 500, etc.)" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none" value={formData.organization} onChange={e => setFormData({...formData, organization: e.target.value})} />
-              <select className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-slate-400" value={formData.serviceType} onChange={e => setFormData({...formData, serviceType: e.target.value})}>
-                <option>Executive Protection + Armored Vehicle</option>
-                <option>Armored Vehicle Rental Only</option>
-                <option>Diplomatic Secure Convoy</option>
-              </select>
+              <input type="tel" placeholder="Phone Number" required className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
               <textarea placeholder="Please describe travel dates, threat profile, and passenger details..." required rows={5} className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none resize-none" value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})}></textarea>
               
               <button type="submit" disabled={isSubmitting} className="w-full py-5 bg-amber-500 text-slate-950 font-black rounded-xl hover:bg-white transition-all shadow-xl flex items-center justify-center gap-3">
