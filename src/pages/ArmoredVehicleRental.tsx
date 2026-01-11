@@ -54,20 +54,20 @@ export default function ArmoredVehicleRental() {
     setIsSubmitting(true);
 
     try {
-      await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
+      const formDataToSend = new FormData();
+      formDataToSend.append('name', formData.name);
+      formDataToSend.append('email', formData.email);
+      formDataToSend.append('phone', formData.phone);
+      formDataToSend.append('message', formData.message);
+      formDataToSend.append('source', `Armored Vehicle Rental - ${window.location.pathname}`);
+
+      const response = await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
         method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
-          source: `Armored Vehicle Rental - ${window.location.pathname}`,
-        }),
+        body: formDataToSend,
       });
+
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
 
       toast.success('Secure inquiry submitted successfully.');
       setFormData({
@@ -77,6 +77,7 @@ export default function ArmoredVehicleRental() {
         message: ''
       });
     } catch (error) {
+      console.error('Form submission error:', error);
       toast.error('Submission failed. Please contact our 24/7 secure hotline.');
     } finally {
       setIsSubmitting(false);
