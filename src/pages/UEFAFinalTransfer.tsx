@@ -25,7 +25,7 @@ export default function UEFAFinalTransfer() {
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [formData, setFormData] = useState({
-    name: '',
+    fullName: '',
     email: '',
     phone: '',
     message: '',
@@ -51,32 +51,58 @@ export default function UEFAFinalTransfer() {
     }
     setIsSubmitting(true);
 
-    try {
-      const formDataToSend = new FormData();
-      formDataToSend.append('name', formData.name);
-      formDataToSend.append('email', formData.email);
-      formDataToSend.append('phone', formData.phone);
-      formDataToSend.append('message', formData.message);
-      formDataToSend.append('source', `UEFA Final Istanbul - ${window.location.pathname}`);
+    console.log('=== FORM SUBMISSION STARTED ===');
+    console.log('Form data:', formData);
 
-      const response = await fetch('https://script.google.com/a/macros/chauffeurdrive.info/s/AKfycby-OerwNQTxDhNk161F82E0LBTkSwpJoHETiOknTPbewsXjtkbXKcgRDbF9oNvO02z_/exec', {
+    try {
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      const functionUrl = `${supabaseUrl}/functions/v1/send-email`;
+
+      console.log('Sending request to:', functionUrl);
+      const response = await fetch(functionUrl, {
         method: 'POST',
-        body: formDataToSend,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${supabaseAnonKey}`,
+          'apikey': supabaseAnonKey
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          service: 'UEFA Europa League Final 2026 Transfer',
+          message: formData.message,
+        }),
       });
 
       console.log('Response status:', response.status);
       console.log('Response ok:', response.ok);
 
-      toast.success('UEFA Final transfer request submitted successfully.');
+      const responseData = await response.json();
+      console.log('Response data:', responseData);
+
+      if (!response.ok) {
+        console.error('❌ Request failed with status:', response.status);
+        console.error('Error details:', responseData);
+        throw new Error(responseData.error || responseData.details || 'Submission failed');
+      }
+
+      console.log('✅ Email sent successfully!');
+      toast.success('Thank you! Your UEFA Final transfer inquiry has been sent to our team.');
       setFormData({
-        name: '',
+        fullName: '',
         email: '',
         phone: '',
         message: ''
       });
     } catch (error) {
-      console.error('Form submission error:', error);
-      toast.error('Submission failed. Please contact our 24/7 hotline.');
+      console.error('❌ Form submission error:', error);
+      if (error instanceof Error) {
+        toast.error(error.message || 'Submission failed. Please contact our 24/7 hotline.');
+      } else {
+        toast.error('Submission failed. Please contact our 24/7 hotline.');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -410,8 +436,8 @@ export default function UEFAFinalTransfer() {
                   placeholder="Full Name"
                   required
                   className="w-full p-4 bg-slate-950 border border-white/10 rounded-xl focus:border-amber-500 outline-none text-white"
-                  value={formData.name}
-                  onChange={e => setFormData({...formData, name: e.target.value})}
+                  value={formData.fullName}
+                  onChange={e => setFormData({...formData, fullName: e.target.value})}
                 />
                 <input
                   type="email"

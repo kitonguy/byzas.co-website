@@ -129,28 +129,44 @@ export default function ArmoredVehicleRental() {
 
     setIsSubmitting(true);
 
+    console.log('=== FORM SUBMISSION STARTED ===');
+    console.log('Form data:', formData);
+
     try {
-      const response = await fetch('/.netlify/functions/send-email', {
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+      const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      const functionUrl = `${supabaseUrl}/functions/v1/send-email`;
+
+      console.log('Sending request to:', functionUrl);
+      const response = await fetch(functionUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${supabaseAnonKey}`,
+          'apikey': supabaseAnonKey
         },
         body: JSON.stringify({
-          name: formData.fullName,
+          fullName: formData.fullName,
           email: formData.email,
           phone: formData.phone,
           service: 'Armored Vehicle Rental',
-          traveldate: '',
           message: formData.message,
         }),
       });
 
-      const result = await response.json();
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+
+      const responseData = await response.json();
+      console.log('Response data:', responseData);
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to send message');
+        console.error('❌ Request failed with status:', response.status);
+        console.error('Error details:', responseData);
+        throw new Error(responseData.error || responseData.details || 'Submission failed');
       }
 
+      console.log('✅ Email sent successfully!');
       toast.success('Thank you! Your secure inquiry has been received.', {
         duration: 5000,
         icon: '✅',
@@ -163,8 +179,12 @@ export default function ArmoredVehicleRental() {
         message: '',
       });
     } catch (error) {
-      console.error('Error:', error);
-      toast.error('Something went wrong. Please contact our 24/7 secure hotline.');
+      console.error('❌ Form submission error:', error);
+      if (error instanceof Error) {
+        toast.error(error.message || 'Something went wrong. Please contact our 24/7 secure hotline.');
+      } else {
+        toast.error('Something went wrong. Please contact our 24/7 secure hotline.');
+      }
     } finally {
       setIsSubmitting(false);
     }
