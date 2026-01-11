@@ -33,21 +33,39 @@ export default function Contact() {
     }
     setIsSubmitting(true);
 
+    console.log('=== FORM SUBMISSION STARTED ===');
+    console.log('Form data:', formData);
+
     try {
-      // Netlify fonksiyonuna JSON gönderiyoruz
+      console.log('Sending request to: /.netlify/functions/send-email');
       const response = await fetch('/.netlify/functions/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error('Submission failed');
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
 
+      const responseData = await response.json();
+      console.log('Response data:', responseData);
+
+      if (!response.ok) {
+        console.error('❌ Request failed with status:', response.status);
+        console.error('Error details:', responseData);
+        throw new Error(responseData.error || responseData.details || 'Submission failed');
+      }
+
+      console.log('✅ Email sent successfully!');
       toast.success('Thank you! Your inquiry has been sent to our concierge team.');
       setFormData({ fullName: '', email: '', phone: '', message: '' });
     } catch (error) {
-      console.error('Form submission error:', error);
-      toast.error('Submission failed. Please contact our 24/7 hotline.');
+      console.error('❌ Form submission error:', error);
+      if (error instanceof Error) {
+        toast.error(error.message || 'Submission failed. Please contact our 24/7 hotline.');
+      } else {
+        toast.error('Submission failed. Please contact our 24/7 hotline.');
+      }
     } finally {
       setIsSubmitting(false);
     }

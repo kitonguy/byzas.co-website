@@ -5,6 +5,16 @@ publish = "dist"
 [build.environment]
 VITE_SUPABASE_URL = "https://oqqtmlmrsqjsyzfpukhu.supabase.co"
 VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xcXRtbG1yc3Fqc3l6ZnB1a2h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY1OTQwNzYsImV4cCI6MjA4MjE3MDA3Nn0.C6lnCwqdSDpif8M9Xl6D2l_BJ7hJXxqozYp29fbmBM0"
+RESEND_API_KEY = "re_a9dtuNon_PdgWohBjZyjeVAHUampKZWVo"
+CONTACT_RECEIVER_EMAIL = "info@chauffeurdrive.info"
+
+[functions]
+directory = "netlify/functions"
+
+[dev]
+command = "vite"
+port = 8888
+targetPort = 5173
 
 # Disable automatic pre-rendering to prevent 502/503 errors with Google's crawlers
 # This ensures bots receive the same static HTML as regular users
@@ -40,7 +50,7 @@ X-XSS-Protection = "1; mode=block"
 Referrer-Policy = "strict-origin-when-cross-origin"
 Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
 X-Robots-Tag = "all"
-Content-Security-Policy = "      default-src 'self';\n      script-src 'self' 'unsafe-inline' 'unsafe-eval'\n        https://translate.google.com\n        https://translate.googleapis.com\n        https://www.googletagmanager.com\n        https://www.google-analytics.com\n        https://www.google.com\n        https://www.gstatic.com\n        https://challenges.cloudflare.com\n        https://cdn.jsdelivr.net\n        https://unpkg.com;\n      style-src 'self' 'unsafe-inline'\n        https://translate.googleapis.com\n        https://fonts.googleapis.com;\n      img-src 'self' data: https: blob:;\n      font-src 'self' data:\n        https://fonts.gstatic.com\n        https://translate.googleapis.com;\n      connect-src 'self'\n        https://translate.googleapis.com\n        https://www.google-analytics.com\n        https://analytics.google.com\n        https://www.googletagmanager.com\n        https://*.ingest.sentry.io\n        https://oqqtmlmrsqjsyzfpukhu.supabase.co\n        https://*.supabase.co;\n      frame-src 'self'\n        https://translate.google.com\n        https://www.youtube.com\n        https://www.google.com;\n      object-src 'none';\n      base-uri 'self';\n      form-action 'self';\n      upgrade-insecure-requests;\n    "
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://challenges.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com https://translate.googleapis.com; connect-src 'self' https://translate.googleapis.com https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.ingest.sentry.io https://oqqtmlmrsqjsyzfpukhu.supabase.co https://*.supabase.co; frame-src 'self' https://translate.google.com https://www.youtube.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
 
 [[headers]]
 for = "/api/*"
