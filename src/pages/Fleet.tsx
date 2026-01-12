@@ -125,7 +125,7 @@ export default function Fleet() {
     <>
       <Helmet>
         <title>Mercedes Fleet Turkey | VIP S-Class & V-Class Chauffeur Service</title>
-        <meta name="description" content="Explore BYZAS's exclusively Mercedes-Benz fleet in Turkey. S-Class VIP sedans, V-Class mobile offices, and Sprinter VIP vans. Armored B6/B7 options available." />
+        <meta name="description" content="Exclusively Mercedes-Benz fleet: S-Class VIP sedans, V-Class mobile offices, Sprinter vans. Armored B6/B7 options. Book: +90 543 480 8877" />
         <link rel="canonical" href="https://byzas.co/fleet" />
       </Helmet>
 
@@ -152,7 +152,7 @@ export default function Fleet() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6">
-              Our Luxury <span className="text-brushed-gold">Mercedes-Benz</span> Fleet
+              Mercedes-Benz Fleet Turkey: <span className="block text-brushed-gold mt-2">Luxury VIP Transportation</span>
             </h1>
             <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed font-light">
@@ -280,7 +280,7 @@ export default function Fleet() {
             <h2 className="text-3xl font-display font-bold text-white mb-6 uppercase tracking-widest">Why All-Mercedes?</h2>
             <div className="w-20 h-1 bg-brushed-gold mx-auto mb-10"></div>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed text-left">
-              <p>Our commitment to an exclusively Mercedes-Benz fleet isn't about badge prestige—it's about operational consistency, safety standards, and client expectations. When you book BYZAS, you know exactly ne to expect: Mercedes build quality, Mercedes safety systems, and Mercedes comfort.</p>
+              <p>Our commitment to an exclusively Mercedes-Benz fleet isn't about badge prestige—it's about operational consistency, safety standards, and client expectations. When you book BYZAS, you know exactly what to expect: Mercedes build quality, Mercedes safety systems, and Mercedes comfort.</p>
               <p>From the flagship <strong>S-Class</strong> for VIP airport transfers to the versatile <strong>V-Class</strong> mobile office for corporate roadshows, each vehicle is selected for specific client needs. Our <strong>E-Class</strong> sedans provide executive-level comfort for daily business transportation, while our <strong>Sprinter</strong> VIP vans accommodate large delegations without compromising on luxury.</p>
             </div>
           </div>
