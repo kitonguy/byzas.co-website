@@ -5,8 +5,6 @@ import FAQAccordion from '../components/Shared/FAQAccordion';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
 
-
-
 export default function Services() {
 
   const faqs = [
@@ -67,18 +65,15 @@ export default function Services() {
     })),
   };
 
-
-
   return (
     <>
       <Helmet>
-        <title>Chauffeur Services Turkey | VIP Airport Transfers & Executive Protection | BYZAS</title>
-        <meta name="description" content="Comprehensive luxury chauffeur services across Turkey: VIP airport transfers, executive protection with Turkish Special Forces, corporate roadshows, hourly chauffeur. Mercedes-Benz fleet. Istanbul, Ankara, Bodrum." />
-        <meta name="keywords" content="chauffeur services Turkey, VIP airport transfer Istanbul, executive protection Turkey, corporate roadshow services, hourly chauffeur Turkey, Mercedes chauffeur service" />
+        <title>Chauffeur Services Turkey | VIP Transfers & Protection</title>
+        <meta name="description" content="VIP airport transfers, executive protection with Special Forces, corporate roadshows in Turkey. Mercedes-Benz fleet. Book 24/7: +90 543 480 8877" />
         <link rel="canonical" href="https://byzas.co/services" />
 
         <meta property="og:title" content="Executive Chauffeur Services Turkey | BYZAS" />
-        <meta property="og:description" content="VIP airport transfers, executive protection with Special Forces, corporate roadshows, and hourly chauffeur services across Turkey with all-Mercedes fleet." />
+        <meta property="og:description" content="VIP airport transfers, executive protection, corporate roadshows across Turkey with all-Mercedes fleet and proven security expertise." />
         <meta property="og:image" content="https://byzas.co/services-hero.webp" />
         <meta property="og:url" content="https://byzas.co/services" />
         <meta property="og:type" content="website" />
@@ -92,8 +87,6 @@ export default function Services() {
       <SchemaMarkup schema={serviceSchema} />
       <BreadcrumbSchema items={breadcrumbItems} />
       <SchemaMarkup schema={faqSchema} />
-
-
 
       <div className="pt-20">
 
@@ -115,7 +108,7 @@ export default function Services() {
 
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
 
-              Bespoke Transportation Solutions Across Turkey
+              Chauffeur Services Turkey: VIP Transportation Solutions
 
             </h1>
 
@@ -131,8 +124,6 @@ export default function Services() {
 
         </section>
 
-
-
         <section className="py-16 bg-darker-blue">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <p className="text-gray-300 text-lg leading-relaxed text-center">
@@ -143,8 +134,6 @@ export default function Services() {
             </p>
           </div>
         </section>
-
-
 
         <section className="py-20 bg-midnight-blue">
 
@@ -162,15 +151,11 @@ export default function Services() {
 
                 <div className="w-24 h-1 bg-brushed-gold"></div>
 
-
-
                 <p className="text-gray-300 text-lg leading-relaxed">
 
                   Start or end your journey with seamless precision. Our VIP airport transfer service is designed to eliminate the stress of arrivals and departures at Turkey's busiest airports, including Istanbul Airport (IST), Sabiha Gökçen (SAW), Milas-Bodrum (BJV), Adnan Menderes Izmir (ADB), and Antalya (AYT).
 
                 </p>
-
-
 
                 <p className="text-gray-300 text-lg leading-relaxed">
                   Your chauffeur monitors your flight status in real time, adjusting pickup timing automatically if delays occur. Upon arrival, you are greeted at the arrivals hall or directly at the aircraft with a personalized name board. Luggage is handled professionally, and you are escorted to your waiting Mercedes—no queues, no confusion, no delays.
@@ -223,8 +208,6 @@ export default function Services() {
 
                 </div>
 
-
-
                 <div className="pt-6">
 
                   <Link
@@ -242,8 +225,6 @@ export default function Services() {
                 </div>
 
               </div>
-
-
 
               <div>
 
@@ -264,8 +245,6 @@ export default function Services() {
           </div>
 
         </section>
-
-
 
         <section className="py-20 bg-[#2a2a2a]">
 
@@ -289,8 +268,6 @@ export default function Services() {
 
             </div>
 
-
-
             <div className="max-w-5xl mx-auto space-y-6 text-gray-300 text-lg leading-relaxed mb-12">
 
               <p>
@@ -298,8 +275,6 @@ export default function Services() {
                 Safety is the ultimate luxury. For high-profile executives, diplomats, government officials, and high-net-worth individuals, personal security during transit is not optional—it is essential. BYZAS offers comprehensive executive protection and secure transportation services that go far beyond standard chauffeur offerings.
 
               </p>
-
-
 
               <p>
                 Our executive protection team includes retired Turkish Special Forces personnel with operational experience in risk assessment, threat detection, close protection, and secure convoy operations. These professionals bring real-world expertise to every assignment, conducting advance route reconnaissance, threat analysis, and contingency planning tailored to your specific security profile.
@@ -361,8 +336,6 @@ export default function Services() {
 
               </div>
 
-
-
               <div className="mt-12 text-center">
 
                 <Link
@@ -385,8 +358,6 @@ export default function Services() {
 
         </section>
 
-
-
         <section className="py-20 bg-darker-blue">
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -407,8 +378,6 @@ export default function Services() {
 
               </div>
 
-
-
               <div className="space-y-6 order-1 lg:order-2">
 
                 <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
@@ -418,8 +387,6 @@ export default function Services() {
                 </h2>
 
                 <div className="w-24 h-1 bg-brushed-gold"></div>
-
-
 
                 <p className="text-gray-300 text-lg leading-relaxed">
                   Maximize productivity on the move. Corporate roadshows, investor presentations, factory visits, and multi-city business tours demand flawless logistics and total flexibility. BYZAS specializes in coordinating complex, multi-day itineraries where timing, confidentiality, and professionalism are critical.
@@ -432,8 +399,6 @@ export default function Services() {
                 <p className="text-gray-300 text-lg leading-relaxed">
                   Planning a multi-city tour? Read our <Link to="/blog/corporate-roadshows-turkey-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>corporate roadshow planning guide</Link> or learn about <Link to="/blog/ankara-business-travel-guide" style={{color: '#d4af37', textDecoration: 'underline'}}>business travel in Ankara</Link>.
                 </p>
-
-
 
                 <div className="space-y-3 pt-4">
 
@@ -473,8 +438,6 @@ export default function Services() {
 
                 </div>
 
-
-
                 <div className="pt-6">
 
                   <Link
@@ -499,8 +462,6 @@ export default function Services() {
 
         </section>
 
-
-
         <section className="py-20 bg-midnight-blue">
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -517,15 +478,11 @@ export default function Services() {
 
                 <div className="w-24 h-1 bg-brushed-gold"></div>
 
-
-
                 <p className="text-gray-300 text-lg leading-relaxed">
 
                   Total flexibility for your schedule. Our hourly chauffeur service allows you to keep a professional driver and Mercedes at your disposal for as long as you need—whether it's a few hours for back-to-back meetings or a full day exploring Istanbul, Ankara, or Bodrum.
 
                 </p>
-
-
 
                 <div className="space-y-3 pt-4">
 
@@ -549,8 +506,6 @@ export default function Services() {
 
                 </div>
 
-
-
                 <div className="pt-6">
 
                   <Link
@@ -568,8 +523,6 @@ export default function Services() {
                 </div>
 
               </div>
-
-
 
               <div>
 
@@ -590,8 +543,6 @@ export default function Services() {
           </div>
 
         </section>
-
-
 
         {/* ✅ NEW SECTION: RELATED RESOURCES - SEO OPTIMIZED */}
         <section className="py-16 bg-[#1a1a1a] border-t border-brushed-gold/10">
@@ -693,8 +644,6 @@ export default function Services() {
             </div>
           </div>
         </section>
-
-
 
         <section className="py-20 bg-darker-blue">
 
