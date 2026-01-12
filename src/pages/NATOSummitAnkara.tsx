@@ -131,6 +131,53 @@ export default function NATOSummitAnkara() {
     },
   ];
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'When and where is the 2026 NATO Summit in Ankara?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'The NATO Summit will be held on 7-8 July 2026 at the Presidential Complex in Beştepe, Ankara, Turkey. This is the 36th NATO Summit and Turkey\'s second time hosting (first was Istanbul 2004).'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Do you provide armored vehicle transport for heads of state delegations?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes. We operate B6/B7 certified Mercedes-Benz S-Class Guard and armored Sprinter vehicles meeting NATO security standards. Our fleet provides ballistic protection against high-velocity rifle fire and explosive devices.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Are your chauffeurs trained in diplomatic protocol?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Absolutely. Our drivers are certified in flag protocols, motorcade formations, VIP etiquette, and security clearance procedures. We have experience serving embassies, ministerial visits, and G20 delegations in Turkey.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Can you coordinate multi-vehicle convoys for large delegations?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes. We specialize in secure convoy logistics with lead/follow vehicles, counter-surveillance support, and real-time communications. Our operations center coordinates with Turkish security services for route clearances.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How far in advance should NATO delegations book?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'We recommend booking at minimum 4-6 weeks ahead for standard services. For armored vehicles and executive protection teams, 8+ weeks advance notice ensures vehicle allocation and security personnel clearance. Priority contact: +90 543 480 8877.'
+        }
+      }
+    ]
+  };
+
   const combinedSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -140,76 +187,19 @@ export default function NATOSummitAnkara() {
         'name': 'BYZAS NATO Summit Ankara 2026 VIP Transportation',
         'description': 'Secure diplomatic transportation for NATO Summit 2026 in Ankara. Armored Mercedes fleet, protocol-trained chauffeurs, executive protection for heads of state delegations.',
         'url': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation',
-        'telephone': mainHotline,
+        'image': 'https://byzas.co/nato-hero.webp',
+        'telephone': '+90 543 480 8877',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressCountry': 'TR',
+          'addressLocality': 'Ankara'
+        },
         'contactPoint': [
-          { '@type': 'ContactPoint', 'telephone': mainHotline, 'contactType': 'diplomatic services' },
-          { '@type': 'ContactPoint', 'telephone': whatsappNum, 'contactType': 'reservations' }
+          { '@type': 'ContactPoint', 'telephone': '+90 543 480 8877', 'contactType': 'diplomatic services' },
+          { '@type': 'ContactPoint', 'telephone': '+90 533 226 2326', 'contactType': 'reservations' }
         ],
         'areaServed': ['Ankara', 'Turkey'],
         'priceRange': '$$$$'
-      },
-      {
-        '@type': 'Event',
-        '@id': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation/#event',
-        'name': '2026 Ankara NATO Summit',
-        'description': '36th NATO Summit hosted by Turkey at the Presidential Complex in Beştepe, Ankara. Gathering 32 NATO member heads of state including US President Donald Trump, French President Emmanuel Macron, German Chancellor Friedrich Merz, and NATO Secretary General Mark Rutte for critical alliance discussions on security, defense, and transatlantic cooperation.',
-        'startDate': '2026-07-07T09:00:00+03:00',
-        'endDate': '2026-07-08T18:00:00+03:00',
-        'eventStatus': 'https://schema.org/EventScheduled',
-        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-        'location': {
-          '@type': 'Place',
-          'name': 'Presidential Complex Beştepe',
-          'address': {
-            '@type': 'PostalAddress',
-            'streetAddress': 'Beştepe Mahallesi',
-            'addressLocality': 'Ankara',
-            'addressRegion': 'Ankara',
-            'postalCode': '06560',
-            'addressCountry': 'TR'
-          }
-        },
-        'image': [
-          'https://byzas.co/nato-hero.webp',
-          'https://byzas.co/nato-bestepe.webp'
-        ],
-        'organizer': {
-          '@type': 'Organization',
-          'name': 'NATO',
-          'url': 'https://www.nato.int'
-        },
-        'performer': [
-          {
-            '@type': 'Person',
-            'name': 'Donald Trump',
-            'jobTitle': 'President of the United States'
-          },
-          {
-            '@type': 'Person',
-            'name': 'Emmanuel Macron',
-            'jobTitle': 'President of France'
-          },
-          {
-            '@type': 'Person',
-            'name': 'Friedrich Merz',
-            'jobTitle': 'Chancellor of Germany'
-          },
-          {
-            '@type': 'Person',
-            'name': 'Mark Rutte',
-            'jobTitle': 'NATO Secretary General'
-          }
-        ],
-        'offers': {
-          '@type': 'Offer',
-          'name': 'VIP Diplomatic Transportation Services',
-          'description': 'Secure transportation and executive protection for NATO Summit 2026 delegations. Armored vehicles and protocol-trained chauffeurs available.',
-          'url': 'https://byzas.co/nato-summit-ankara-2026-vip-transportation',
-          'price': '0',
-          'priceCurrency': 'USD',
-          'availability': 'https://schema.org/InStock',
-          'validFrom': '2026-01-10'
-        }
       }
     ]
   };
@@ -217,10 +207,10 @@ export default function NATOSummitAnkara() {
   return (
     <>
       <Helmet>
-        <title>NATO Summit Ankara 2026 VIP Transportation | Secure Delegation Logistics Turkey</title>
+        <title>NATO Summit Ankara 2026 VIP Transport | BYZAS Secure</title>
         <meta
           name="description"
-          content="Official secure transportation for NATO Summit Ankara 2026 (7-8 July). Armored Mercedes fleet, diplomatic protocol specialists, executive protection for heads of state delegations."
+          content="NATO Summit Ankara 7-8 July 2026. Armored Mercedes fleet, diplomatic protocol specialists, executive protection for heads of state delegations."
         />
         <link rel="canonical" href="https://byzas.co/nato-summit-ankara-2026-vip-transportation" />
         
@@ -239,6 +229,7 @@ export default function NATOSummitAnkara() {
       </Helmet>
 
       <SchemaMarkup schema={combinedSchema} />
+      <SchemaMarkup schema={faqSchema} />
       <BreadcrumbSchema items={[
         { name: 'Home', url: 'https://byzas.co' },
         { name: 'NATO Summit 2026', url: 'https://byzas.co/nato-summit-ankara-2026-vip-transportation' }
