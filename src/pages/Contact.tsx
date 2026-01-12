@@ -6,6 +6,7 @@ import { MapPin, Phone, Mail, Send, Loader2, MessageCircle, ExternalLink } from 
 import LeafletMap from '../components/Shared/LeafletMap';
 import FAQAccordion from '../components/Shared/FAQAccordion';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
+import SchemaMarkup from '../components/Shared/SchemaMarkup';
 
 export default function Contact() {
   const mainHotline = "+90 543 480 8877";
@@ -79,20 +80,52 @@ export default function Contact() {
     }
   };
 
+  const contactSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    'name': 'BYZAS Luxury Chauffeur Services Turkey',
+    'url': 'https://byzas.co',
+    'telephone': mainHotline,
+    'email': 'info@chauffeurdrive.info',
+    'address': {
+      '@type': 'PostalAddress',
+      'addressLocality': 'Istanbul',
+      'addressCountry': 'TR'
+    },
+    'openingHours': 'Mo-Su 00:00-23:59',
+    'contactPoint': [
+      {
+        '@type': 'ContactPoint',
+        'telephone': mainHotline,
+        'contactType': 'customer service',
+        'areaServed': 'TR',
+        'availableLanguage': ['en', 'tr']
+      },
+      {
+        '@type': 'ContactPoint',
+        'telephone': whatsappNum,
+        'contactType': 'reservations',
+        'areaServed': 'TR',
+        'availableLanguage': ['en', 'tr']
+      }
+    ]
+  };
+
   return (
     <div className="pt-20">
       <Helmet>
-        <title>Contact BYZAS | 24/7 VIP Transportation Booking Turkey</title>
-        <meta name="description" content={`Contact BYZAS for VIP chauffeur services in Istanbul. 24/7 Operations: ${mainHotline}`} />
+        <title>Contact BYZAS | 24/7 VIP Chauffeur Booking Turkey</title>
+        <meta name="description" content={`Book VIP chauffeur services Turkey. 24/7 operations: ${mainHotline} | WhatsApp: ${whatsappNum}. Instant quote available.`} />
         <link rel="canonical" href="https://byzas.co/contact" />
       </Helmet>
 
       <BreadcrumbSchema items={[{ name: 'Home', url: 'https://byzas.co' }, { name: 'Contact Us', url: 'https://byzas.co/contact' }]} />
+      <SchemaMarkup schema={contactSchema} />
       <Toaster position="top-right" />
 
       {/* Hero */}
       <section className="py-24 bg-gradient-to-br from-midnight-blue to-black text-center text-white">
-        <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 text-white text-center">Get in <span className="text-brushed-gold">Touch</span></h1>
+        <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 text-white text-center">Contact BYZAS: <span className="block text-brushed-gold mt-2">24/7 VIP Chauffeur Turkey</span></h1>
         <p className="text-xl text-gray-400 max-w-2xl mx-auto">Experience world-class VIP transportation and executive services 24/7 across Turkey.</p>
       </section>
 
@@ -121,7 +154,7 @@ export default function Contact() {
                 <div className="flex gap-5">
                   <div className="w-12 h-12 bg-brushed-gold/10 rounded-full flex items-center justify-center text-brushed-gold"><Mail size={24}/></div>
                   <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-widest text-center">Email</p>
+                    <p className="text-xs text-gray-500 uppercase tracking-widest">Email</p>
                     <a href="mailto:info@chauffeurdrive.info" className="text-xl text-white font-bold hover:text-brushed-gold">info@chauffeurdrive.info</a>
                   </div>
                 </div>
