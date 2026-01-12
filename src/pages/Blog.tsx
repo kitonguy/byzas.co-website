@@ -91,14 +91,10 @@ export default function Blog() {
   return (
     <div className="pt-20">
       <Helmet>
-        <title>BYZAS Insights | Executive Travel & Luxury Chauffeur Guides Turkey</title>
+        <title>BYZAS Blog | VIP Travel & Executive Transport Guides Turkey</title>
         <meta
           name="description"
-          content="Professional insights into VIP airport transfers, executive protection, and luxury chauffeur services across Istanbul, Ankara, and Bodrum. 24/7 VIP travel intelligence."
-        />
-        <meta
-          name="keywords"
-          content="luxury travel guide Turkey, VIP airport transfer Istanbul guide, executive protection Turkey, Bodrum luxury travel tips, Ankara business travel, corporate roadshow logistics Turkey"
+          content="Expert guides on VIP transfers, executive protection, luxury chauffeur services across Turkey. Read insights: +90 543 480 8877"
         />
         <link rel="canonical" href="https://byzas.co/blog" />
         <link rel="alternate" type="application/rss+xml" title="BYZAS Blog RSS" href="https://byzas.co/rss.xml" />
@@ -128,7 +124,7 @@ export default function Blog() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
-            BYZAS Insights & <span className="text-brushed-gold">Travel Intelligence</span>
+            Turkey VIP Travel Intelligence: <span className="block text-brushed-gold mt-2">BYZAS Insights</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10">
             Expert guides on <Link to="/services" className="text-brushed-gold hover:underline font-bold">VIP travel</Link>, <Link to="/services" className="text-brushed-gold hover:underline font-bold">executive protection</Link>, and luxury transport in Turkey.
