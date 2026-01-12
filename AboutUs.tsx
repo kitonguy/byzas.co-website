@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, Phone, MessageCircle, ExternalLink, BookOpen, ArrowRight } from 'lucide-react'; // ArrowRight buraya eklendi!
+import { Check, Phone, MessageCircle, ExternalLink, BookOpen, ArrowRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SchemaMarkup from '../components/Shared/SchemaMarkup';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
@@ -109,11 +109,11 @@ export default function AboutUs() {
   return (
     <>
       <Helmet>
-        <title>About BYZAS | 50 Years Automotive Heritage & Luxury Chauffeur Turkey</title>
-        <meta name="description" content="Discover BYZAS: 50+ years of automotive excellence in Turkey. Specialized luxury chauffeur services for Fortune 500, diplomats, and UHNWIs since 2005." />
+        <title>About BYZAS | 50 Years Chauffeur Heritage Turkey</title>
+        <meta name="description" content="50+ years automotive excellence in Turkey. Luxury chauffeur services for Fortune 500 companies, diplomats, UHNWIs since 2005. Request quote 24/7." />
         <link rel="canonical" href="https://byzas.co/about-us" />
         <meta property="og:title" content="About BYZAS | 50 Years of Automotive Excellence in Turkey" />
-        <meta property="og:description" content="Turkey's most trusted executive transportation service with proven Fortune 500 and diplomatic experience." />
+        <meta property="og:description" content="Turkey's most trusted executive transportation service with proven Fortune 500 and diplomatic experience. 50+ years heritage, Mercedes-Benz fleet." />
         <meta property="og:image" content="https://byzas.co/mercedes_benz_v_class_hero.webp" />
       </Helmet>
 
@@ -139,7 +139,7 @@ export default function AboutUs() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
-              A Heritage of Service. <span className="block text-brushed-gold">Luxury Chauffeur Service Turkey.</span>
+              50 Years of Automotive Excellence in Turkey
             </h1>
             <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
             <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-light">
