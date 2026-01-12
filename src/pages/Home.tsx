@@ -69,7 +69,7 @@ export default function Home() {
     <>
       <Helmet>
         <title>BYZAS | Luxury Chauffeur Service Turkey & VIP Transfer Istanbul</title>
-        <meta name="description" content="50+ years heritage in luxury chauffeur services across Turkey. Mercedes-Benz fleet, executive protection, and VIP airport transfers in Istanbul, Ankara, Bodrum." />
+        <meta name="description" content="Premium chauffeur services Turkey: VIP airport transfers, executive protection, corporate roadshows. Mercedes fleet. Book 24/7: +90 543 480 8877" />
         <link rel="canonical" href="https://byzas.co" />
       </Helmet>
 
@@ -93,7 +93,7 @@ export default function Home() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
             <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
-              Luxury Chauffeur Service Turkey: <span className="block text-3xl md:text-5xl text-brushed-gold mt-2 font-light italic">Excellence in Motion</span>
+              Luxury Chauffeur Service Turkey <span className="block text-3xl md:text-5xl text-brushed-gold mt-4 font-light italic">50+ Years of Automotive Heritage</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 mb-12 max-w-4xl mx-auto leading-relaxed">
               Serving global leaders, corporations, and diplomats with uncompromising discretion, security, and reliability since 1975.
