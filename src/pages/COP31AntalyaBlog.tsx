@@ -35,9 +35,8 @@ export default function COP31AntalyaBlog() {
   return (
     <>
       <Helmet>
-        <title>COP31 Antalya 2026: Complete VIP Transportation & Delegation Logistics Guide | BYZAS</title>
-        <meta name="description" content="Professional transportation planning for COP31 Antalya 2026. Secure delegation logistics, VIP airport transfers, and multi-city roadshow support for climate summit attendees." />
-        <meta name="keywords" content="COP31 Antalya 2026, UN Climate Conference Turkey, COP31 transportation, Antalya delegation logistics, climate summit VIP transfer, COP31 chauffeur services, Antalya conference transportation" />
+        <title>COP31 Antalya 2026 VIP Transport & Delegation Guide</title>
+        <meta name="description" content="COP31 Antalya Nov 9-20, 2026. Professional delegation logistics, secure transfers, Mercedes fleet for 40,000+ climate summit attendees." />
         <link rel="canonical" href="https://byzas.co/blog/cop31-antalya-2026-vip-transportation" />
 
         <meta property="og:title" content="COP31 Antalya 2026: VIP Transportation & Delegation Logistics Guide" />
@@ -51,23 +50,115 @@ export default function COP31AntalyaBlog() {
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": "COP31 Antalya 2026: Complete VIP Transportation & Delegation Logistics Guide",
-            "author": {
-              "@type": "Person",
-              "name": "Timurhan Camadan"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "BYZAS Chauffeur Services",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://byzas.co/logo.png"
+            "@graph": [
+              {
+                "@type": "Article",
+                "headline": "COP31 Antalya 2026: Complete VIP Transportation & Delegation Logistics Guide",
+                "author": {
+                  "@type": "Person",
+                  "name": "Timurhan Camadan"
+                },
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "BYZAS Chauffeur Services",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://byzas.co/logo.png"
+                  }
+                },
+                "datePublished": "2026-01-06",
+                "dateModified": "2026-01-06",
+                "image": "https://byzas.co/cop31-hero.webp",
+                "mainEntityOfPage": {
+                  "@type": "WebPage",
+                  "@id": "https://byzas.co/blog/cop31-antalya-2026-vip-transportation"
+                }
+              },
+              {
+                "@type": "FAQPage",
+                "mainEntity": [
+                  {
+                    "@type": "Question",
+                    "name": "When exactly is COP31 Antalya 2026?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "COP31 runs from November 9-20, 2026 (12 days). Most delegates arrive November 8-9 and depart November 20-21."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "How far is Antalya Airport from the conference venue?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Antalya Expo Center is approximately 15 kilometers (9 miles) from Antalya Airport (AYT), requiring 20-30 minutes under normal traffic conditions."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Do chauffeurs need special credentials for COP31?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes. Chauffeurs entering UN Blue Zone areas require advance security clearance and vehicle inspection approvals from Turkish National Police and UN security teams."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Should we book transportation now for November 2026?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Absolutely. Antalya's premium chauffeur capacity will be fully booked by summer 2026. Delegations should secure transportation 6-9 months in advance."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Can the same chauffeur team serve us in Istanbul, Ankara, and Antalya?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes. BYZAS coordinates multi-city itineraries with the same chauffeur team for continuity, or provides seamless handoffs between regional teams if preferred."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "What languages do BYZAS chauffeurs speak?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "All BYZAS chauffeurs are fluent in English. Many also speak German, French, Arabic, or Russian depending on delegation requirements."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Are armored vehicles available for COP31?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes. Mercedes S-Class and Sprinter vehicles with B6/B7 ballistic protection are available for delegations requiring enhanced security. Advance booking required."
+                    }
+                  }
+                ]
+              },
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://byzas.co"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Blog",
+                    "item": "https://byzas.co/blog"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "COP31 Antalya 2026",
+                    "item": "https://byzas.co/blog/cop31-antalya-2026-vip-transportation"
+                  }
+                ]
               }
-            },
-            "datePublished": "2026-01-06",
-            "dateModified": "2026-01-06",
-            "image": "https://byzas.co/cop31-hero.webp"
+            ]
           })}
         </script>
       </Helmet>
