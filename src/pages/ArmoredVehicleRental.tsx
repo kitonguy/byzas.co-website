@@ -205,6 +205,37 @@ export default function ArmoredVehicleRental() {
     }
   ];
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'Do your armored vehicle rentals include executive protection personnel?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'BYZAS specializes in bundled secure logistics. While we provide armored vehicles with specialized security drivers, we highly recommend our Close Protection Teams (CPT) consisting of retired Turkish Special Forces for a complete security circle.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'What is the certification level of your armored fleet?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Our Mercedes-Benz S-Class Guard and VIP Sprinter fleet meets CEN B6/B7 and VR7/VR9 international standards, providing protection against high-velocity rifle fire and explosive devices.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Can you provide armed or unarmed close protection in Turkey?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes. Depending on the threat assessment and legal requirements of the mission, we provide licensed Close Protection Officers who are experts in discreet, low-profile or high-deterrent security operations.'
+        }
+      }
+    ]
+  };
+
   const combinedSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -214,10 +245,16 @@ export default function ArmoredVehicleRental() {
         'name': 'BYZAS Secure Logistics & Executive Protection',
         'description': 'Integrated armored vehicle rental and executive protection services in Turkey. B6/B7 certified Mercedes fleet with Special Forces personnel.',
         'url': 'https://byzas.co/armored-vehicle-rental-turkey',
-        'telephone': mainHotline,
+        'image': 'https://byzas.co/hourly-chauffeur.webp',
+        'telephone': '+90 543 480 8877',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressCountry': 'TR',
+          'addressLocality': 'Istanbul'
+        },
         'contactPoint': [
-          { '@type': 'ContactPoint', 'telephone': mainHotline, 'contactType': 'secure operations' },
-          { '@type': 'ContactPoint', 'telephone': whatsappNum, 'contactType': 'reservations' }
+          { '@type': 'ContactPoint', 'telephone': '+90 543 480 8877', 'contactType': 'secure operations' },
+          { '@type': 'ContactPoint', 'telephone': '+90 533 226 2326', 'contactType': 'reservations' }
         ],
         'areaServed': ['Istanbul', 'Ankara', 'Bodrum', 'Antalya'],
         'priceRange': '$$$'
@@ -228,12 +265,13 @@ export default function ArmoredVehicleRental() {
   return (
     <>
       <Helmet>
-        <title>Armored Vehicle Rental & Executive Protection Turkey | BYZAS Secure</title>
-        <meta name="description" content="Integrated security solutions in Turkey: B6/B7 Armored Mercedes S-Class rental bundled with retired Special Forces executive protection teams. Secure logistics for diplomats and VVIPs." />
+        <title>Turkey Armored Vehicle Rental & Protection | BYZAS</title>
+        <meta name="description" content="B6/B7 Armored Mercedes rental in Turkey with Special Forces protection. Secure VIP transport for diplomats & executives. 24/7 availability." />
         <link rel="canonical" href="https://byzas.co/armored-vehicle-rental-turkey" />
       </Helmet>
 
       <SchemaMarkup schema={combinedSchema} />
+      <SchemaMarkup schema={faqSchema} />
       <BreadcrumbSchema items={[{ name: 'Home', url: 'https://byzas.co' }, { name: 'Armored Rental & Security', url: 'https://byzas.co/armored-vehicle-rental-turkey' }]} />
       
       <Toaster
@@ -289,7 +327,7 @@ export default function ArmoredVehicleRental() {
               </div>
               <div className="relative">
                 <div className="absolute -inset-4 bg-amber-500/10 rounded-3xl blur-2xl"></div>
-                <img src="/hourly-chauffeur.webp" alt="Executive Protection Turkey with Armored Vehicle" className="relative rounded-2xl border border-white/10 shadow-2xl" />
+                <img src="/hourly-chauffeur.webp" alt="Professional chauffeur providing executive protection service in Turkey" className="relative rounded-2xl border border-white/10 shadow-2xl" />
               </div>
             </div>
           </div>
