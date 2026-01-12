@@ -131,6 +131,53 @@ export default function UEFAFinalTransfer() {
     },
   ];
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'When and where is the 2026 UEFA Europa League Final?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'The UEFA Europa League Final will be held on 20 May 2026 at Beşiktaş Stadium in Istanbul, Turkey. UEFA officially confirmed the venue on 22 May 2024. The stadium capacity is 42,590.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Can I book a return trip after the UEFA Final?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes. Round-trip bookings include post-match standby. Your chauffeur monitors match timing via UEFA app and positions the vehicle at VIP exits 10 minutes before final whistle. No rush, no stress.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Do you provide airport transfers for UEFA Final visitors?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Absolutely. We offer seamless IST (Istanbul Airport) and SAW (Sabiha Gökçen) pickup with flight monitoring. Land, clear customs, and your chauffeur is waiting with name board. Direct stadium transfer included.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'What happens if the match goes to extra time or penalties?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'No extra charges. Our operations center tracks live match status and adjusts pickup timing automatically. Your chauffeur waits as long as needed—it\'s included in the service.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How far in advance should I book for the UEFA Final?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'We recommend booking at minimum 2-3 weeks ahead. VIP transfers for major UEFA events typically sell out 30+ days before match day. Priority reservations: +90 543 480 8877 or WhatsApp +90 533 226 2326.'
+        }
+      }
+    ]
+  };
+
   const combinedSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -140,64 +187,19 @@ export default function UEFAFinalTransfer() {
         'name': 'BYZAS UEFA Europa League Final 2026 VIP Transfer',
         'description': 'Premium chauffeur-driven VIP transfer service specifically for attendees of the UEFA Europa League Final 2026 at Beşiktaş Stadium, Istanbul. Mercedes V-Class luxury transport with UEFA-accredited drivers.',
         'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
-        'telephone': mainHotline,
+        'image': 'https://byzas.co/besiktas-park-stadium.webp',
+        'telephone': '+90 543 480 8877',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressCountry': 'TR',
+          'addressLocality': 'Istanbul'
+        },
         'contactPoint': [
-          { '@type': 'ContactPoint', 'telephone': mainHotline, 'contactType': 'reservations' },
-          { '@type': 'ContactPoint', 'telephone': whatsappNum, 'contactType': 'customer service' }
+          { '@type': 'ContactPoint', 'telephone': '+90 543 480 8877', 'contactType': 'reservations' },
+          { '@type': 'ContactPoint', 'telephone': '+90 533 226 2326', 'contactType': 'customer service' }
         ],
         'areaServed': ['Istanbul', 'Beşiktaş'],
         'priceRange': '$$$'
-      },
-      {
-        '@type': 'SportsEvent',
-        '@id': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer/#event',
-        'name': 'UEFA Europa League Final 2026',
-        'description': 'The 2026 UEFA Europa League Final at Beşiktaş Stadium, Istanbul. Europe\'s premier club football tournament final bringing 42,590 fans to Turkey for the championship match on 20 May 2026.',
-        'startDate': '2026-05-20T21:00:00+03:00',
-        'endDate': '2026-05-20T23:30:00+03:00',
-        'eventStatus': 'https://schema.org/EventScheduled',
-        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-        'location': {
-          '@type': 'Place',
-          'name': 'Beşiktaş Stadium',
-          'address': {
-            '@type': 'PostalAddress',
-            'streetAddress': 'Visnezade Mahallesi',
-            'addressLocality': 'Istanbul',
-            'addressRegion': 'Beşiktaş',
-            'postalCode': '34357',
-            'addressCountry': 'TR'
-          }
-        },
-        'image': [
-          'https://byzas.co/besiktas-park-stadium.webp',
-          'https://byzas.co/uefa-transportation-logistics.webp'
-        ],
-        'organizer': {
-          '@type': 'Organization',
-          'name': 'UEFA',
-          'url': 'https://www.uefa.com'
-        },
-        'performer': [
-          {
-            '@type': 'SportsTeam',
-            'name': 'UEFA Europa League Finalist 1'
-          },
-          {
-            '@type': 'SportsTeam',
-            'name': 'UEFA Europa League Finalist 2'
-          }
-        ],
-        'offers': {
-          '@type': 'Offer',
-          'name': 'VIP Transportation to UEFA Final',
-          'description': 'Luxury Mercedes V-Class transfer service to Beşiktaş Stadium for UEFA Europa League Final 2026. Transportation only - match tickets not included.',
-          'url': 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer',
-          'price': '0',
-          'priceCurrency': 'USD',
-          'availability': 'https://schema.org/InStock',
-          'validFrom': '2026-01-10'
-        }
       }
     ]
   };
@@ -205,10 +207,10 @@ export default function UEFAFinalTransfer() {
   return (
     <>
       <Helmet>
-        <title>UEFA Europa League Final 2026 VIP Transfer Istanbul | Beşiktaş Stadium</title>
+        <title>UEFA Final 2026 VIP Transfer Istanbul | BYZAS Beşiktaş</title>
         <meta
           name="description"
-          content="Official luxury Mercedes V-Class transfers to UEFA Europa League Final 2026 at Beşiktaş Stadium, Istanbul (20 May). Pre-booked VIP transport with UEFA-accredited chauffeurs since 2006."
+          content="UEFA Europa League Final 2026 VIP transfers to Beşiktaş Stadium (20 May). Mercedes V-Class luxury transport with UEFA-accredited chauffeurs."
         />
         <link rel="canonical" href="https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer" />
         
@@ -225,6 +227,7 @@ export default function UEFAFinalTransfer() {
       </Helmet>
 
       <SchemaMarkup schema={combinedSchema} />
+      <SchemaMarkup schema={faqSchema} />
       <BreadcrumbSchema items={[
         { name: 'Home', url: 'https://byzas.co' },
         { name: 'UEFA Final Transfer', url: 'https://byzas.co/uefa-europa-league-final-2026-istanbul-vip-transfer' }
