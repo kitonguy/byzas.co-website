@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  'name': 'BYZAS Chauffeur Driven',
+  'url': 'https://byzas.co',
+  'logo': 'https://byzas.co/byzas-full-logo.webp',
+  'description': 'Premium VIP chauffeur services and executive protection in Turkey since 1975',
+  'telephone': '+90 543 480 8877',
+  'address': {
+    '@type': 'PostalAddress',
+    'addressCountry': 'TR'
+  }
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    {
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': 'https://byzas.co'
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="BYZAS | Premium VIP Chauffeur Services Turkey | Executive Protection"
+  description="VIP chauffeur services across Turkey with Mercedes fleet. Airport transfers, executive protection, corporate roadshows. 24/7 Service: +90 543 480 8877"
+  canonical="https://byzas.co/"
+  schema={schema}
+  breadcrumbSchema={breadcrumbSchema}
+>
+  <div class="min-h-screen">
+    {/* Hero Section */}
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 bg-midnight-blue">
+        <img
+          src="/fleet-s-class.webp"
+          alt="BYZAS Mercedes-Benz S-Class luxury chauffeur service Turkey"
+          class="w-full h-full object-cover opacity-40"
+        />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-midnight-blue/80 via-transparent to-midnight-blue"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6">
+          Premium VIP Chauffeur Services <span class="text-brushed-gold">Across Turkey</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+          Executive protection, luxury transfers, and diplomatic transportation with 50+ years of automotive excellence
+        </p>
+        <div class="flex flex-wrap gap-6 justify-center">
+          <a href="/services" class="px-10 py-4 bg-brushed-gold text-midnight-blue font-bold rounded-xl hover:bg-white transition-all shadow-2xl">
+            Explore Services
+          </a>
+          <a href="/contact" class="px-10 py-4 bg-transparent border-2 border-brushed-gold text-white font-bold rounded-xl hover:bg-brushed-gold hover:text-midnight-blue transition-all">
+            Get Quote
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* Services Overview */}
+    <section class="py-24 bg-darker-blue">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-4xl font-display font-bold text-white text-center mb-16">
+          Comprehensive VIP Transportation Solutions
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-midnight-blue p-8 rounded-2xl border border-white/10">
+            <h3 class="text-2xl font-bold text-brushed-gold mb-4">Airport Transfers</h3>
+            <p class="text-gray-300">Seamless VIP meet-and-greet services at IST, SAW, and all major Turkish airports</p>
+          </div>
+          <div class="bg-midnight-blue p-8 rounded-2xl border border-white/10">
+            <h3 class="text-2xl font-bold text-brushed-gold mb-4">Executive Protection</h3>
+            <p class="text-gray-300">Retired Turkish Special Forces personnel providing discreet security services</p>
+          </div>
+          <div class="bg-midnight-blue p-8 rounded-2xl border border-white/10">
+            <h3 class="text-2xl font-bold text-brushed-gold mb-4">Corporate Roadshows</h3>
+            <p class="text-gray-300">Multi-city itineraries with dedicated chauffeurs and Mercedes fleet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* CTA Section */}
+    <section class="py-24 bg-brushed-gold">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-4xl font-display font-bold text-midnight-blue mb-6">
+          Ready to Experience Excellence?
+        </h2>
+        <p class="text-xl text-midnight-blue/80 mb-10">
+          Contact our 24/7 operations center for immediate assistance
+        </p>
+        <div class="flex flex-wrap gap-6 justify-center">
+          <a href="tel:+905434808877" class="px-10 py-4 bg-midnight-blue text-white font-bold rounded-xl hover:bg-black transition-all shadow-xl">
+            Call +90 543 480 8877
+          </a>
+          <a href="/contact" class="px-10 py-4 bg-white text-midnight-blue font-bold rounded-xl hover:bg-gray-100 transition-all shadow-xl">
+            Request Quote
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
