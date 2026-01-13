@@ -79,6 +79,13 @@
   </url>
 
   <url>
+    <loc>https://byzas.co/sitemap</loc>
+    <lastmod>2026-01-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
     <loc>https://byzas.co/blog/vip-airport-transfers-istanbul-guide</loc>
     <lastmod>2025-12-15</lastmod>
     <changefreq>monthly</changefreq>
