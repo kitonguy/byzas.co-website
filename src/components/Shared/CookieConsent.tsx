@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
@@ -76,19 +77,19 @@ export default function CookieConsent() {
                   <p className="text-gray-300 text-sm leading-relaxed">
                     Web sitemizde deneyiminizi geliştirmek ve hizmetlerimizi optimize etmek için
                     çerezler kullanıyoruz. Çerez kullanımımız hakkında detaylı bilgi almak için{' '}
-                    <a
-                      href="/privacy-policy"
+                    <Link
+                      to="/privacy-policy"
                       className="text-brushed-gold hover:text-brushed-gold/80 underline transition-default"
                     >
                       Gizlilik Politikamızı
-                    </a>{' '}
+                    </Link>{' '}
                     ve{' '}
-                    <a
-                      href="/kvkk-compliance"
+                    <Link
+                      to="/kvkk-compliance"
                       className="text-brushed-gold hover:text-brushed-gold/80 underline transition-default"
                     >
                       KVKK Aydınlatma Metnimizi
-                    </a>{' '}
+                    </Link>{' '}
                     inceleyebilirsiniz.
                   </p>
                   <p className="text-gray-400 text-xs mt-2">

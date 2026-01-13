@@ -7,23 +7,19 @@
   "author": "BYZAS Chauffeur Driven",
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
+    "dev": "vite",
+    "build": "tsc && vite build",
     "lint": "eslint .",
-    "preview": "astro preview",
-    "typecheck": "astro check",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "optimize:images": "node scripts/optimize-images.js",
     "analyze": "vite-bundle-visualizer",
     "postbuild": "echo 'Build completed successfully!'"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.6.1",
-    "@astrojs/tailwind": "^6.0.2",
     "@sentry/react": "^7.119.0",
     "@supabase/supabase-js": "^2.57.4",
     "@types/leaflet": "^1.9.21",
-    "astro": "^5.16.9",
     "framer-motion": "^12.23.26",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.344.0",
@@ -32,7 +28,8 @@
     "react-dom": "^18.3.1",
     "react-helmet-async": "^2.0.5",
     "react-hot-toast": "^2.6.0",
-    "react-leaflet": "^4.2.1"
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^7.11.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
