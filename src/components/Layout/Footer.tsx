@@ -125,6 +125,12 @@ export default function Footer() {
               >
                 KVKK
               </Link>
+              <a
+                href="/sitemap"
+                className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
+              >
+                Sitemap
+              </a>
             </div>
           </div>
         </div>
