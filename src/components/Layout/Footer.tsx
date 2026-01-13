@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Car } from 'lucide-react';
 
 export default function Footer() {
@@ -27,9 +26,9 @@ export default function Footer() {
                 { path: '/contact', label: 'Contact' },
               ].map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                  <a href={link.path} className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -39,29 +38,29 @@ export default function Footer() {
             <h3 className="text-white font-display text-lg mb-4">Resources</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/blog/vip-airport-transfers-istanbul" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                <a href="/blog/vip-airport-transfers-istanbul" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
                   Istanbul VIP Transfers
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/blog/business-travel-ankara" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                <a href="/blog/business-travel-ankara" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
                   Ankara Business Travel
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/blog/bodrum-luxury-travel" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                <a href="/blog/bodrum-luxury-travel" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
                   Bodrum Luxury Travel
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/armored-vehicle-rental-turkey" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                <a href="/armored-vehicle-rental-turkey" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
                   Armored Vehicles
-                </Link>
+                </a>
               </li>
               <li>
-                <Link to="/fleet" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                <a href="/fleet" className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
                   Our Premium Fleet
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -95,36 +94,36 @@ export default function Footer() {
               © {new Date().getFullYear()} BYZAS.CO. All rights reserved. | 50+ Years of Excellence
             </p>
             <div className="flex items-center space-x-6">
-              <Link
-                to="/armored-vehicle-rental-turkey"
+              <a
+                href="/armored-vehicle-rental-turkey"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
                 Armored Services
-              </Link>
-              <Link
-                to="/uefa-europa-league-final-2026-istanbul-vip-transfer"
+              </a>
+              <a
+                href="/uefa-europa-league-final-2026-istanbul-vip-transfer"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
                 UEFA 2026 Istanbul
-              </Link>
-              <Link
-                to="/nato-summit-ankara-2026-vip-transportation"
+              </a>
+              <a
+                href="/nato-summit-ankara-2026-vip-transportation"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
                 NATO Summit Ankara 2026
-              </Link>
-              <Link
-                to="/privacy-policy"
+              </a>
+              <a
+                href="/privacy-policy"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
                 Privacy Policy
-              </Link>
-              <Link
-                to="/kvkk-compliance"
+              </a>
+              <a
+                href="/kvkk-compliance"
                 className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
               >
                 KVKK
-              </Link>
+              </a>
             </div>
           </div>
         </div>

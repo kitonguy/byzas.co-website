@@ -3,7 +3,6 @@ import HeaderAstro from '../components/Layout/HeaderAstro';
 import Footer from '../components/Layout/Footer';
 import WhatsAppButton from '../components/Layout/WhatsAppButton';
 import CookieConsent from '../components/Shared/CookieConsent';
-import ScrollToTop from '../components/ScrollToTop';
 import '../index.css';
 
 export interface Props {
@@ -92,7 +91,6 @@ const currentUrl = canonical || `https://byzas.co${Astro.url.pathname}`;
   <body>
     <div class="min-h-screen bg-midnight-blue">
       <HeaderAstro currentPath={Astro.url.pathname} client:load />
-      <ScrollToTop client:load />
       <main>
         <slot />
       </main>
@@ -100,5 +98,10 @@ const currentUrl = canonical || `https://byzas.co${Astro.url.pathname}`;
       <WhatsAppButton client:load />
       <CookieConsent client:visible />
     </div>
+    <script>
+      document.addEventListener('astro:page-load', () => {
+        window.scrollTo(0, 0);
+      });
+    </script>
   </body>
 </html>
