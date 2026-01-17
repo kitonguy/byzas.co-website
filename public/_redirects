@@ -1,0 +1,6 @@
+# 301 Redirects from old domain to new domain
+https://chauffeurdrive.info/* https://byzas.co/:splat 301!
+http://chauffeurdrive.info/* https://byzas.co/:splat 301!
+
+# SPA fallback for React Router
+/* /index.html 200

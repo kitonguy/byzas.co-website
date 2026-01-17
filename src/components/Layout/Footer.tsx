@@ -1,0 +1,95 @@
+import { Link } from 'react-router-dom';
+import { Phone, Mail, MapPin, Car } from 'lucide-react';
+
+export default function Footer() {
+  return (
+    <footer className="bg-darker-blue border-t border-brushed-gold/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <div className="flex items-center space-x-2 mb-4">
+              <Car className="h-6 w-6 text-brushed-gold" />
+              <span className="text-xl font-display font-bold text-white">BYZAS<span className="text-brushed-gold">.CO</span></span>
+            </div>
+            <p className="text-gray-300 text-sm leading-relaxed">
+              Excellence in Motion. 50+ years of automotive heritage and 20 years of luxury chauffeur expertise.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-white font-display text-lg mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              {[
+                { path: '/about-us', label: 'About Us' },
+                { path: '/services', label: 'Services' },
+                { path: '/fleet', label: 'Fleet' },
+                { path: '/blog', label: 'Blog' },
+                { path: '/contact', label: 'Contact' },
+              ].map((link) => (
+                <li key={link.path}>
+                  <Link to={link.path} className="text-gray-300 hover:text-brushed-gold text-sm transition-default">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-white font-display text-lg mb-4">Services</h3>
+            <ul className="space-y-2">
+              <li className="text-gray-300 text-sm">VIP Airport Transfers</li>
+              <li className="text-gray-300 text-sm">Executive Protection</li>
+              <li className="text-gray-300 text-sm">Corporate Roadshows</li>
+              <li className="text-gray-300 text-sm">Hourly Chauffeur</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-white font-display text-lg mb-4">Contact</h3>
+            <ul className="space-y-3">
+              <li className="flex items-start space-x-2 text-gray-300 text-sm">
+                <Phone className="h-4 w-4 text-brushed-gold mt-0.5 flex-shrink-0" />
+                <div>
+                  <a href="tel:+905434808877" className="hover:text-brushed-gold transition-default">+90 543 480 8877</a>
+                  <br />
+                  <a href="tel:+905332262326" className="hover:text-brushed-gold transition-default">+90 533 226 2326</a>
+                </div>
+              </li>
+              <li className="flex items-start space-x-2 text-gray-300 text-sm">
+                <Mail className="h-4 w-4 text-brushed-gold mt-0.5 flex-shrink-0" />
+                <a href="mailto:info@chauffeurdrive.info" className="hover:text-brushed-gold transition-default">info@chauffeurdrive.info</a>
+              </li>
+              <li className="flex items-start space-x-2 text-gray-300 text-sm">
+                <MapPin className="h-4 w-4 text-brushed-gold mt-0.5 flex-shrink-0" />
+                <span>Istanbul, Turkey</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-brushed-gold/20 mt-8 pt-8">
+          <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+            <p className="text-gray-400 text-sm">
+              © {new Date().getFullYear()} BYZAS.CO. All rights reserved. | 50+ Years of Excellence
+            </p>
+            <div className="flex items-center space-x-6">
+              <Link
+                to="/privacy-policy"
+                className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/kvkk-compliance"
+                className="text-gray-400 hover:text-brushed-gold text-sm transition-default"
+              >
+                KVKK
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
