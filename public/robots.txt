@@ -1,0 +1,83 @@
+# BYZAS.CO - Premium Chauffeur Services Turkey
+# Updated: January 4, 2026 - Optimized for React/SPA & AI Visibility
+
+# ==============================================
+# GLOBAL RULES
+# ==============================================
+User-agent: *
+Allow: /
+
+# Security & Backend
+Disallow: /admin/
+Disallow: /.netlify/
+Disallow: /api/
+
+# Block Query Params (Duplicate Content Prevention)
+# React Router uses clean URLs usually, but this is a good safety net
+Disallow: /*?page=
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /*?session=
+
+# Allow Critical Assets (Important for React Apps!)
+Allow: /assets/
+Allow: /*.js$
+Allow: /*.css$
+Allow: /*.json$
+Allow: /*.svg$
+Allow: /*.webp$
+
+# ==============================================
+# SITEMAP
+# ==============================================
+Sitemap: https://byzas.co/sitemap.xml
+
+# ==============================================
+# GOOGLE - The King
+# ==============================================
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow Google's Generative AI to learn about your business
+User-agent: Google-Extended
+Allow: /
+
+# ==============================================
+# AI & LLM BOTS - Strategic Openness
+# We want ChatGPT/Claude to recommend BYZAS services.
+# ==============================================
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# ==============================================
+# BAD BOTS - Security Blocklist
+# ==============================================
+User-agent: SiteBot
+Disallow: /
+User-agent: EmailCollector
+Disallow: /
+User-agent: HTTrack
+Disallow: /
+User-agent: WebCopier
+Disallow: /

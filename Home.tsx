@@ -1,0 +1,344 @@
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { Check } from 'lucide-react';
+import FAQAccordion from '../components/Shared/FAQAccordion';
+import SchemaMarkup from '../components/Shared/SchemaMarkup';
+import FAQSchema from '../components/FAQSchema';
+
+export default function Home() {
+  const highlights = [
+    'Uncompromising Punctuality – We plan to arrive 15 minutes early, not on time.',
+    'Absolute Confidentiality – NDAs available on request; conversations remain strictly private.',
+    'Protocol-Trained Chauffeurs – Experienced with diplomatic, corporate, and event protocols.',
+    'All-Mercedes Fleet – S-Class, V-Class, and VIP Sprinter, maintained to manufacturer standards.',
+    '24/7 Operations – Round-the-clock support for last-minute changes and urgent requests.',
+  ];
+
+  const faqs = [
+    {
+      question: 'Do you provide executive protection together with chauffeur services?',
+      answer: 'Yes. BYZAS offers executive protection and secure transportation for diplomats, C-level executives, public figures, and high-net-worth individuals. Our security-trained chauffeurs coordinate with your existing protection team and follow strict protocols.',
+    },
+    {
+      question: 'Which cities do you serve in Turkey?',
+      answer: 'Our primary hubs are Istanbul, Ankara, Bodrum, Izmir, and Antalya. We also coordinate long-distance and inter-city transfers on request, with dedicated operations teams in each major city ensuring consistent service quality nationwide.',
+    },
+    {
+      question: 'Can I keep a chauffeur and vehicle for a full day or multiple days?',
+      answer: 'Absolutely. You can book a chauffeur and Mercedes at your disposal for a half-day, full day, or multi-day assignment. This is ideal for corporate roadshows, investor meetings, site visits, and extended business trips across Turkey.',
+    },
+    {
+      question: 'What types of Mercedes-Benz vehicles are in your fleet?',
+      answer: 'Our fleet includes exclusively Mercedes-Benz vehicles: S-Class VIP sedans for executive travel, V-Class mobile offices for team transport, E-Class executive sedans, and Sprinter VIP vans for larger groups. All vehicles are less than 3 years old and maintained to manufacturer standards.',
+    },
+    {
+      question: 'How far in advance should I book chauffeur services?',
+      answer: 'We recommend booking at least 24 hours in advance for airport transfers and 48-72 hours for corporate roadshows, multi-day assignments, or executive protection services. However, our 24/7 operations team can accommodate last-minute requests subject to availability.',
+    },
+    {
+      question: 'Do you work with international corporations and diplomatic missions?',
+      answer: 'Yes. BYZAS serves Fortune 500 companies, diplomatic missions, international organizations, and ultra-high-net-worth individuals. We understand protocol requirements, maintain strict confidentiality, and coordinate complex multi-city logistics for official visits and corporate events.',
+    },
+  ];
+
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'BYZAS.CO',
+    description: 'Luxury chauffeur services in Turkey with 50+ years of automotive heritage',
+    url: 'https://byzas.co',
+    logo: 'https://byzas.co/logo.png',
+    foundingDate: '1975',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+90-543-480-8877',
+      contactType: 'customer service',
+      areaServed: 'TR',
+      availableLanguage: ['en', 'tr'],
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Istanbul',
+      addressCountry: 'TR',
+    },
+  };
+
+  const localBusinessSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'LimousineService',
+    name: 'BYZAS.CO',
+    description: 'Premium chauffeur service in Turkey with 50+ years of automotive heritage and 20+ years of luxury chauffeur excellence',
+    url: 'https://byzas.co',
+    telephone: '+90-543-480-8877',
+    priceRange: '$$$',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Istanbul',
+      addressCountry: 'TR',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: '41.0082',
+      longitude: '28.9784',
+    },
+    areaServed: [
+      'Istanbul',
+      'Ankara',
+      'Bodrum',
+      'Izmir',
+      'Antalya',
+    ],
+    openingHours: 'Mo,Tu,We,Th,Fr,Sa,Su 00:00-23:59',
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://byzas.co',
+      },
+    ],
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>BYZAS | Premium Chauffeur Service Turkey & VIP Transfer</title>
+        <meta
+          name="description"
+          content="50+ years heritage in luxury chauffeur services Turkey. Mercedes-Benz fleet, executive protection, VIP transfers in Istanbul, Ankara, Bodrum. Book 24/7."
+        />
+        <link rel="canonical" href="https://byzas.co" />
+
+        {/* Open Graph Tags */}
+        <meta property="og:title" content="BYZAS | Premium Chauffeur Services Turkey" />
+        <meta
+          property="og:description"
+          content="Experience excellence in luxury chauffeur services across Turkey. 50+ years automotive heritage, Mercedes-Benz fleet, and executive protection."
+        />
+        <meta property="og:image" content="https://byzas.co/mercedes_s_class.webp" />
+        <meta property="og:url" content="https://byzas.co" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_US" />
+
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="BYZAS | Premium Chauffeur Services Turkey" />
+        <meta name="twitter:description" content="50+ years automotive heritage. Mercedes-Benz fleet. Executive protection. VIP airport transfers across Turkey." />
+        <meta name="twitter:image" content="https://byzas.co/mercedes_s_class.webp" />
+      </Helmet>
+
+      <SchemaMarkup schema={organizationSchema} />
+      <SchemaMarkup schema={localBusinessSchema} />
+      <FAQSchema />
+      <SchemaMarkup schema={breadcrumbSchema} />
+
+      <div className="pt-20">
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+          <img
+            src="/mercedes_s_class.webp"
+            alt="BYZAS Executive Chauffeur Service Istanbul - Premium Mercedes-Benz S-Class for VIP Transfers"
+            width="1920"
+            height="1080"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight drop-shadow-lg">
+              Excellence in Motion: Premium Chauffeur Services in Turkey
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed drop-shadow-lg">
+              Serving global leaders, corporations, and diplomats with uncompromising discretion, security, and reliability.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/contact"
+                className="px-8 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
+              >
+                Get a Quote
+              </Link>
+              <Link
+                to="/fleet"
+                className="px-8 py-4 bg-transparent border-2 border-brushed-gold text-brushed-gold font-semibold rounded-lg hover:bg-brushed-gold/10 transition-default text-lg"
+              >
+                View Our Fleet
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-darker-blue">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                Why BYZAS? A Legacy of Trust and Excellence
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
+            </div>
+
+            <div className="max-w-5xl mx-auto space-y-6 text-gray-300 text-lg leading-relaxed mb-12">
+              <p>
+                BYZAS is built on more than 50 years of automotive heritage and two decades dedicated exclusively to luxury chauffeur services in Turkey. We are not a generic transfer company. We are your strategic logistics partner for high-profile travel, official visits, and executive roadshows.
+              </p>
+              <p>
+                From Istanbul and Ankara to Bodrum and the Turkish Riviera, we support CEOs, diplomats, and ultra-high-net-worth individuals who expect absolute discretion, security, and punctuality. Every journey is planned in detail, from route selection to on-site coordination.
+              </p>
+              <p>
+                Our chauffeurs are carefully selected, English-speaking professionals trained in international protocol, defensive driving, and VIP etiquette. They understand the stakes of every assignment, whether it is a confidential board meeting, an embassy visit, or a private leisure itinerary.
+              </p>
+              <p>
+                Learn more about <Link to="/about-us" className="text-brushed-gold hover:underline">our automotive heritage and company story</Link>, or explore our <Link to="/services" className="text-brushed-gold hover:underline">comprehensive service portfolio</Link> designed for executive travel.
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto space-y-4">
+              {highlights.map((highlight, index) => (
+                <div
+                  key={index}
+                  className="flex items-start gap-4 p-6 bg-midnight-blue border border-brushed-gold/30 rounded-lg"
+                >
+                  <Check className="h-6 w-6 text-brushed-gold flex-shrink-0 mt-1" />
+                  <p className="text-gray-300 text-lg leading-relaxed">
+                    {highlight}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-midnight-blue">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                Our Core Services
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
+              <p className="text-gray-300 text-lg max-w-4xl mx-auto">
+                Tailored chauffeur and secure transportation solutions for every kind of journey across Turkey.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="bg-darker-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default">
+                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
+                  VIP Airport Transfers
+                </h3>
+                <p className="text-gray-300 leading-relaxed mb-4">
+                  Enjoy a seamless arrival or departure experience at Istanbul Airport (IST), Sabiha Gökçen (SAW), Bodrum (BJV), Izmir (ADB), and Antalya (AYT). Your chauffeur tracks your flight in real time, greets you at the arrivals hall with a personalized name board, assists with luggage, and escorts you directly to your Mercedes.
+                </p>
+                <Link to="/services" className="text-brushed-gold hover:text-white transition-default inline-flex items-center">
+                  Learn More →
+                </Link>
+              </div>
+
+              <div className="bg-darker-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default">
+                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
+                  Executive Protection & Secure Transportation
+                </h3>
+                <p className="text-gray-300 leading-relaxed mb-4">
+                  When security is non-negotiable, our executive protection service combines security-trained chauffeurs, secure routing, and discreet coordination with your existing protection team. Ideal for diplomats, C-level executives, and high-profile visitors who require enhanced situational awareness and risk management.
+                </p>
+                <Link to="/services" className="text-brushed-gold hover:text-white transition-default inline-flex items-center">
+                  Learn More →
+                </Link>
+              </div>
+
+              <div className="bg-darker-blue border border-brushed-gold/30 rounded-lg p-8 hover:border-brushed-gold/60 transition-default">
+                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
+                  Hourly Chauffeur & Corporate Roadshows
+                </h3>
+                <p className="text-gray-300 leading-relaxed mb-4">
+                  Keep a dedicated chauffeur and Mercedes at your disposal by the hour, for a full day, or for multi-day itineraries. Perfect for back-to-back meetings, investor roadshows, site visits, and event logistics in Istanbul, Ankara, and beyond.
+                </p>
+                <Link to="/services" className="text-brushed-gold hover:text-white transition-default inline-flex items-center">
+                  Learn More →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-darker-blue">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                Serving Turkey's Key Business and Leisure Hubs
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-8"></div>
+              <p className="text-gray-300 text-lg max-w-4xl mx-auto mb-12">
+                BYZAS supports your agenda across Turkey's most important business centers and leisure destinations. With a 24/7 operations team and a fully coordinated fleet, we ensure consistency of service wherever your itinerary takes you.
+              </p>
+            </div>
+
+            <div className="space-y-12 max-w-5xl mx-auto">
+              <div>
+                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
+                  Istanbul
+                </h3>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  Istanbul connects continents, markets, and cultures. Our chauffeurs know every major business district—from Levent and Maslak to Ataşehir—as well as key hotels, embassies, and event venues. Whether you are attending high-level meetings or hosting an international conference, we keep your movements smooth and predictable. <Link to="/blog/vip-airport-transfers-istanbul-guide" className="text-brushed-gold hover:underline">Read our complete Istanbul VIP transfer guide</Link>.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
+                  Ankara
+                </h3>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  In Ankara, protocol matters. We serve embassies, international organizations, and official delegations with chauffeurs who understand diplomatic etiquette, security requirements, and the importance of discretion around government districts and ministries. <Link to="/blog/ankara-business-travel-guide" className="text-brushed-gold hover:underline">Discover our Ankara executive services</Link>.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-display font-semibold text-brushed-gold mb-4">
+                  Bodrum & The Turkish Riviera
+                </h3>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  For leisure and lifestyle travel, our Bodrum and Turkish Riviera service delivers the same level of professionalism in a more relaxed setting. From private villa and yacht transfers to boutique hotels and beach clubs, we handle the logistics so you can focus on enjoying the coastline. <Link to="/blog/bodrum-luxury-travel-private-driver" className="text-brushed-gold hover:underline">Explore our Bodrum luxury travel guide</Link>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-midnight-blue">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+                Frequently Asked Questions
+              </h2>
+              <div className="w-24 h-1 bg-brushed-gold mx-auto mb-6"></div>
+            </div>
+            <FAQAccordion faqs={faqs} />
+          </div>
+        </section>
+
+        <section className="py-20 bg-darker-blue">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+              Ready to Experience Excellence?
+            </h2>
+            <p className="text-xl text-gray-300 mb-8">
+              Request your personalized quote today and discover why Fortune 500 companies
+              and diplomatic missions trust BYZAS for their transportation needs. View our <Link to="/fleet" className="text-brushed-gold hover:underline">Mercedes-Benz fleet</Link> or <Link to="/services" className="text-brushed-gold hover:underline">explore all services</Link>.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-block px-10 py-4 bg-brushed-gold text-midnight-blue font-semibold rounded-lg hover:bg-brushed-gold/90 transition-default text-lg"
+            >
+              Get a Quote
+            </Link>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
